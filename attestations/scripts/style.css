@@ -1,0 +1,248 @@
+/* ============================================================
+   Votre Cabinet — Attestation  (charte du modèle fourni)
+   Accent bordeaux #8d1f4f · Titre Fraunces · Texte Inter
+   ============================================================ */
+
+@font-face { font-family:'Fraunces'; font-weight:500; font-style:normal;
+  src:url("FONT_DIR/Fraunces-Medium.ttf") format('truetype'); }
+@font-face { font-family:'Fraunces'; font-weight:600; font-style:normal;
+  src:url("FONT_DIR/Fraunces-SemiBold.ttf") format('truetype'); }
+@font-face { font-family:'Inter'; font-weight:400; font-style:normal;
+  src:url("FONT_DIR/Inter-Regular.ttf") format('truetype'); }
+@font-face { font-family:'Inter'; font-weight:500; font-style:normal;
+  src:url("FONT_DIR/Inter-Medium.ttf") format('truetype'); }
+@font-face { font-family:'Inter'; font-weight:600; font-style:normal;
+  src:url("FONT_DIR/Inter-SemiBold.ttf") format('truetype'); }
+
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: 'Inter', sans-serif;
+  color: #15181f;
+  background: #fff;
+  -weasy-hyphens: none;
+}
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 26mm;
+}
+
+/* ---------- HEADER ---------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13mm 17mm 0;
+}
+header .logo { height: 15mm; width: auto; display: block; }
+/* Repli quand aucun logo n'est fourni : nom du cabinet en toutes lettres */
+header .logo-placeholder {
+  font-size: 15pt;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+header .contact {
+  text-align: right;
+  font-size: 8.5pt;
+  line-height: 1.65;
+  color: #7a828f;
+}
+header .contact .siret { margin-top: 1mm; }
+
+/* ---------- TITLE ---------- */
+.title-row {
+  padding: 6mm 17mm 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.eyebrow {
+  font-size: 8pt;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 3mm;
+}
+h1.doc-title {
+  font-family: 'Fraunces', serif;
+  font-size: 38pt;
+  font-weight: 600;
+  color: #13161d;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.accent-bar {
+  height: 3px;
+  width: 17mm;
+  background: var(--accent);
+  margin: 5mm 17mm 0;
+  border-radius: 2px;
+}
+
+/* ---------- BODY ---------- */
+main { padding: 7mm 17mm 0; flex: 0 0 auto; }
+
+p.intro {
+  font-size: 10.5pt;
+  line-height: 1.8;
+  color: #3a4252;
+  margin-bottom: 4.5mm;
+}
+p.intro strong, strong.dark { color: #13161d; font-weight: 600; }
+
+/* Section label : pastille + intitulé */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  margin: 7mm 0 3mm;
+}
+.section-label .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); flex-shrink: 0;
+}
+.section-label .txt {
+  font-size: 8pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Carte bénéficiaire / encadrés */
+.card {
+  border: 1px solid #e7eaef;
+  border-radius: 14px;
+  padding: 4.2mm 5.3mm;
+  margin-bottom: 5.5mm;
+}
+.card .section-label { margin-top: 0; }
+
+.lbl {
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8b93a1;
+  margin-bottom: 1.5mm;
+  display: block;
+  white-space: nowrap;
+}
+
+/* Les blocs ne se coupent pas en travers d'une page */
+.card, .rows, table.data, .section-label, section.signature {
+  break-inside: avoid;
+}
+.section-label { break-after: avoid; }
+.val {
+  font-size: 10.5pt;
+  font-weight: 500;
+  color: #15181f;
+  line-height: 1.4;
+}
+
+.grid { display: flex; flex-wrap: wrap; gap: 4mm 6mm; }
+.grid .full { flex: 0 0 100%; }
+.grid .half { flex: 1 1 40%; }
+
+/* Texte d'objet / paragraphes de section */
+.body-text {
+  font-size: 10.5pt;
+  line-height: 1.85;
+  color: #2a3344;
+  white-space: pre-line;
+}
+
+/* Tableaux de données (style charte) */
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1mm;
+  font-size: 10pt;
+}
+table.data th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 8pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--accent);
+  padding: 3mm 4mm;
+}
+table.data th:last-child, table.data td.num { text-align: right; }
+table.data td {
+  padding: 2.6mm 4mm;
+  border-bottom: 1px solid #edeff3;
+  color: #2a3344;
+}
+table.data tr:nth-child(even) td { background: #faf7f8; }
+table.data td.num { font-weight: 600; color: var(--accent); }
+
+/* Lignes libellé → valeur (type "rows") */
+.rows { border: 1px solid #e7eaef; border-radius: 12px; overflow: hidden; }
+.rows .row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 3mm 5mm; font-size: 10.5pt;
+}
+.rows .row:nth-child(even) { background: #faf7f8; }
+.rows .row .k { color: #3a4252; }
+.rows .row .v { font-weight: 600; color: var(--accent); }
+
+.disclaimer {
+  margin-top: 4.5mm;
+  font-size: 9pt;
+  color: #7a828f;
+  line-height: 1.8;
+}
+
+/* ---------- SIGNATURE ---------- */
+section.signature {
+  padding: 5mm 17mm 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10mm;
+}
+.signature .fields { display: flex; gap: 6mm; }
+.signature .fields > div { min-width: 30mm; }
+.signature .sign-block { text-align: center; width: 66mm; }
+.signature .sign-block .lbl { text-align: left; }
+.signature .sign-img-wrap {
+  height: 21mm; display: flex; align-items: center; justify-content: center;
+}
+.signature .sign-img-wrap img { max-height: 26mm; max-width: 60mm; width: auto; }
+.signature .signer {
+  font-size: 9.5pt; font-weight: 600; color: #13161d; margin-top: 1mm;
+}
+.signature .signer small { display:block; font-weight:400; color:#7a828f; font-size:8.5pt; }
+
+/* ---------- FOOTER ---------- */
+footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0;
+}
+footer .legal-box {
+  background: #f6f7f9;
+  padding: 4mm 17mm 6mm;
+}
+footer .legal-box p {
+  font-size: 7pt;
+  line-height: 1.7;
+  color: #969daa;
+  text-align: center;
+}

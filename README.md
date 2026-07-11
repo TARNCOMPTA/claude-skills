@@ -1,0 +1,50 @@
+# Skills Claude pour cabinets comptables
+
+Collection de modèles de skills [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)
+open source pour automatiser des travaux courants d'un cabinet d'expertise
+comptable avec Claude. Chaque skill est un modèle générique, à adapter à votre
+propre cabinet (logo, coordonnées, signature).
+
+Catalogue en ligne (fiches, recherche, téléchargement ZIP) : voir le site
+Skills Comptables.
+
+## Les skills
+
+| Skill | Catégorie | Ce qu'il fait |
+|---|---|---|
+| [attestations](attestations/) | Documents client | Attestations PDF (CA, honoraires, tenue de compta…) à la charte du cabinet, prêtes à signer |
+| [previsionnel](previsionnel/) | Prévisionnel & financement | Dossier prévisionnel financier complet sur 3 exercices (~22 pages, 16 sections, graphiques) |
+| [releve-ebics](releve-ebics/) | Banque & imports | Convertit un relevé bancaire (PDF, scan, Excel) en fichier EBICS/CFONB 120 caractères |
+| [emprunt-myunisoft](emprunt-myunisoft/) | Comptabilité | Transforme un tableau d'amortissement d'emprunt en ZIP d'import MyUnisoft |
+| [questionnaire-751sd](questionnaire-751sd/) | Fiscalité | Remplit le questionnaire DGFIP 751-SD (CFE) par superposition sur le PDF scanné |
+
+## Installation
+
+Chaque skill est un dossier autonome contenant un `SKILL.md` (+ scripts et
+ressources éventuels). Copiez le dossier du skill :
+
+- **Claude Code** : dans `~/.claude/skills/`
+- **Claude (app / web)** : importez le dossier dans Paramètres → Capacités → Skills
+
+## Adapter à votre cabinet
+
+Ces skills sont des modèles génériques (logo, coordonnées, charte bordeaux à
+personnaliser). Pour votre cabinet, remplacez le logo, les constantes de
+coordonnées en tête des scripts et ajoutez votre propre logo et signature (voir
+`attestations/assets/LISEZMOI.md`). Ni logo ni signature réels ne sont publiés
+dans ce dépôt.
+
+## Structure d'un skill
+
+```
+mon-skill/
+├─ SKILL.md          # frontmatter : name, description, category
+├─ scripts/          # scripts Python exécutés par Claude
+├─ references/       # documentation de référence chargée à la demande
+└─ assets/           # polices, logos, gabarits
+```
+
+## Licence
+
+Code et documentation sous [licence MIT](LICENSE). Les polices embarquées
+(Fraunces, Inter) sont sous licence [SIL Open Font License](https://openfontlicense.org/).
