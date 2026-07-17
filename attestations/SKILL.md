@@ -41,7 +41,7 @@ Identifier avant de générer :
 
 **Ne jamais inventer de chiffres.** Si une donnée manque, la demander à l'utilisateur
 (court et précis, en prose ou via `ask_user_input_v0`). Les données clients peuvent
-être récupérées via le CRM (`crmcabinet`) ou Outlook si pertinent.
+être récupérées via le CRM du cabinet (si disponible) ou la messagerie, si pertinent.
 
 ### Étape 2 — Préparation du JSON
 

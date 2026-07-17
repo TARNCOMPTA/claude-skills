@@ -34,8 +34,8 @@ d'un tableau d'amortissement (PDF bancaire, scan, échéancier, offre de prêt).
 
 ### 1. Identifier le dossier client (CRM en priorité)
 
-Si un nom de client/société est mentionné, **consulter d'abord le CRM CABINET**
-(voir skill `crm-cabinet-priority`) pour récupérer le nom exact du dossier et,
+Si un nom de client/société est mentionné, **consulter d’abord le CRM du cabinet** (si disponible)
+pour récupérer le nom exact du dossier et,
 si disponible, le plan de comptes (numéros de compte capital / intérêts /
 assurance). Le `nom_dossier` doit correspondre au dossier MyUnisoft.
 

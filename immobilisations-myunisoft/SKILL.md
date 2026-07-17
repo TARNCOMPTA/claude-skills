@@ -36,8 +36,8 @@ manuelle.
 
 ### 1. Identifier le dossier client (CRM en priorité)
 
-Si un nom de client/société est mentionné, **consulter d'abord le CRM CABINET**
-(voir skill `crm-cabinet-priority`) pour récupérer le nom exact du dossier. Le
+Si un nom de client/société est mentionné, **consulter d’abord le CRM du cabinet** (si disponible)
+pour récupérer le nom exact du dossier. Le
 `nom_dossier` n'est utilisé que pour nommer le fichier ; il n'a pas besoin de
 correspondre exactement au libellé MyUnisoft (l'import se fait dans le dossier
 déjà ouvert).
