@@ -16,6 +16,7 @@ Skills Comptables.
 | [previsionnel](previsionnel/) | Prévisionnel & financement | Dossier prévisionnel financier complet sur 3 exercices (~22 pages, 16 sections, graphiques) |
 | [releve-ebics](releve-ebics/) | Banque & imports | Convertit un relevé bancaire (PDF, scan, Excel) en fichier EBICS/CFONB 120 caractères |
 | [emprunt-myunisoft](emprunt-myunisoft/) | Comptabilité | Transforme un tableau d'amortissement d'emprunt en ZIP d'import MyUnisoft |
+| [immobilisations-myunisoft](immobilisations-myunisoft/) | Comptabilité | Transforme une liste d'immobilisations en fichier ASCII Quadra (QuadraIMMO) d'import MyUnisoft |
 | [questionnaire-751sd](questionnaire-751sd/) | Fiscalité | Remplit le questionnaire DGFIP 751-SD (CFE) par superposition sur le PDF scanné |
 
 ## Installation
