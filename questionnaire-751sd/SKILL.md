@@ -25,7 +25,7 @@ Le 751-SD vise **un contribuable précis** : lire l'en-tête (nom, adresse,
 ⚠️ Attention aux homonymies : la référence peut viser l'**exploitant individuel**
 (EI/BNC) et **non** la SCM dont il est membre — les deux ont des SIREN distincts.
 
-Consulter **le CRM** (`crmcabinet`) — voir le skill `crm-cabinet-priority` :
+Consulter **le CRM du cabinet** (si disponible) :
 1. `search` / `list_clients` sur le nom ou le SIREN de la référence pour trouver le bon dossier ;
 2. `get_client(..., include_officers=True)` pour : forme juridique, régime fiscal
    (`regime_fiscal`), `date_creation_entreprise`, `date_premiere_cloture`,

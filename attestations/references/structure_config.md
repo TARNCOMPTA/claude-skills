@@ -100,4 +100,4 @@ La dernière colonne est automatiquement mise en valeur (bordeaux, gras, aligné
 - **Cotisations sociales** : `objet` attestant le paiement à jour + éventuelle section `table` (organisme, période, montant).
 - **Tenue de comptabilité** : `objet` seul attestant la mission, sans chiffres.
 - **Qualité de dirigeant/associé** : `objet` seul, sans bénéficiaire-entreprise si la personne physique est le sujet.
-- **Rémunération / dividendes** : `objet` attestant l'absence ou le montant (cf. exemple KAMPA).
+- **Rémunération / dividendes** : `objet` attestant l'absence ou le montant.
