@@ -18,18 +18,18 @@ fausserait le rapprochement bancaire. Corriger le JSON plutôt que forcer.
 Schéma JSON accepté (un relevé, ou {"releves": [ ... ]} pour plusieurs) :
 {
   "compte": {
-    "iban": "FR76 1120 6200 0400 8857 8241 828",
-    "banque": "11206", "guichet": "20004", "numero": "00885782418",
+    "iban": "FR76 9999 9000 0100 0000 1234 537",
+    "banque": "99999", "guichet": "00001", "numero": "00000012345",
     "devise": "EUR"
   },
-  "solde_initial": {"date": "31/12/2023", "montant": 130.57},
-  "solde_final":   {"date": "31/01/2024", "montant": 267.04},
+  "solde_initial": {"date": "31/12/2023", "montant": 1000.00},
+  "solde_final":   {"date": "31/01/2024", "montant": 934.00},
   "operations": [
     {
       "date": "05/01/2024",
       "date_valeur": "05/01/2024",
-      "libelle": "PRLV SOLOCAL SA",
-      "libelles_complementaires": ["SLMP020539383002 FR31ZZZ117501 CORE"],
+      "libelle": "PRLV FOURNISSEUR EXEMPLE",
+      "libelles_complementaires": ["MANDAT-EXEMPLE-001 FR00ZZZ000000 CORE"],
       "montant": -66.00,
       "cib": "B1",
       "reference": "",

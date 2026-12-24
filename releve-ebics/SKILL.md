@@ -49,12 +49,12 @@ Construire un fichier JSON conforme au schéma documenté en tête de
 
 ```json
 {
-  "compte": {"iban": "FR76 1120 6200 0400 8857 8241 828", "devise": "EUR"},
-  "solde_initial": {"date": "31/12/2023", "montant": 130.57},
-  "solde_final":   {"date": "31/01/2024", "montant": 267.04},
+  "compte": {"iban": "FR76 9999 9000 0100 0000 1234 537", "devise": "EUR"},
+  "solde_initial": {"date": "31/12/2023", "montant": 1000.00},
+  "solde_final":   {"date": "31/01/2024", "montant": 934.00},
   "operations": [
-    {"date": "05/01/2024", "libelle": "PRLV SOLOCAL SA-SOLOCAL", "montant": -66.00,
-     "libelles_complementaires": ["SLMP020539383002 FR31ZZZ117501 Core"]}
+    {"date": "05/01/2024", "libelle": "PRLV FOURNISSEUR EXEMPLE", "montant": -66.00,
+     "libelles_complementaires": ["MANDAT-EXEMPLE-001 FR00ZZZ000000 Core"]}
   ]
 }
 ```
@@ -96,7 +96,7 @@ Pièges fréquents (vus sur relevés réels) :
 
 ```bash
 python3 scripts/genere_cfonb120.py operations.json
-# ou : -o EBICS_1120620004_00885782418_20240131.txt
+# ou : -o EBICS_9999900001_00000012345_20240131.txt
 ```
 
 Le script trie par date, code les montants (dernier caractère : crédit
