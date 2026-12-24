@@ -18,6 +18,7 @@ Skills Comptables.
 | [emprunt-myunisoft](emprunt-myunisoft/) | Comptabilité | Transforme un tableau d'amortissement d'emprunt en ZIP d'import MyUnisoft |
 | [immobilisations-myunisoft](immobilisations-myunisoft/) | Comptabilité | Transforme une liste d'immobilisations en fichier ASCII Quadra (QuadraIMMO) d'import MyUnisoft |
 | [import-tva-myunisoft](import-tva-myunisoft/) | Comptabilité | Transforme des CA3 PDF mensuelles en fichier Excel d'import TVA MyUnisoft, avec contrôles |
+| [depot-des-comptes](depot-des-comptes/) | Comptabilité | Prépare le PDF des comptes annuels à déposer à partir d'une liasse fiscale |
 | [questionnaire-751sd](questionnaire-751sd/) | Fiscalité | Remplit le questionnaire DGFIP 751-SD (CFE) par superposition sur le PDF scanné |
 
 ## Installation
