@@ -20,6 +20,7 @@ Skills Comptables.
 | [import-tva-myunisoft](import-tva-myunisoft/) | Comptabilité | Transforme des CA3 PDF mensuelles en fichier Excel d'import TVA MyUnisoft, avec contrôles |
 | [depot-des-comptes](depot-des-comptes/) | Comptabilité | Prépare le PDF des comptes annuels à déposer à partir d'une liasse fiscale |
 | [decoupe-facture](decoupe-facture/) | Comptabilité | Découpe un scan de plusieurs factures ou tickets en un PDF d'une page par pièce |
+| [import-evoliz](import-evoliz/) | Comptabilité | Remplit les modèles d'import Evoliz (clients et articles) à partir d'exports CSV |
 | [questionnaire-751sd](questionnaire-751sd/) | Fiscalité | Remplit le questionnaire DGFIP 751-SD (CFE) par superposition sur le PDF scanné |
 
 ## Installation
