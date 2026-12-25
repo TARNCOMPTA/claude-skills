@@ -1,0 +1,79 @@
+{
+  "cas": [
+    {
+      "nom": "Deux immobilisations linéaires",
+      "entrees": {
+        "entree.json": {
+          "nom_dossier": "EXEMPLE SARL",
+          "immobilisations": [
+            {
+              "compte": "218200",
+              "num_immo": "00001",
+              "libelle": "Fourgon",
+              "date_acquisition": "01/01/2024",
+              "date_mise_service": "01/01/2024",
+              "valeur_ht": 25000,
+              "duree_eco": 5,
+              "type_eco": "L"
+            },
+            {
+              "compte": "218300",
+              "num_immo": "00002",
+              "libelle": "Ordinateur portable",
+              "date_acquisition": "01/01/2025",
+              "date_mise_service": "01/01/2025",
+              "valeur_ht": 1500,
+              "duree_eco": 3,
+              "type_eco": "L"
+            }
+          ]
+        }
+      },
+      "commande": [
+        "scripts/build_immo_quadra.py",
+        "entree.json",
+        "-o",
+        "immo.txt"
+      ],
+      "attendu": {
+        "code": 0,
+        "affiche": [
+          "Immobilisations  : 2",
+          "26 500,00"
+        ],
+        "fichiers": {
+          "immo.txt": {
+            "contient": [
+              "218200",
+              "Fourgon",
+              "0101240101240000002500000",
+              "218300",
+              "0101250101250000000150000"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "nom": "Liste vide refusée",
+      "entrees": {
+        "entree.json": {
+          "nom_dossier": "EXEMPLE SARL",
+          "immobilisations": []
+        }
+      },
+      "commande": [
+        "scripts/build_immo_quadra.py",
+        "entree.json",
+        "-o",
+        "immo.txt"
+      ],
+      "attendu": {
+        "code": 1,
+        "affiche": [
+          "Aucune immobilisation"
+        ]
+      }
+    }
+  ]
+}
