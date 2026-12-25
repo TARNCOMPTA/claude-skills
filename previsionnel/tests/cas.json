@@ -1,0 +1,374 @@
+{
+ "cas": [
+  {
+   "nom": "Création : calculs et contrôles",
+   "entrees": {
+    "h.json": {
+     "fichier": "exemple-creation.json"
+    }
+   },
+   "commande": [
+    "scripts/calculs.py",
+    "h.json",
+    "--json",
+    "r.json"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "413 166",
+     "122 033",
+     "Bilan équilibré chaque mois"
+    ],
+    "fichiers": {
+     "r.json": {
+      "contient": [
+       "total_bilan",
+       "209296"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Cas simple vérifiable à la main",
+   "entrees": {
+    "h.json": {
+     "dossier": {
+      "type": "creation",
+      "date_debut": "2027-01-01",
+      "exercices": 1,
+      "regime": "IS",
+      "taux_is_reduit": true,
+      "tva": "franchise"
+     },
+     "client": {
+      "nom": "CAS SIMPLE",
+      "forme": "SAS",
+      "activite": "Conseil"
+     },
+     "apports": [
+      {
+       "libelle": "Capital",
+       "type": "capital",
+       "montant": 10000
+      }
+     ],
+     "investissements": [
+      {
+       "libelle": "Matériel",
+       "montant_ht": 6000,
+       "duree_ans": 5
+      }
+     ],
+     "activites": [
+      {
+       "libelle": "Conseil",
+       "type": "services",
+       "ca": [
+        120000
+       ],
+       "delai_client_jours": 30
+      }
+     ],
+     "achats": {
+      "delai_frais_jours": 30
+     },
+     "frais_generaux": [
+      {
+       "libelle": "Frais",
+       "montant": 24000
+      }
+     ]
+    }
+   },
+   "commande": [
+    "scripts/calculs.py",
+    "h.json"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "75 350",
+     "92 000",
+     "106 800"
+    ]
+   }
+  },
+  {
+   "nom": "Création : dossier PDF",
+   "entrees": {
+    "h.json": {
+     "fichier": "exemple-creation.json"
+    }
+   },
+   "commande": [
+    "scripts/generate_previsionnel.py",
+    "h.json",
+    "dossier.pdf"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "22 pages"
+    ],
+    "fichiers": {
+     "dossier.pdf": {
+      "type": "pdf",
+      "contient": [
+       "LES ATELIERS EXEMPLE",
+       "COMPTE DE RÉSULTAT PRÉVISIONNEL",
+       "413 166",
+       "209 296"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Plan de continuation : dossier PDF",
+   "entrees": {
+    "h.json": {
+     "fichier": "exemple-continuation.json"
+    }
+   },
+   "commande": [
+    "scripts/generate_previsionnel.py",
+    "h.json",
+    "dossier.pdf"
+   ],
+   "attendu": {
+    "code": 0,
+    "fichiers": {
+     "dossier.pdf": {
+      "type": "pdf",
+      "contient": [
+       "MENUISERIE EXEMPLE",
+       "RAPPEL DE LA PROCÉDURE",
+       "76 800",
+       "113 489"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Chiffre d'affaires manquant refusé",
+   "entrees": {
+    "h.json": {
+     "dossier": {
+      "type": "creation",
+      "date_debut": "2027-01-01",
+      "exercices": 1,
+      "regime": "IS",
+      "taux_is_reduit": true,
+      "tva": "franchise"
+     },
+     "client": {
+      "nom": "CAS SIMPLE",
+      "forme": "SAS",
+      "activite": "Conseil"
+     },
+     "apports": [
+      {
+       "libelle": "Capital",
+       "type": "capital",
+       "montant": 10000
+      }
+     ],
+     "investissements": [
+      {
+       "libelle": "Matériel",
+       "montant_ht": 6000,
+       "duree_ans": 5
+      }
+     ],
+     "activites": [
+      {
+       "libelle": "Conseil",
+       "type": "services",
+       "delai_client_jours": 30,
+       "chiffre": "120 000"
+      }
+     ],
+     "achats": {
+      "delai_frais_jours": 30
+     },
+     "frais_generaux": [
+      {
+       "libelle": "Frais",
+       "montant": 24000
+      }
+     ]
+    }
+   },
+   "commande": [
+    "scripts/calculs.py",
+    "h.json"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "« ca » manque",
+     "champ inconnu « chiffre »"
+    ]
+   }
+  },
+  {
+   "nom": "Bilan d'ouverture déséquilibré refusé",
+   "entrees": {
+    "h.json": {
+     "dossier": {
+      "type": "continuation",
+      "date_debut": "2027-07-01",
+      "exercices": 3,
+      "regime": "IS",
+      "taux_is_reduit": true,
+      "tva": "trimestrielle"
+     },
+     "client": {
+      "nom": "MENUISERIE EXEMPLE",
+      "forme": "SARL",
+      "dirigeant": "Dominique EXEMPLE",
+      "adresse": "2 rue de l'Exemple, 00000 VILLE",
+      "activite": "Menuiserie bois et agencement"
+     },
+     "introduction": [
+      "La société MENUISERIE EXEMPLE fabrique et pose des menuiseries en bois. Le présent document accompagne le projet de plan de continuation soumis au tribunal."
+     ],
+     "procedure": [
+      "La procédure de redressement judiciaire a été ouverte par jugement du 12 octobre 2026. La période d'observation a été renouvelée en avril 2027.",
+      "Le passif déclaré et admis s'élève à 96 000 €. Le projet prévoit son apurement en dix échéances annuelles progressives."
+     ],
+     "ouverture": {
+      "immobilisations_nettes": 48000,
+      "dotations": [
+       14000,
+       12000,
+       10000
+      ],
+      "stocks": 12000,
+      "creances": 38000,
+      "tresorerie": 40000,
+      "capital": 20000,
+      "reserve_legale": 2000,
+      "reserves": -31000,
+      "comptes_courants": 0,
+      "fournisseurs": 17000,
+      "dettes_fiscales_sociales": 15000,
+      "deficit_reportable": 62000
+     },
+     "passif_plan": {
+      "libelle": "Passif admis",
+      "montant": 96000,
+      "echeances": [
+       4800,
+       4800,
+       9600
+      ]
+     },
+     "emprunts": [
+      {
+       "libelle": "Emprunt machine existant",
+       "montant": 20000,
+       "taux": 2.4,
+       "duree_mois": 30,
+       "existant": true,
+       "assurance_mensuelle": 0
+      }
+     ],
+     "activites": [
+      {
+       "libelle": "Fabrication et pose",
+       "type": "production",
+       "ca": 310000,
+       "croissance": [
+        3,
+        3
+       ],
+       "taux_marge": 62,
+       "tva": 10,
+       "tva_sur": "encaissements",
+       "delai_client_jours": 45
+      }
+     ],
+     "achats": {
+      "tva": 20,
+      "delai_fournisseurs_jours": 30,
+      "delai_frais_jours": 30,
+      "stock_jours": 30
+     },
+     "frais_generaux": [
+      {
+       "libelle": "Loyer de l'atelier",
+       "montant": 15600,
+       "croissance": 2,
+       "tva": 20
+      },
+      {
+       "libelle": "Énergie, entretien et carburant",
+       "montant": 17500,
+       "croissance": 2,
+       "tva": 20
+      },
+      {
+       "libelle": "Assurances",
+       "montant": 7800,
+       "croissance": 3,
+       "tva": 0
+      },
+      {
+       "libelle": "Honoraires",
+       "montant": [
+        9500,
+        6500,
+        6600
+       ],
+       "tva": 20
+      }
+     ],
+     "impots_taxes": [
+      {
+       "libelle": "Cotisation foncière des entreprises",
+       "montant": 1900,
+       "croissance": 2,
+       "mois_paiement": 6
+      }
+     ],
+     "salaires": [
+      {
+       "poste": "Menuisiers",
+       "effectif": 2,
+       "brut_mensuel": 2250,
+       "augmentation": 1.5,
+       "charges_patronales": 31,
+       "charges_salariales": 21
+      }
+     ],
+     "dirigeants": [
+      {
+       "nom": "Dominique EXEMPLE",
+       "remuneration": [
+        21000,
+        22000,
+        23000
+       ],
+       "taux_cotisations": 45
+      }
+     ]
+    }
+   },
+   "commande": [
+    "scripts/generate_previsionnel.py",
+    "h.json",
+    "dossier.pdf"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "n'équilibre pas"
+    ]
+   }
+  }
+ ]
+}
