@@ -46,8 +46,12 @@ mon-skill/
 ├─ SKILL.md          # frontmatter : name, description, category
 ├─ scripts/          # scripts Python exécutés par Claude
 ├─ references/       # documentation de référence chargée à la demande
-└─ assets/           # polices, logos, gabarits
+├─ assets/           # polices, logos, gabarits
+└─ tests/cas.json    # cas de test, avec des données inventées
 ```
+
+Le site exécute `tests/cas.json` dans un environnement isolé et en tire une partie
+du score technique affiché sur la fiche.
 
 ## Licence
 

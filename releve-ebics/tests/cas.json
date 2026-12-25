@@ -1,0 +1,110 @@
+{
+  "cas": [
+    {
+      "nom": "Relevé de deux opérations, relu par le contrôle",
+      "entrees": {
+        "operations.json": {
+          "compte": {
+            "banque": "99999",
+            "guichet": "00001",
+            "numero": "00000012345",
+            "devise": "EUR"
+          },
+          "solde_initial": {
+            "date": "31/12/2025",
+            "montant": 1000.0
+          },
+          "solde_final": {
+            "date": "31/01/2026",
+            "montant": 2184.0
+          },
+          "operations": [
+            {
+              "date": "05/01/2026",
+              "libelle": "PRLV FOURNISSEUR EXEMPLE",
+              "montant": -66.0
+            },
+            {
+              "date": "12/01/2026",
+              "libelle": "VIR CLIENT EXEMPLE",
+              "montant": 1250.0
+            }
+          ]
+        }
+      },
+      "commandes": [
+        [
+          "scripts/genere_cfonb120.py",
+          "operations.json",
+          "-o",
+          "releve.txt"
+        ],
+        [
+          "scripts/verifie_cfonb120.py",
+          "releve.txt"
+        ]
+      ],
+      "attendu": {
+        "code": 0,
+        "affiche": [
+          "CONFORME"
+        ],
+        "fichiers": {
+          "releve.txt": {
+            "contient": [
+              "PRLV FOURNISSEUR EXEMPLE",
+              "0000000000660}",
+              "0000000012500{",
+              "0000000021840{"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "nom": "Relevé déséquilibré refusé",
+      "entrees": {
+        "operations.json": {
+          "compte": {
+            "banque": "99999",
+            "guichet": "00001",
+            "numero": "00000012345",
+            "devise": "EUR"
+          },
+          "solde_initial": {
+            "date": "31/12/2025",
+            "montant": 1000.0
+          },
+          "solde_final": {
+            "date": "31/01/2026",
+            "montant": 2100.0
+          },
+          "operations": [
+            {
+              "date": "05/01/2026",
+              "libelle": "PRLV FOURNISSEUR EXEMPLE",
+              "montant": -66.0
+            },
+            {
+              "date": "12/01/2026",
+              "libelle": "VIR CLIENT EXEMPLE",
+              "montant": 1250.0
+            }
+          ]
+        }
+      },
+      "commande": [
+        "scripts/genere_cfonb120.py",
+        "operations.json",
+        "-o",
+        "releve.txt"
+      ],
+      "attendu": {
+        "code": 2,
+        "affiche": [
+          "ERREUR"
+        ]
+      }
+    }
+  ]
+}

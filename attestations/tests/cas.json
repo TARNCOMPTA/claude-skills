@@ -1,0 +1,84 @@
+{
+  "cas": [
+    {
+      "nom": "Attestation de chiffre d'affaires",
+      "entrees": {
+        "config.json": {
+          "beneficiaire": {
+            "nom": "EXEMPLE SARL",
+            "adresse": "1 rue de l'Exemple, 00000 VILLE"
+          },
+          "objet": "Je soussigné atteste que le chiffre d'affaires hors taxes de l'exercice 2025 s'élève à 125 000 €.",
+          "sections": [
+            {
+              "titre": "Chiffre d'affaires de l'exercice 2025",
+              "type": "rows",
+              "lignes": [
+                {
+                  "libelle": "Prestations de services",
+                  "valeur": "125 000 €"
+                }
+              ]
+            }
+          ],
+          "fait_a": "Ville",
+          "fait_le": "2026-01-15"
+        }
+      },
+      "commande": [
+        "scripts/generate_attestation.py",
+        "config.json",
+        "attestation.pdf"
+      ],
+      "attendu": {
+        "code": 0,
+        "fichiers": {
+          "attestation.pdf": {
+            "type": "pdf",
+            "contient": [
+              "EXEMPLE SARL",
+              "125 000",
+              "15 janvier 2026"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "nom": "Appel sans fichier de sortie refusé",
+      "entrees": {
+        "config.json": {
+          "beneficiaire": {
+            "nom": "EXEMPLE SARL",
+            "adresse": "1 rue de l'Exemple, 00000 VILLE"
+          },
+          "objet": "Je soussigné atteste que le chiffre d'affaires hors taxes de l'exercice 2025 s'élève à 125 000 €.",
+          "sections": [
+            {
+              "titre": "Chiffre d'affaires de l'exercice 2025",
+              "type": "rows",
+              "lignes": [
+                {
+                  "libelle": "Prestations de services",
+                  "valeur": "125 000 €"
+                }
+              ]
+            }
+          ],
+          "fait_a": "Ville",
+          "fait_le": "2026-01-15"
+        }
+      },
+      "commande": [
+        "scripts/generate_attestation.py",
+        "config.json"
+      ],
+      "attendu": {
+        "code": 1,
+        "affiche": [
+          "Usage"
+        ]
+      }
+    }
+  ]
+}
