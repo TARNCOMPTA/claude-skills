@@ -1,7 +1,10 @@
 ---
 name: previsionnel
 description: Génère un dossier prévisionnel financier PDF complet sur 3 exercices pour votre cabinet d'expertise comptable. Utiliser ce skill chaque fois que l'utilisateur demande un prévisionnel, un dossier prévisionnel, un business plan financier, un plan de financement, un dossier banque, un dossier de financement, un plan de continuation, un dossier tribunal, un prévisionnel pour création d'entreprise / reprise / cession, ou mentionne des termes comme "prévi", "BP financier", "compte de résultat prévisionnel", "plan de trésorerie prévisionnel", "bilan prévisionnel". Le livrable est un PDF de ~22 pages avec page de garde personnalisable, sommaire numéroté, 16 sections financières (investissements, financements, emprunts, CA, salaires, frais généraux, amortissements, compte de résultat, SIG, CAF, ratios, seuil de rentabilité, BFR, plan de financement, trésorerie, bilan), graphiques intégrés et annexes mensuelles trésorerie + TVA.
-category: Prévisionnel & financement
+license: MIT
+metadata:
+  category: Prévisionnel & financement
+  version: "1.1.0"
 ---
 
 # Skill : Dossier Prévisionnel
@@ -21,7 +24,7 @@ Ce skill se déclenche dès que l'utilisateur demande la production d'un dossier
 
 ### Étape 1 — Collecte des hypothèses
 
-Avant toute génération, collecter auprès de l'utilisateur les hypothèses du dossier. **Ne jamais inventer de chiffres** : si une donnée manque, la demander. Utiliser `ask_user_input_v0` pour les choix structurants, prose pour les nombres.
+Avant toute génération, collecter auprès de l'utilisateur les hypothèses du dossier. **Ne jamais inventer de chiffres** : si une donnée manque, la demander. Proposer des choix pour les options structurantes, une question ouverte pour les nombres.
 
 Données minimales à collecter :
 
@@ -38,7 +41,7 @@ Données minimales à collecter :
 
 ### Étape 2 — Rédaction de l'introduction
 
-Rédiger une introduction professionnelle de 4 à 6 paragraphes (style page 3 du modèle d'exemple) couvrant :
+Rédiger une introduction professionnelle de 4 à 6 paragraphes couvrant :
 - Le porteur de projet et sa motivation
 - Le contexte sectoriel et la cohérence du projet
 - Le concept / l'activité en détail
@@ -50,7 +53,7 @@ Style : ton institutionnel, troisième personne, formulations comme "M. X envisa
 
 ### Étape 3 — Calculs financiers
 
-Effectuer **tous** les calculs en Python avant la génération PDF. Voir `references/calculs.md` pour les formules détaillées.
+Effectuer **tous** les calculs en Python avant la génération PDF, dans un script écrit pour le dossier. Ne jamais calculer de tête.
 
 Tableaux à calculer dans l'ordre :
 1. Investissements & financements (avec écart de financement)
@@ -73,32 +76,32 @@ Tableaux à calculer dans l'ordre :
 
 ### Étape 4 — Génération PDF
 
-Utiliser le script `scripts/generate_previsionnel.py` qui produit un PDF au format A4 portrait reprenant exactement la charte de votre cabinet :
-- Page de garde bleue avec titre "DOSSIER PRÉVISIONNEL", sous-titre période, bloc client à gauche, bloc cabinet à droite, logo flèche stylisée
-- Pages intérieures : bandeau bleu en en-tête (raison sociale + activité + période), pagination "PAGE X/22" en pied
+Écrire un script Python (`reportlab` pour la mise en page, `matplotlib` pour les graphiques) qui reprend les résultats de l'étape 3 et produit un PDF au format A4 portrait. Mise en page par défaut, à adapter à la charte de votre cabinet :
+- Page de garde bleue avec titre "DOSSIER PRÉVISIONNEL", sous-titre période, bloc client à gauche, bloc cabinet à droite, logo du cabinet s'il est fourni
+- Pages intérieures : bandeau bleu en en-tête (raison sociale + activité + période), pagination "PAGE X/N" en pied, N étant le nombre réel de pages
 - Tableaux : ligne d'en-tête turquoise (#5BC5C5), lignes alternées blanc / bleu très clair (#E8F0FE), totaux en bleu (#E8F0FE) avec libellé bold
 - Titres de sections : numérotés (1. SOMMAIRE, 2. INTRODUCTION…), couleur bleu foncé (#1E3FCC), 14pt bold
 - Sous-titres : "Les investissements prévus sur la période :", couleur bleu (#1E3FCC), 11pt bold
-- Police : Calibri ou Helvetica par défaut
+- Police : Helvetica par défaut
 - Couleurs chiffres dans tableaux : noir / gris foncé pour les détails en italique
 - Graphiques : barres turquoise/orange/vert clair, fond grille gris pointillé
 - Dernière page : pavé bleu plein avec coordonnées cabinet en blanc
 
-Voir `references/charte_graphique.md` pour les codes couleurs exacts et la mise en page.
+Relire ensuite le PDF page par page : aucun tableau coupé, aucun texte qui déborde, un sommaire dont les numéros de page sont justes.
 
 ### Étape 5 — Livraison
 
-1. Sauvegarder le PDF dans `/mnt/user-data/outputs/` avec nom de fichier : `[RaisonSociale]-[AnneeDebut]-[AnneeFin]-Previsionnel.pdf`
-2. Appeler `present_files` avec ce chemin
+1. Nommer le PDF `[RaisonSociale]-[AnneeDebut]-[AnneeFin]-Previsionnel.pdf`
+2. Remettre ce fichier à l'utilisateur
 3. Message de livraison : court, sans postambule. Préciser le nombre de pages, la période couverte et inviter l'utilisateur à relire avant transmission au client / à la banque / au tribunal
 
 ## Règles strictes
 
-- **Branding** : toujours votre cabinet, 0 rue de l'Exemple, 00000 VOTRE VILLE, 00 00 00 00 00, contact@votre-cabinet.fr, http://www.votre-cabinet.fr
+- **Coordonnées du cabinet** : à remplacer ici par les vôtres. VOTRE CABINET, 0 rue de l'Exemple, 00000 VOTRE VILLE, 00 00 00 00 00, contact@votre-cabinet.fr, www.votre-cabinet.fr. Tant qu'elles ne sont pas remplies, les demander
 - **Aucune invention de chiffres** : tout chiffre absent doit être explicitement demandé à l'utilisateur. Si un chiffre est manifestement absurde ou incohérent (ex : CA croissant de 200% sans justification), signaler la cohérence à l'utilisateur avant de générer.
 - **Cohérence des totaux** : avant export PDF, vérifier obligatoirement que :
   - Le bilan équilibre : `Total Actif == Total Passif` à l'euro près sur chaque exercice
-  - La CAF + apports + cessions = investissements + remboursements emprunts + dividendes + variation BFR + variation trésorerie
+  - La CAF + apports + emprunts encaissés + cessions = investissements + remboursements emprunts + dividendes + variation BFR + variation trésorerie
   - La TVA collectée - TVA déductible = TVA due (mensuelle et annuelle)
   - Le résultat net du compte de résultat = résultat de l'exercice porté au bilan
   - Les amortissements cumulés au bilan = somme des DAP des exercices passés + exercice en cours
@@ -115,15 +118,6 @@ Voir `references/charte_graphique.md` pour les codes couleurs exacts et la mise 
 - **Période d'exercice** : format "MM/AAAA à MM/AAAA" en page de garde, "2026-2027" dans les colonnes de tableaux pour exercices décalés, "2026" pour exercices civils
 - **Style français professionnel** : majuscules accentuées (É, À), espaces insécables avant `:`, `;`, `?`, `!`, `%`
 - **Plan de continuation** : si type = redressement judiciaire, ajouter une section avant l'introduction avec rappel de la procédure (date jugement d'ouverture, période d'observation, etc.) et un échéancier de remboursement des créances déclarées
-
-## Fichiers du skill
-
-- `SKILL.md` (ce fichier) — workflow général
-- `references/calculs.md` — formules financières détaillées
-- `references/charte_graphique.md` — codes couleurs, polices, mises en page
-- `references/structure_pdf.md` — structure page par page du livrable
-- `scripts/generate_previsionnel.py` — script principal de génération PDF
-- `assets/logo_arrow.svg` — flèche stylisée du cabinet pour page de garde et pied de page
 
 ## Contrôles de cohérence financière (obligatoires avant export)
 
