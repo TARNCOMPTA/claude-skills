@@ -11,13 +11,11 @@ signature réels. Le script `scripts/generate_attestation.py` les cherche ici :
 ## Personnaliser le modèle
 
 1. Déposez `logo.png` et `signature.png` dans ce dossier.
-2. Ouvrez `scripts/generate_attestation.py` et remplacez les valeurs du
-   dictionnaire `CABINET` (nom, adresse, code postal, téléphone, email,
-   SIRET) ainsi que `SIGNATAIRE_DEFAUT` et `NUMERO_ORDRE_DEFAUT` par les
-   informations de votre cabinet.
-3. L'accent de couleur (`ACCENT_DEFAULT`, bordeaux par défaut) et les polices
-   se règlent dans le script et dans `scripts/style.css`.
+2. Ouvrez `cabinet.json`, dans ce même dossier, et remplacez les valeurs
+   d'exemple par celles de votre cabinet : nom, adresse, téléphone, courriel,
+   SIRET, signataire et numéro d'ordre.
+3. La couleur se règle dans ce fichier aussi (`accent`, bordeaux par défaut).
 
-Aucune de ces informations ne doit figurer dans le JSON de configuration :
-elles sont figées dans le script pour rester cohérentes sur toutes vos
+Aucune de ces informations n'a besoin de figurer dans le JSON d'une attestation :
+elles sont lues ici pour rester cohérentes sur toutes vos
 attestations.

@@ -15,12 +15,16 @@ Le fichier produit :
   - est écrit en latin-1 (ISO-8859-1), fins de ligne CRLF.
 
 Il exécute aussi des contrôles de cohérence et affiche un rapport.
+
+Code retour : 0 = contrôles bons ; 2 = fichier produit mais à vérifier ;
+1 = donnée inutilisable, aucun fichier produit.
 """
 
 import argparse
 import json
 import sys
 from datetime import datetime
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 # ---------------------------------------------------------------------------
 # Constantes de format
@@ -36,12 +40,30 @@ CONST_LEN = 180         # longueur totale de l'enregistrement constantes (ID)
 # ---------------------------------------------------------------------------
 
 
+# Caractères absents du latin-1, remplacés par leur équivalent
+EQUIVALENTS = str.maketrans({"\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-",
+                             "\u2014": "-", "\u2026": "...", "\u0153": "oe", "\u0152": "OE", "\u20ac": "EUR",
+                             "\u202f": " ", "\u00a0": " "})
+
+
+def nombre(value, champ="Montant"):
+    """Nombre du JSON (25000, 25000.5, "25 000,50") -> Decimal. Vide -> 0."""
+    if value is None or value == "":
+        return Decimal(0)
+    s = "".join(str(value).split()).replace("\u202f", "").replace("€", "").replace("%", "").replace(",", ".")
+    try:
+        d = Decimal(s)
+        if d.is_finite():
+            return d
+    except InvalidOperation:
+        pass
+    raise ValueError(f"{champ} illisible : {value!r}")
+
+
 def txt(value, length):
     """Texte cadré à gauche, complété d'espaces, tronqué à `length`."""
-    if value is None:
-        s = ""
-    else:
-        s = str(value)
+    s = "" if value is None else str(value).translate(EQUIVALENTS)
+    s = s.encode(ENCODING, errors="replace").decode(ENCODING)
     # neutraliser retours et caractères de séparation parasites
     s = s.replace("\n", " ").replace("\r", " ").replace("\t", " ")
     return s[:length].ljust(length)
@@ -50,15 +72,10 @@ def txt(value, length):
 def montant_centimes(value, length=13):
     """Montant (euros) -> centimes, cadré à droite, complété de zéros.
     Exemple : 2002,50 -> 0000000200250. None/absence -> zéros."""
-    if value is None or value == "":
-        cents = 0
-    else:
-        if isinstance(value, str):
-            value = value.replace(" ", "").replace(",", ".")
-        cents = int(round(float(value) * 100))
+    cents = int((nombre(value) * 100).quantize(Decimal(1), rounding=ROUND_HALF_UP))
     if cents < 0:
-        # QuadraIMMO ne gère pas de signe sur ces zones : on borne à 0.
-        cents = 0
+        # QuadraIMMO ne gère pas de signe : écrire 0 cacherait une erreur.
+        raise ValueError(f"Montant négatif impossible dans ce format : {value}")
     s = str(cents)
     if len(s) > length:
         raise ValueError(f"Montant trop grand pour {length} car. : {value}")
@@ -73,10 +90,7 @@ def date_jjmmaa(value, blank_if_empty=True):
     if isinstance(value, datetime):
         return value.strftime("%d%m%y")
     s = str(value).strip()
-    # déjà JJMMAA
-    if len(s) == 6 and s.isdigit():
-        return s
-    for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%d/%m/%y", "%d.%m.%Y", "%Y-%m-%d"):
+    for fmt in ("%d%m%y", "%d/%m/%Y", "%d-%m-%Y", "%d/%m/%y", "%d.%m.%Y", "%Y-%m-%d"):
         try:
             return datetime.strptime(s, fmt).strftime("%d%m%y")
         except ValueError:
@@ -88,9 +102,7 @@ def taux5(pct):
     """Taux en % -> ×100 sur 5 caractères. 5 -> 00500 ; 33,33 -> 03333."""
     if pct is None or pct == "":
         return "00000"
-    if isinstance(pct, str):
-        pct = pct.replace(",", ".")
-    v = int(round(float(pct) * 100))
+    v = int((nombre(pct, "Taux") * 100).quantize(Decimal(1), rounding=ROUND_HALF_UP))
     return str(v).zfill(5)
 
 
@@ -98,49 +110,45 @@ def duree3(years):
     """Durée en années sur 3 caractères. 20 -> 020."""
     if years is None or years == "":
         return "000"
-    return str(int(round(float(years)))).zfill(3)
+    return str(int(round(nombre(years, "Durée")))).zfill(3)
 
 
 def annees3(n):
     if n is None or n == "":
         return "000"
-    return str(int(round(float(n)))).zfill(3)
+    return str(int(round(nombre(n, "Années amorties")))).zfill(3)
 
 
 def coef_old(coef):
     """Coefficient dégressif ancienne zone (3 car.). 2,5 -> 025 ; 2 -> 020."""
     if coef is None or coef == "":
         return "000"
-    if isinstance(coef, str):
-        coef = coef.replace(",", ".")
-    return str(int(round(float(coef) * 10))).zfill(3)
+    return str(int(round(nombre(coef, "Coefficient") * 10))).zfill(3)
 
 
 def coef_new(coef):
     """Coefficient dégressif nouvelle zone 2 décimales (3 car.). 2,25 -> 225."""
     if coef is None or coef == "":
         return "000"
-    if isinstance(coef, str):
-        coef = coef.replace(",", ".")
-    return str(int(round(float(coef) * 100))).zfill(3)
+    return str(int(round(nombre(coef, "Coefficient") * 100))).zfill(3)
 
 
 def quantite5(q):
     if q is None or q == "":
         q = 1
-    return str(int(round(float(q)))).zfill(5)
+    return str(int(round(nombre(q, "Quantité")))).zfill(5)
 
 
 def cv3(v):
     if v is None or v == "":
         return "000"
-    return str(int(round(float(v)))).zfill(3)
+    return str(int(round(nombre(v, "Puissance")))).zfill(3)
 
 
 def co2_4(v):
     if v is None or v == "":
         return "0000"
-    return str(int(round(float(v)))).zfill(4)
+    return str(int(round(nombre(v, "CO2")))).zfill(4)
 
 
 def on(value, default="N"):
@@ -196,7 +204,7 @@ def build_constantes(c):
     return "".join(buf)
 
 
-def normalize_immo(im, index, warnings):
+def normalize_immo(im, index):
     """Complète les valeurs par défaut et champs dérivés d'une immobilisation."""
     r = dict(im)
 
@@ -206,7 +214,7 @@ def normalize_immo(im, index, warnings):
     else:
         r["num_immo"] = str(r["num_immo"]).zfill(5)
 
-    valeur = float(r.get("valeur_ht") or 0)
+    valeur = nombre(r.get("valeur_ht"), "Valeur HT")
 
     # Base d'amortissement = valeur HT par défaut
     if r.get("base_amort") in (None, ""):
@@ -219,10 +227,10 @@ def normalize_immo(im, index, warnings):
     duree_eco = r.get("duree_eco")
     taux_eco = r.get("taux_eco")
     if r["type_eco"] != "N":
-        if taux_eco in (None, "") and duree_eco not in (None, "", 0):
-            taux_eco = round(100.0 / float(duree_eco), 2)
-        if (duree_eco in (None, "", 0)) and taux_eco not in (None, "", 0):
-            duree_eco = round(100.0 / float(taux_eco))
+        if taux_eco in (None, "") and nombre(duree_eco, "Durée") > 0:
+            taux_eco = round(100 / nombre(duree_eco), 2)
+        if nombre(duree_eco, "Durée") == 0 and nombre(taux_eco, "Taux") > 0:
+            duree_eco = int(round(100 / nombre(taux_eco)))
     r["duree_eco"] = duree_eco
     r["taux_eco"] = taux_eco
 
@@ -243,19 +251,19 @@ def normalize_immo(im, index, warnings):
     if r.get("dotation_fiscal") in (None, ""):
         r["dotation_fiscal"] = r.get("dotation_eco", 0)
 
-    amort_ant = float(r.get("amort_ant_eco") or 0)
-    dotation = float(r.get("dotation_eco") or 0)
+    amort_ant = nombre(r.get("amort_ant_eco"), "Amortissements antérieurs")
+    dotation = nombre(r.get("dotation_eco"), "Dotation")
 
     # VNC = valeur - (amort antérieurs + dotation) par défaut
     if r.get("vnc") in (None, ""):
-        r["vnc"] = max(valeur - amort_ant - dotation, 0.0)
+        r["vnc"] = max(valeur - amort_ant - dotation, Decimal(0))
 
     # État par défaut
     if not r.get("etat"):
-        if valeur > 0 and (amort_ant + dotation) >= valeur - 0.01:
+        if r.get("date_cession"):
+            r["etat"] = "C"   # cédée, même si elle est totalement amortie
+        elif valeur > 0 and (amort_ant + dotation) >= valeur - Decimal("0.01"):
             r["etat"] = "A"   # amortie
-        elif r.get("date_cession"):
-            r["etat"] = "C"   # cédée
         else:
             r["etat"] = "E"   # en cours
     r["etat"] = str(r["etat"]).upper()[:1]
@@ -343,15 +351,21 @@ def build_immo(r):
 # ---------------------------------------------------------------------------
 
 
+def jour(value):
+    """Date lue, ou None si elle est absente."""
+    s = date_jjmmaa(value).strip()
+    return datetime.strptime(s, "%d%m%y") if s else None
+
+
 def controles(immos):
     lignes = []
     nums = []
     for i, r in enumerate(immos):
         tag = f"#{i + 1} ({r.get('libelle') or r.get('num_immo')})"
-        valeur = float(r.get("valeur_ht") or 0)
-        amort = float(r.get("amort_ant_eco") or 0)
-        dot = float(r.get("dotation_eco") or 0)
-        vnc = float(r.get("vnc") or 0)
+        valeur = nombre(r.get("valeur_ht"))
+        amort = nombre(r.get("amort_ant_eco"))
+        dot = nombre(r.get("dotation_eco"))
+        vnc = nombre(r.get("vnc"))
 
         if valeur <= 0:
             lignes.append(f"[ERREUR] {tag} : valeur HT nulle ou absente.")
@@ -359,16 +373,27 @@ def controles(immos):
             lignes.append(f"[ERREUR] {tag} : compte d'immobilisation absent.")
         elif not str(r.get("compte")).startswith("2"):
             lignes.append(f"[INFO]   {tag} : compte {r.get('compte')} hors classe 2 (à vérifier).")
+        if len(str(r.get("compte") or "")) > 8:
+            lignes.append(f"[ERREUR] {tag} : compte {r['compte']} de plus de 8 caractères, coupé dans le fichier.")
+        if len(str(r.get("num_immo"))) > 5:
+            lignes.append(f"[ERREUR] {tag} : n° d'immobilisation {r['num_immo']} de plus de 5 caractères, coupé dans le fichier.")
         if not r.get("date_mise_service"):
             lignes.append(f"[ALERTE] {tag} : date de mise en service absente.")
-        if amort + dot > valeur + 0.01 and valeur > 0:
+        achat, service, cession = (jour(r.get(c)) for c in ("date_acquisition", "date_mise_service", "date_cession"))
+        if achat and service and service < achat:
+            lignes.append(f"[INFO]   {tag} : mise en service avant l'acquisition.")
+        if cession and (achat or service) and cession < (achat or service):
+            lignes.append(f"[ALERTE] {tag} : cession avant l'acquisition.")
+        if cession and r.get("etat") != "C":
+            lignes.append(f"[ALERTE] {tag} : date de cession fournie mais état « {r.get('etat')} ».")
+        if amort + dot > valeur + Decimal("0.01") and valeur > 0:
             lignes.append(
                 f"[ALERTE] {tag} : amort. antérieurs + dotation ({amort + dot:.2f}) "
                 f"> valeur HT ({valeur:.2f})."
             )
         # cohérence VNC
-        vnc_theo = max(valeur - amort - dot, 0.0)
-        if abs(vnc - vnc_theo) > 0.02:
+        vnc_theo = max(valeur - amort - dot, Decimal(0))
+        if abs(vnc - vnc_theo) > Decimal("0.02"):
             lignes.append(
                 f"[INFO]   {tag} : VNC fournie ({vnc:.2f}) ≠ valeur - amort - dotation "
                 f"({vnc_theo:.2f})."
@@ -377,9 +402,14 @@ def controles(immos):
         t = r.get("type_eco")
         duree = r.get("duree_eco")
         taux = r.get("taux_eco")
-        if t == "L" and duree and taux:
-            attendu = round(100.0 / float(duree), 2)
-            if abs(float(taux) - attendu) > 0.5:
+        if t == "L" and nombre(duree) > 0 and nombre(taux) > 0:
+            # Une annuité linéaire pleine est un maximum : au-delà, cumul et dotation sont souvent confondus
+            pleine = nombre(r.get("base_amort")) / nombre(duree)
+            if dot > pleine + 1:
+                lignes.append(f"[ALERTE] {tag} : dotation {dot:.2f} supérieure à une annuité pleine "
+                              f"({pleine:.2f}). Cumul et dotation confondus ?")
+            attendu = round(100 / nombre(duree), 2)
+            if abs(nombre(taux) - attendu) > Decimal("0.5"):
                 lignes.append(
                     f"[INFO]   {tag} : taux linéaire {taux}% ≠ 100/durée "
                     f"({attendu}% pour {duree} ans)."
@@ -401,30 +431,36 @@ def controles(immos):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Génère un fichier ASCII QuadraIMMO.")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("json_path", help="Fichier JSON d'entrée.")
     ap.add_argument("-o", "--output", default=None, help="Fichier de sortie (.txt).")
     args = ap.parse_args()
 
-    with open(args.json_path, encoding="utf-8") as f:
-        data = json.load(f)
+    try:
+        with open(args.json_path, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError) as ex:
+        sys.exit(f"ERREUR : fichier JSON illisible ({ex}).")
 
     nom_dossier = data.get("nom_dossier", "DOSSIER")
     immos_in = data.get("immobilisations", [])
     if not immos_in:
         sys.exit("Aucune immobilisation dans le JSON (clé 'immobilisations').")
 
-    warnings = []
-    immos = [normalize_immo(im, i, warnings) for i, im in enumerate(immos_in)]
-
-    lignes = []
+    immos, lignes = [], []
     # Enregistrement constantes uniquement si demandé (dossier non existant)
     if data.get("constantes"):
         c = dict(data["constantes"])
         c.setdefault("nom_dossier", nom_dossier)
         lignes.append(build_constantes(c))
-    for r in immos:
-        lignes.append(build_immo(r))
+    for i, im in enumerate(immos_in):
+        try:
+            r = normalize_immo(im, i)
+            lignes.append(build_immo(r))
+            immos.append(r)
+        except ValueError as ex:
+            sys.exit(f"ERREUR : immobilisation {i + 1} ({im.get('libelle', '?')}) : {ex}. Aucun fichier produit.")
+    rapport = controles(immos)
 
     # Nom de fichier
     out = args.output
@@ -441,14 +477,15 @@ def main():
     print(f"Fichier QuadraIMMO généré : {out}")
     print(f"Dossier          : {nom_dossier}")
     print(f"Immobilisations  : {len(immos)}")
-    total = sum(float(r.get('valeur_ht') or 0) for r in immos)
+    total = sum(nombre(r.get("valeur_ht")) for r in immos)
     print(f"Total valeur HT  : {total:,.2f} €".replace(",", " ").replace(".", ","))
     print(f"Encodage         : {ENCODING} | fins de ligne CRLF | 480 car./ligne")
     print("-" * 64)
     print("Contrôles de cohérence :")
-    for l in controles(immos):
+    for l in rapport:
         print("  " + l)
     print("=" * 64)
+    sys.exit(2 if any(l.startswith(("[ERREUR]", "[ALERTE]")) for l in rapport) else 0)
 
 
 if __name__ == "__main__":

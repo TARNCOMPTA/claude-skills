@@ -1,0 +1,68 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [4 0 R 6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 5 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 773 >>
+stream
+BT /F1 9 Tf 40 802 Td (3310-CA3-SD) Tj ET
+BT /F1 9 Tf 40 782 Td (P\311RIODE DE D\311CLARATION JANVIER 2026) Tj ET
+BT /F1 9 Tf 40 762 Td (D\351nomination de l'\351tablissement) Tj ET
+BT /F1 9 Tf 320 762 Td (EXEMPLE SARL) Tj ET
+BT /F1 9 Tf 40 742 Td (FR 44 123 456 789 000 12) Tj ET
+BT /F1 9 Tf 40 702 Td (Ventes, prestations de services) Tj ET
+BT /F1 9 Tf 330 702 Td (0979) Tj ET
+BT /F1 9 Tf 380 702 Td (1 000) Tj ET
+BT /F1 9 Tf 380 662 Td (Base hors taxe) Tj ET
+BT /F1 9 Tf 490 662 Td (Taxe due) Tj ET
+BT /F1 9 Tf 40 642 Td (Taux normal 20 %) Tj ET
+BT /F1 9 Tf 330 642 Td (0207) Tj ET
+BT /F1 9 Tf 390 642 Td (1 000) Tj ET
+BT /F1 9 Tf 500 642 Td (200) Tj ET
+BT /F1 9 Tf 40 582 Td (Total de la TVA brute due \050lignes 08 \340 5B\051) Tj ET
+BT /F1 9 Tf 500 582 Td (200) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 7 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+7 0 obj
+<< /Length 483 >>
+stream
+BT /F1 9 Tf 40 802 Td (Autres biens et services) Tj ET
+BT /F1 9 Tf 330 802 Td (0702) Tj ET
+BT /F1 9 Tf 500 802 Td (500) Tj ET
+BT /F1 9 Tf 40 762 Td (Total TVA d\351ductible \050lignes 19 \340 2C\051) Tj ET
+BT /F1 9 Tf 500 762 Td (500) Tj ET
+BT /F1 9 Tf 40 722 Td (Cr\351dit de TVA) Tj ET
+BT /F1 9 Tf 330 722 Td (0705) Tj ET
+BT /F1 9 Tf 500 722 Td (300) Tj ET
+BT /F1 9 Tf 40 702 Td (Cr\351dit \340 reporter) Tj ET
+BT /F1 9 Tf 330 702 Td (8003) Tj ET
+BT /F1 9 Tf 500 702 Td (300) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000344 00000 n 
+0000001168 00000 n 
+0000001294 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1828
+%%EOF

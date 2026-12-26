@@ -1,0 +1,46 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [4 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 5 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 715 >>
+stream
+40 480 260 330 re S
+BT /F1 16 Tf 54 780 Td (BOULANGERIE EXEMPLE) Tj ET
+BT /F1 11 Tf 54 750 Td (1 rue Fictive 00000 VILLE) Tj ET
+BT /F1 11 Tf 54 726 Td (15/01/2026  08:12) Tj ET
+BT /F1 11 Tf 54 678 Td (2 BAGUETTES        2,40) Tj ET
+BT /F1 11 Tf 54 654 Td (1 TARTE           18,00) Tj ET
+BT /F1 11 Tf 54 606 Td (TOTAL TTC EUR     20,40) Tj ET
+BT /F1 11 Tf 54 582 Td (CB               20,40) Tj ET
+40 80 260 330 re S
+BT /F1 16 Tf 54 380 Td (STATION EXEMPLE) Tj ET
+BT /F1 11 Tf 54 350 Td (Route Fictive 00000 VILLE) Tj ET
+BT /F1 11 Tf 54 326 Td (16/01/2026  18:40) Tj ET
+BT /F1 11 Tf 54 278 Td (GAZOLE  35,20 L) Tj ET
+BT /F1 11 Tf 54 254 Td (PRIX/L   1,650) Tj ET
+BT /F1 11 Tf 54 206 Td (TOTAL TTC EUR     58,08) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000338 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1104
+%%EOF

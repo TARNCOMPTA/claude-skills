@@ -15,7 +15,11 @@ description: >
   amortissements est fourni pour l'intégrer en compta. Le livrable est un
   fichier .txt à positions fixes (480 car./ligne, montants en centimes, dates
   JJMMAA, taux ×100, latin-1), avec rapport de contrôle.
-category: Comptabilité
+license: MIT
+metadata:
+  category: Comptabilité
+  version: "1.1.0"
+  exemples: "Transforme cet état des immobilisations en fichier d'import MyUnisoft ; Fais le fichier Quadra immo de ce dossier ; Reprends les immobilisations de ce tableau Excel dans MyUnisoft"
 ---
 
 # Import immobilisations MyUnisoft (format Quadra)
@@ -27,7 +31,7 @@ l'éditeur d'immobilisations **Quadra**, puis choix du fichier.
 
 ## Quand l'utiliser
 
-Dès qu'l'utilisateur veut intégrer / reprendre des immobilisations dans un dossier
+Dès que l'utilisateur veut intégrer / reprendre des immobilisations dans un dossier
 MyUnisoft à partir d'un tableau d'immobilisations, d'un état des amortissements,
 d'un export d'un ancien logiciel, d'un PDF, d'un Excel/CSV ou d'une saisie
 manuelle.
@@ -45,13 +49,13 @@ déjà ouvert).
 ### 2. Lire la source des immobilisations
 
 La source peut être :
-- un **Excel/CSV** (tableau des immobilisations) → utiliser le skill `xlsx` ou
-  lire le CSV directement (colonnes usuelles : compte, libellé, date
+- un **Excel/CSV** (tableau des immobilisations) → le lire avec `openpyxl` ou
+  directement pour un CSV (colonnes usuelles : compte, libellé, date
   d'acquisition/mise en service, valeur HT, durée, mode, amortissements
   antérieurs, dotation, VNC) ;
-- un **PDF** (état des immobilisations, plan d'amortissement) → skill
-  `pdf-reading` ; si scanné, OCR puis **relire attentivement** les colonnes
-  chiffrées (l'OCR décale souvent les colonnes et confond `,`/`.`) ;
+- un **PDF** (état des immobilisations, plan d'amortissement) → lecture
+  directe (`pdfplumber`) ; si scanné, le lire à l'image puis **relire attentivement** les
+  colonnes chiffrées (la reconnaissance décale souvent les colonnes et confond `,`/`.`) ;
 - une **saisie manuelle** dictée par l'utilisateur.
 
 Extraire, pour chaque immobilisation : compte, libellé, dates
@@ -117,21 +121,30 @@ Le script contrôle notamment :
 - **valeur HT > 0** et **compte renseigné** (classe 2 attendue) ;
 - **date de mise en service présente** ;
 - **amort. antérieurs + dotation ≤ valeur HT** (pas de sur-amortissement) ;
+- **dotation ≤ une annuité pleine** (sinon cumul et dotation sont confondus) ;
+- date et état de **cession** cohérents ;
+- compte et n° d'immobilisation assez courts pour leur zone ;
 - cohérence **VNC** = valeur − amort − dotation ;
 - cohérence **taux linéaire / durée** ;
 - **unicité des n° d'immobilisation**.
 
 Si une **[ERREUR]** ou une **[ALERTE]** apparaît, la signaler à l'utilisateur et
 vérifier l'extraction avant de présenter le fichier (souvent : virgule mal lue,
-colonne décalée par l'OCR, ou confusion cumul/dotation). Le fichier est tout de
-même généré pour inspection.
+colonne décalée, ou confusion cumul/dotation).
+
+Code retour : `0` tout est bon ; `2` fichier produit mais à vérifier ; `1` donnée
+inutilisable (montant négatif, date impossible…), aucun fichier produit.
 
 ### 6. Présenter le livrable
 
-Présenter le `.txt` avec `present_files`, accompagné d'un résumé court du rapport
+Remettre le `.txt` à l'utilisateur, accompagné d'un résumé court du rapport
 (nombre d'immobilisations, total valeur HT, statut des contrôles). Rappeler que
 l'import se fait dans MyUnisoft via **Tenue > Flux > Imports**, éditeur
 d'immobilisations **Quadra**, dans le dossier concerné.
+
+## Dépendances
+
+Python 3, sans bibliothèque à installer pour `scripts/build_immo_quadra.py`.
 
 ## Notes
 

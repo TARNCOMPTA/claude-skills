@@ -1,0 +1,343 @@
+{
+ "cas": [
+  {
+   "nom": "Domiciliation gratuite et membre d'une SCM",
+   "entrees": {
+    "scan.pdf": {
+     "fichier": "formulaire-schema-pdf.txt"
+    },
+    "data.json": {
+     "date_debut_activite": "01/03/2026",
+     "date_cloture_1er_exercice": "31/12/2026",
+     "comptable_nom_adresse": "Cabinet EXEMPLE – 2 rue Fictive, 00000 VILLE",
+     "comptable_tel_courriel": "contact@exemple.fr",
+     "superficie_totale": "45 m²",
+     "chk_domiciliation_gratuite": true,
+     "statut_detail": "Propriétaire : Mme EXEMPLE. Société hébergeante : SCM FICTIVE, 1 rue Fictive, 00000 VILLE. Convention du 01/03/2026 jointe.",
+     "autres_locataires": "M. MODÈLE (associé de la SCM FICTIVE)",
+     "chk_membre_scm": true,
+     "membre_scm_detail": "SCM FICTIVE – 50 % – surface à titre privatif : néant (locaux partagés)",
+     "cadre5": [
+      "Transfert du cabinet au 01/03/2026.",
+      "Début d'activité à l'ancienne adresse : 05/09/2020."
+     ]
+    }
+   },
+   "commande": [
+    "scripts/fill_751sd.py",
+    "--scan",
+    "scan.pdf",
+    "--config",
+    "data.json",
+    "--out",
+    "rempli.pdf"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "la convention ou l'autorisation de domiciliation",
+     "LAISSÉ VIDE"
+    ],
+    "fichiers": {
+     "rempli.pdf": {
+      "type": "pdf",
+      "contient": [
+       "01/03/2026",
+       "Société hébergeante : SCM FICTIVE",
+       "M. MODÈLE",
+       "SCHEMA D'ESSAI"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Images de relecture",
+   "entrees": {
+    "scan.pdf": {
+     "fichier": "formulaire-schema-pdf.txt"
+    },
+    "data.json": {
+     "date_debut_activite": "01/03/2026",
+     "date_cloture_1er_exercice": "31/12/2026",
+     "comptable_nom_adresse": "Cabinet EXEMPLE – 2 rue Fictive, 00000 VILLE",
+     "comptable_tel_courriel": "contact@exemple.fr",
+     "superficie_totale": "45 m²",
+     "chk_domiciliation_gratuite": true,
+     "statut_detail": "Propriétaire : Mme EXEMPLE. Société hébergeante : SCM FICTIVE, 1 rue Fictive, 00000 VILLE. Convention du 01/03/2026 jointe.",
+     "autres_locataires": "M. MODÈLE (associé de la SCM FICTIVE)",
+     "chk_membre_scm": true,
+     "membre_scm_detail": "SCM FICTIVE – 50 % – surface à titre privatif : néant (locaux partagés)",
+     "cadre5": [
+      "Transfert du cabinet au 01/03/2026.",
+      "Début d'activité à l'ancienne adresse : 05/09/2020."
+     ]
+    }
+   },
+   "commande": [
+    "scripts/fill_751sd.py",
+    "--scan",
+    "scan.pdf",
+    "--config",
+    "data.json",
+    "--out",
+    "rempli.pdf",
+    "--apercu"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "image : rempli-1.png",
+     "image : rempli-2.png"
+    ]
+   }
+  },
+  {
+   "nom": "Grille de calibrage",
+   "entrees": {
+    "scan.pdf": {
+     "fichier": "formulaire-schema-pdf.txt"
+    },
+    "data.json": {}
+   },
+   "commande": [
+    "scripts/fill_751sd.py",
+    "--scan",
+    "scan.pdf",
+    "--check"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "image : calib-2.png"
+    ]
+   }
+  },
+  {
+   "nom": "Locataire : le bail est réclamé",
+   "entrees": {
+    "scan.pdf": {
+     "fichier": "formulaire-schema-pdf.txt"
+    },
+    "data.json": {
+     "date_debut_activite": "01/03/2026",
+     "chk_locataire": true
+    }
+   },
+   "commande": [
+    "scripts/fill_751sd.py",
+    "--scan",
+    "scan.pdf",
+    "--config",
+    "data.json",
+    "--out",
+    "rempli.pdf"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "le bail",
+     "statut_detail vide"
+    ]
+   }
+  },
+  {
+   "nom": "Texte trop long : signalé",
+   "entrees": {
+    "scan.pdf": {
+     "fichier": "formulaire-schema-pdf.txt"
+    },
+    "data.json": {
+     "date_debut_activite": "01/03/2026",
+     "date_cloture_1er_exercice": "31/12/2026",
+     "comptable_nom_adresse": "Cabinet EXEMPLE – 2 rue Fictive, 00000 VILLE",
+     "comptable_tel_courriel": "contact@exemple.fr",
+     "superficie_totale": "45 m²",
+     "chk_domiciliation_gratuite": true,
+     "statut_detail": "Propriétaire : société civile immobilière EXEMPLE, société civile immobilière EXEMPLE, société civile immobilière EXEMPLE, société civile immobilière EXEMPLE, société civile immobilière EXEMPLE, société civile immobilière EXEMPLE, société civile immobilière EXEMPLE, société civile immobilière EXEMPLE, ",
+     "autres_locataires": "M. MODÈLE (associé de la SCM FICTIVE)",
+     "chk_membre_scm": true,
+     "membre_scm_detail": "SCM FICTIVE – 50 % – surface à titre privatif : néant (locaux partagés)",
+     "cadre5": [
+      "Transfert du cabinet au 01/03/2026.",
+      "Début d'activité à l'ancienne adresse : 05/09/2020."
+     ]
+    }
+   },
+   "commande": [
+    "scripts/fill_751sd.py",
+    "--scan",
+    "scan.pdf",
+    "--config",
+    "data.json",
+    "--out",
+    "rempli.pdf"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "« statut_detail » dépasse le cadre"
+    ]
+   }
+  },
+  {
+   "nom": "Deux statuts cochés : refusé",
+   "entrees": {
+    "scan.pdf": {
+     "fichier": "formulaire-schema-pdf.txt"
+    },
+    "data.json": {
+     "date_debut_activite": "01/03/2026",
+     "date_cloture_1er_exercice": "31/12/2026",
+     "comptable_nom_adresse": "Cabinet EXEMPLE – 2 rue Fictive, 00000 VILLE",
+     "comptable_tel_courriel": "contact@exemple.fr",
+     "superficie_totale": "45 m²",
+     "chk_domiciliation_gratuite": true,
+     "statut_detail": "Propriétaire : Mme EXEMPLE. Société hébergeante : SCM FICTIVE, 1 rue Fictive, 00000 VILLE. Convention du 01/03/2026 jointe.",
+     "autres_locataires": "M. MODÈLE (associé de la SCM FICTIVE)",
+     "chk_membre_scm": true,
+     "membre_scm_detail": "SCM FICTIVE – 50 % – surface à titre privatif : néant (locaux partagés)",
+     "cadre5": [
+      "Transfert du cabinet au 01/03/2026.",
+      "Début d'activité à l'ancienne adresse : 05/09/2020."
+     ],
+     "chk_locataire": true
+    }
+   },
+   "commande": [
+    "scripts/fill_751sd.py",
+    "--scan",
+    "scan.pdf",
+    "--config",
+    "data.json",
+    "--out",
+    "rempli.pdf"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "un seul statut d'occupation",
+     "aucun PDF produit"
+    ]
+   }
+  },
+  {
+   "nom": "Nom de champ mal écrit : le bon est proposé",
+   "entrees": {
+    "scan.pdf": {
+     "fichier": "formulaire-schema-pdf.txt"
+    },
+    "data.json": {
+     "date_debut_activite": "01/03/2026",
+     "date_cloture_1er_exercice": "31/12/2026",
+     "comptable_nom_adresse": "Cabinet EXEMPLE – 2 rue Fictive, 00000 VILLE",
+     "comptable_tel_courriel": "contact@exemple.fr",
+     "superficie_totale": "45 m²",
+     "chk_domiciliation_gratuite": true,
+     "statut_detail": "Propriétaire : Mme EXEMPLE. Société hébergeante : SCM FICTIVE, 1 rue Fictive, 00000 VILLE. Convention du 01/03/2026 jointe.",
+     "autres_locataires": "M. MODÈLE (associé de la SCM FICTIVE)",
+     "chk_membre_scm": true,
+     "membre_scm_detail": "SCM FICTIVE – 50 % – surface à titre privatif : néant (locaux partagés)",
+     "cadre5": [
+      "Transfert du cabinet au 01/03/2026.",
+      "Début d'activité à l'ancienne adresse : 05/09/2020."
+     ],
+     "date_debut_activitee": "01/03/2026"
+    }
+   },
+   "commande": [
+    "scripts/fill_751sd.py",
+    "--scan",
+    "scan.pdf",
+    "--config",
+    "data.json",
+    "--out",
+    "rempli.pdf"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "vouliez-vous dire « date_debut_activite »"
+    ]
+   }
+  },
+  {
+   "nom": "Coordonnées d'exemple oubliées : refusé",
+   "entrees": {
+    "scan.pdf": {
+     "fichier": "formulaire-schema-pdf.txt"
+    },
+    "data.json": {
+     "date_debut_activite": "01/03/2026",
+     "date_cloture_1er_exercice": "31/12/2026",
+     "comptable_nom_adresse": "Votre Cabinet – 0 rue de l'Exemple, 00000 VOTRE VILLE",
+     "comptable_tel_courriel": "contact@exemple.fr",
+     "superficie_totale": "45 m²",
+     "chk_domiciliation_gratuite": true,
+     "statut_detail": "Propriétaire : Mme EXEMPLE. Société hébergeante : SCM FICTIVE, 1 rue Fictive, 00000 VILLE. Convention du 01/03/2026 jointe.",
+     "autres_locataires": "M. MODÈLE (associé de la SCM FICTIVE)",
+     "chk_membre_scm": true,
+     "membre_scm_detail": "SCM FICTIVE – 50 % – surface à titre privatif : néant (locaux partagés)",
+     "cadre5": [
+      "Transfert du cabinet au 01/03/2026.",
+      "Début d'activité à l'ancienne adresse : 05/09/2020."
+     ]
+    }
+   },
+   "commande": [
+    "scripts/fill_751sd.py",
+    "--scan",
+    "scan.pdf",
+    "--config",
+    "data.json",
+    "--out",
+    "rempli.pdf"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "contient encore l'exemple"
+    ]
+   }
+  },
+  {
+   "nom": "Verso du scan manquant : refusé",
+   "entrees": {
+    "scan.pdf": {
+     "fichier": "formulaire-recto-seul-pdf.txt"
+    },
+    "data.json": {
+     "date_debut_activite": "01/03/2026",
+     "date_cloture_1er_exercice": "31/12/2026",
+     "comptable_nom_adresse": "Cabinet EXEMPLE – 2 rue Fictive, 00000 VILLE",
+     "comptable_tel_courriel": "contact@exemple.fr",
+     "superficie_totale": "45 m²",
+     "chk_domiciliation_gratuite": true,
+     "statut_detail": "Propriétaire : Mme EXEMPLE. Société hébergeante : SCM FICTIVE, 1 rue Fictive, 00000 VILLE. Convention du 01/03/2026 jointe.",
+     "autres_locataires": "M. MODÈLE (associé de la SCM FICTIVE)",
+     "chk_membre_scm": true,
+     "membre_scm_detail": "SCM FICTIVE – 50 % – surface à titre privatif : néant (locaux partagés)",
+     "cadre5": [
+      "Transfert du cabinet au 01/03/2026.",
+      "Début d'activité à l'ancienne adresse : 05/09/2020."
+     ]
+    }
+   },
+   "commande": [
+    "scripts/fill_751sd.py",
+    "--scan",
+    "scan.pdf",
+    "--config",
+    "data.json",
+    "--out",
+    "rempli.pdf"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "il manque le verso"
+    ]
+   }
+  }
+ ]
+}

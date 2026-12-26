@@ -1,0 +1,535 @@
+{
+ "cas": [
+  {
+   "nom": "Trois pièces, une de travers et une à l'envers",
+   "entrees": {
+    "scan.png": {
+     "fichier": "scan-exemple.png"
+    },
+    "pieces.json": [
+     {
+      "page": "scan_p1.png",
+      "cadre": [
+       60,
+       70,
+       580,
+       630
+      ],
+      "date": "2026-01-15",
+      "nature": "Ticket de caisse",
+      "fournisseur": "Boulangerie Exemple",
+      "montant": "20,40"
+     },
+     {
+      "page": "scan_p1.png",
+      "cadre": [
+       632,
+       52,
+       1236,
+       688
+      ],
+      "angle": 7,
+      "date": "2026-01-16",
+      "nature": "Ticket CB carburant",
+      "fournisseur": "Station Exemple",
+      "montant": 58.08
+     },
+     {
+      "page": "scan_p1.png",
+      "cadre": [
+       200,
+       900,
+       720,
+       1460
+      ],
+      "angle": 180,
+      "date": "2026-01-17",
+      "nature": "Facture",
+      "fournisseur": "Papeterie Exemple",
+      "montant": null
+     }
+    ]
+   },
+   "commandes": [
+    [
+     "scripts/decoupe.py",
+     "rendre",
+     "scan.png",
+     "-o",
+     "."
+    ],
+    [
+     "scripts/decoupe.py",
+     "decouper",
+     "pieces.json",
+     "-o",
+     "sortie"
+    ],
+    [
+     "scripts/decoupe.py",
+     "controler",
+     "sortie",
+     "--pieces",
+     "3"
+    ]
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Lot correct : 3 PDF"
+    ]
+   }
+  },
+  {
+   "nom": "Noms des fichiers, montant illisible marqué à vérifier",
+   "entrees": {
+    "scan.png": {
+     "fichier": "scan-exemple.png"
+    },
+    "pieces.json": [
+     {
+      "page": "scan_p1.png",
+      "cadre": [
+       60,
+       70,
+       580,
+       630
+      ],
+      "date": "2026-01-15",
+      "nature": "Ticket de caisse",
+      "fournisseur": "Boulangerie Exemple",
+      "montant": "20,40"
+     },
+     {
+      "page": "scan_p1.png",
+      "cadre": [
+       632,
+       52,
+       1236,
+       688
+      ],
+      "angle": 7,
+      "date": "2026-01-16",
+      "nature": "Ticket CB carburant",
+      "fournisseur": "Station Exemple",
+      "montant": 58.08
+     },
+     {
+      "page": "scan_p1.png",
+      "cadre": [
+       200,
+       900,
+       720,
+       1460
+      ],
+      "angle": 180,
+      "date": "2026-01-17",
+      "nature": "Facture",
+      "fournisseur": "Papeterie Exemple",
+      "montant": null
+     }
+    ]
+   },
+   "commandes": [
+    [
+     "scripts/decoupe.py",
+     "rendre",
+     "scan.png",
+     "-o",
+     "."
+    ],
+    [
+     "scripts/decoupe.py",
+     "decouper",
+     "pieces.json",
+     "-o",
+     "sortie"
+    ]
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "2026-01-15_Ticket_de_caisse_Boulangerie-Exemple_20,40.pdf",
+     "2026-01-16_Ticket_CB_carburant_Station-Exemple_58,08.pdf",
+     "MONTANT-A-VERIFIER"
+    ]
+   }
+  },
+  {
+   "nom": "Un avoir garde son signe moins",
+   "entrees": {
+    "scan.png": {
+     "fichier": "scan-exemple.png"
+    },
+    "pieces.json": [
+     {
+      "page": "scan_p1.png",
+      "cadre": [
+       60,
+       70,
+       580,
+       630
+      ],
+      "date": "2026-01-15",
+      "nature": "Avoir",
+      "fournisseur": "Boulangerie Exemple",
+      "montant": -20.4
+     }
+    ]
+   },
+   "commandes": [
+    [
+     "scripts/decoupe.py",
+     "rendre",
+     "scan.png",
+     "-o",
+     "."
+    ],
+    [
+     "scripts/decoupe.py",
+     "decouper",
+     "pieces.json",
+     "-o",
+     "sortie"
+    ]
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "2026-01-15_Avoir_Boulangerie-Exemple_-20,40.pdf"
+    ]
+   }
+  },
+  {
+   "nom": "Scan au format PDF",
+   "entrees": {
+    "scan.pdf": {
+     "fichier": "scan-exemple-pdf.txt"
+    },
+    "pieces.json": [
+     {
+      "page": "scan_p1.png",
+      "cadre": [
+       100,
+       80,
+       850,
+       1020
+      ],
+      "date": "2026-01-15",
+      "nature": "Ticket de caisse",
+      "fournisseur": "Boulangerie Exemple",
+      "montant": "20,40"
+     },
+     {
+      "page": "scan_p1.png",
+      "cadre": [
+       100,
+       1190,
+       850,
+       2130
+      ],
+      "angle": 0,
+      "date": "2026-01-16",
+      "nature": "Ticket CB carburant",
+      "fournisseur": "Station Exemple",
+      "montant": 58.08
+     }
+    ]
+   },
+   "commandes": [
+    [
+     "scripts/decoupe.py",
+     "rendre",
+     "scan.pdf",
+     "-o",
+     "."
+    ],
+    [
+     "scripts/decoupe.py",
+     "decouper",
+     "pieces.json",
+     "-o",
+     "sortie"
+    ],
+    [
+     "scripts/decoupe.py",
+     "controler",
+     "sortie",
+     "--pieces",
+     "2"
+    ]
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Lot correct : 2 PDF"
+    ]
+   }
+  },
+  {
+   "nom": "Deux cadres qui se recouvrent : signalé",
+   "entrees": {
+    "scan.png": {
+     "fichier": "scan-exemple.png"
+    },
+    "pieces.json": [
+     {
+      "page": "scan_p1.png",
+      "cadre": [
+       60,
+       70,
+       580,
+       630
+      ],
+      "date": "2026-01-15",
+      "nature": "Ticket de caisse",
+      "fournisseur": "Boulangerie Exemple",
+      "montant": "20,40"
+     },
+     {
+      "page": "scan_p1.png",
+      "cadre": [
+       300,
+       70,
+       1200,
+       690
+      ],
+      "angle": 7,
+      "date": "2026-01-16",
+      "nature": "Ticket CB carburant",
+      "fournisseur": "Station Exemple",
+      "montant": 58.08
+     }
+    ]
+   },
+   "commandes": [
+    [
+     "scripts/decoupe.py",
+     "rendre",
+     "scan.png",
+     "-o",
+     "."
+    ],
+    [
+     "scripts/decoupe.py",
+     "decouper",
+     "pieces.json",
+     "-o",
+     "sortie"
+    ]
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "les cadres des pièces 1 et 2 se recouvrent"
+    ]
+   }
+  },
+  {
+   "nom": "Pièce oubliée : le contrôle le voit",
+   "entrees": {
+    "scan.png": {
+     "fichier": "scan-exemple.png"
+    },
+    "pieces.json": [
+     {
+      "page": "scan_p1.png",
+      "cadre": [
+       60,
+       70,
+       580,
+       630
+      ],
+      "date": "2026-01-15",
+      "nature": "Ticket de caisse",
+      "fournisseur": "Boulangerie Exemple",
+      "montant": "20,40"
+     },
+     {
+      "page": "scan_p1.png",
+      "cadre": [
+       632,
+       52,
+       1236,
+       688
+      ],
+      "angle": 7,
+      "date": "2026-01-16",
+      "nature": "Ticket CB carburant",
+      "fournisseur": "Station Exemple",
+      "montant": 58.08
+     }
+    ]
+   },
+   "commandes": [
+    [
+     "scripts/decoupe.py",
+     "rendre",
+     "scan.png",
+     "-o",
+     "."
+    ],
+    [
+     "scripts/decoupe.py",
+     "decouper",
+     "pieces.json",
+     "-o",
+     "sortie"
+    ],
+    [
+     "scripts/decoupe.py",
+     "controler",
+     "sortie",
+     "--pieces",
+     "3"
+    ]
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "2 PDF pour 3 pièce(s)"
+    ]
+   }
+  },
+  {
+   "nom": "Cadre posé sur du vide : page blanche",
+   "entrees": {
+    "scan.png": {
+     "fichier": "scan-exemple.png"
+    },
+    "pieces.json": [
+     {
+      "page": "scan_p1.png",
+      "cadre": [
+       60,
+       1500,
+       180,
+       1700
+      ],
+      "date": "2026-01-15",
+      "nature": "Ticket de caisse",
+      "fournisseur": "Boulangerie Exemple",
+      "montant": "20,40"
+     }
+    ]
+   },
+   "commandes": [
+    [
+     "scripts/decoupe.py",
+     "rendre",
+     "scan.png",
+     "-o",
+     "."
+    ],
+    [
+     "scripts/decoupe.py",
+     "decouper",
+     "pieces.json",
+     "-o",
+     "sortie"
+    ],
+    [
+     "scripts/decoupe.py",
+     "controler",
+     "sortie"
+    ]
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "page presque blanche"
+    ]
+   }
+  },
+  {
+   "nom": "Date impossible refusée",
+   "entrees": {
+    "scan.png": {
+     "fichier": "scan-exemple.png"
+    },
+    "pieces.json": [
+     {
+      "page": "scan_p1.png",
+      "cadre": [
+       60,
+       70,
+       580,
+       630
+      ],
+      "date": "2026-02-31",
+      "nature": "Ticket de caisse",
+      "fournisseur": "Boulangerie Exemple",
+      "montant": "20,40"
+     }
+    ]
+   },
+   "commandes": [
+    [
+     "scripts/decoupe.py",
+     "rendre",
+     "scan.png",
+     "-o",
+     "."
+    ],
+    [
+     "scripts/decoupe.py",
+     "decouper",
+     "pieces.json",
+     "-o",
+     "sortie"
+    ]
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "Aucun fichier produit"
+    ]
+   }
+  },
+  {
+   "nom": "Cadre hors de la page refusé",
+   "entrees": {
+    "scan.png": {
+     "fichier": "scan-exemple.png"
+    },
+    "pieces.json": [
+     {
+      "page": "scan_p1.png",
+      "cadre": [
+       60,
+       70,
+       5000,
+       630
+      ],
+      "date": "2026-01-15",
+      "nature": "Ticket de caisse",
+      "fournisseur": "Boulangerie Exemple",
+      "montant": "20,40"
+     }
+    ]
+   },
+   "commandes": [
+    [
+     "scripts/decoupe.py",
+     "rendre",
+     "scan.png",
+     "-o",
+     "."
+    ],
+    [
+     "scripts/decoupe.py",
+     "decouper",
+     "pieces.json",
+     "-o",
+     "sortie"
+    ]
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "hors de la page"
+    ]
+   }
+  }
+ ]
+}

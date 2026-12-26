@@ -14,7 +14,8 @@ license: MIT
 metadata:
   category: Comptabilité
   tags: TVA, CA3, MyUnisoft, import
-  version: "1.0.0"
+  version: "1.1.0"
+  exemples: "Reprends ces CA3 dans MyUnisoft ; Fais le fichier d'import TVA de janvier à juin ; Vérifie que les crédits de TVA se suivent sur ces déclarations"
 ---
 
 # Import TVA CA3 dans MyUnisoft
@@ -39,11 +40,11 @@ Seules les cases de saisie sont exportées. MyUnisoft calcule les taxes et les
 totaux (lignes 16, 23, 25, TD, 27, 28, 32) et refuse l'import s'ils sont envoyés
 (« Le champ est interdit dans un import »). Ils restent lus pour les contrôles.
 Les cases vides ou à 0 ne sont pas exportées ; le coefficient 22A ne l'est que
-s'il diffère de 100.
+s'il diffère de 100. Correspondance complète : `references/zones-ca3.md`.
 
 ## Procédure
 
-Prérequis : `pip install pdfplumber openpyxl`. Lancer les commandes depuis un
+Bibliothèques Python : `pdfplumber` et `openpyxl`, déjà présentes dans Claude. Lancer les commandes depuis un
 dossier de travail distinct de celui des PDF, avec `python3 -I`.
 
 1. **Lister les déclarations** (PDF, dossier ou ZIP) :

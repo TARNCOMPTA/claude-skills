@@ -17,6 +17,7 @@ Contrôles effectués :
   - dates JJMMAA valides ; cohérence banque/guichet/compte dans chaque relevé ;
   - ÉQUATION : ancien solde + somme des mouvements = nouveau solde.
 """
+import argparse
 import re
 import sys
 from datetime import datetime
@@ -74,10 +75,13 @@ def lit_enregistrements(chemin):
 
 
 def main():
-    if len(sys.argv) != 2:
-        print(__doc__)
-        sys.exit(1)
-    lignes = lit_enregistrements(sys.argv[1])
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("fichier", help="fichier CFONB 120 à contrôler")
+    chemin = p.parse_args().fichier
+    try:
+        lignes = lit_enregistrements(chemin)
+    except OSError as ex:
+        sys.exit("Fichier illisible : %s" % ex)
     if not lignes:
         print("Fichier vide.")
         sys.exit(1)

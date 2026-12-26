@@ -1,110 +1,389 @@
 {
-  "cas": [
-    {
-      "nom": "Relevé de deux opérations, relu par le contrôle",
-      "entrees": {
-        "operations.json": {
-          "compte": {
-            "banque": "99999",
-            "guichet": "00001",
-            "numero": "00000012345",
-            "devise": "EUR"
-          },
-          "solde_initial": {
-            "date": "31/12/2025",
-            "montant": 1000.0
-          },
-          "solde_final": {
-            "date": "31/01/2026",
-            "montant": 2184.0
-          },
-          "operations": [
-            {
-              "date": "05/01/2026",
-              "libelle": "PRLV FOURNISSEUR EXEMPLE",
-              "montant": -66.0
-            },
-            {
-              "date": "12/01/2026",
-              "libelle": "VIR CLIENT EXEMPLE",
-              "montant": 1250.0
-            }
-          ]
-        }
+ "cas": [
+  {
+   "nom": "Relevé de deux opérations, relu par le contrôle",
+   "entrees": {
+    "operations.json": {
+     "compte": {
+      "banque": "99999",
+      "guichet": "00001",
+      "numero": "00000012345",
+      "devise": "EUR"
+     },
+     "solde_initial": {
+      "date": "31/12/2025",
+      "montant": 1000.0
+     },
+     "solde_final": {
+      "date": "31/01/2026",
+      "montant": 2184.0
+     },
+     "operations": [
+      {
+       "date": "05/01/2026",
+       "libelle": "PRLV FOURNISSEUR EXEMPLE",
+       "montant": -66.0
       },
-      "commandes": [
-        [
-          "scripts/genere_cfonb120.py",
-          "operations.json",
-          "-o",
-          "releve.txt"
-        ],
-        [
-          "scripts/verifie_cfonb120.py",
-          "releve.txt"
-        ]
-      ],
-      "attendu": {
-        "code": 0,
-        "affiche": [
-          "CONFORME"
-        ],
-        "fichiers": {
-          "releve.txt": {
-            "contient": [
-              "PRLV FOURNISSEUR EXEMPLE",
-              "0000000000660}",
-              "0000000012500{",
-              "0000000021840{"
-            ]
-          }
-        }
+      {
+       "date": "12/01/2026",
+       "libelle": "VIR CLIENT EXEMPLE",
+       "montant": 1250.0
       }
-    },
-    {
-      "nom": "Relevé déséquilibré refusé",
-      "entrees": {
-        "operations.json": {
-          "compte": {
-            "banque": "99999",
-            "guichet": "00001",
-            "numero": "00000012345",
-            "devise": "EUR"
-          },
-          "solde_initial": {
-            "date": "31/12/2025",
-            "montant": 1000.0
-          },
-          "solde_final": {
-            "date": "31/01/2026",
-            "montant": 2100.0
-          },
-          "operations": [
-            {
-              "date": "05/01/2026",
-              "libelle": "PRLV FOURNISSEUR EXEMPLE",
-              "montant": -66.0
-            },
-            {
-              "date": "12/01/2026",
-              "libelle": "VIR CLIENT EXEMPLE",
-              "montant": 1250.0
-            }
-          ]
-        }
-      },
-      "commande": [
-        "scripts/genere_cfonb120.py",
-        "operations.json",
-        "-o",
-        "releve.txt"
-      ],
-      "attendu": {
-        "code": 2,
-        "affiche": [
-          "ERREUR"
-        ]
-      }
+     ]
     }
-  ]
+   },
+   "commandes": [
+    [
+     "scripts/genere_cfonb120.py",
+     "operations.json",
+     "-o",
+     "releve.txt"
+    ],
+    [
+     "scripts/verifie_cfonb120.py",
+     "releve.txt"
+    ]
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "CONFORME"
+    ],
+    "fichiers": {
+     "releve.txt": {
+      "contient": [
+       "PRLV FOURNISSEUR EXEMPLE",
+       "0000000000660}",
+       "0000000012500{",
+       "0000000021840{"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Relevé déséquilibré refusé",
+   "entrees": {
+    "operations.json": {
+     "compte": {
+      "banque": "99999",
+      "guichet": "00001",
+      "numero": "00000012345",
+      "devise": "EUR"
+     },
+     "solde_initial": {
+      "date": "31/12/2025",
+      "montant": 1000.0
+     },
+     "solde_final": {
+      "date": "31/01/2026",
+      "montant": 2100.0
+     },
+     "operations": [
+      {
+       "date": "05/01/2026",
+       "libelle": "PRLV FOURNISSEUR EXEMPLE",
+       "montant": -66.0
+      },
+      {
+       "date": "12/01/2026",
+       "libelle": "VIR CLIENT EXEMPLE",
+       "montant": 1250.0
+      }
+     ]
+    }
+   },
+   "commande": [
+    "scripts/genere_cfonb120.py",
+    "operations.json",
+    "-o",
+    "releve.txt"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "ERREUR"
+    ]
+   }
+  },
+  {
+   "nom": "Montants à la française, codes opération justes",
+   "entrees": {
+    "operations.json": {
+     "compte": {
+      "iban": "FR76 9999 9000 0100 0000 1234 537"
+     },
+     "solde_initial": {
+      "date": "31/12/2025",
+      "montant": "1 000,00"
+     },
+     "solde_final": {
+      "date": "31/01/2026",
+      "montant": "1 284,50"
+     },
+     "operations": [
+      {
+       "date": "05/01/2026",
+       "libelle": "COTISATION ENVIRONNEMENT",
+       "montant": "-15,50"
+      },
+      {
+       "date": "12/01/2026",
+       "libelle": "BOULANGERIE BORDEAUX",
+       "montant": "-200,00"
+      },
+      {
+       "date": "20/01/2026",
+       "libelle": "VIR CLIENT EXEMPLE",
+       "montant": "500,00",
+       "libelles_complementaires": [
+        "FACTURE 2026-001"
+       ]
+      }
+     ]
+    }
+   },
+   "commandes": [
+    [
+     "scripts/genere_cfonb120.py",
+     "operations.json",
+     "-o",
+     "releve.txt"
+    ],
+    [
+     "scripts/verifie_cfonb120.py",
+     "releve.txt"
+    ]
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "CONFORME",
+     "62 COTISATION ENVIRONNEMENT",
+     "91 BOULANGERIE BORDEAUX",
+     "05 VIR CLIENT EXEMPLE",
+     "FACTURE 2026-001"
+    ]
+   }
+  },
+  {
+   "nom": "Deux mois à la suite dans un fichier",
+   "entrees": {
+    "operations.json": {
+     "releves": [
+      {
+       "compte": {
+        "iban": "FR76 9999 9000 0100 0000 1234 537"
+       },
+       "solde_initial": {
+        "date": "31/12/2025",
+        "montant": 100
+       },
+       "solde_final": {
+        "date": "31/01/2026",
+        "montant": 150
+       },
+       "operations": [
+        {
+         "date": "10/01/2026",
+         "libelle": "VIR A",
+         "montant": 50
+        }
+       ]
+      },
+      {
+       "compte": {
+        "iban": "FR76 9999 9000 0100 0000 1234 537"
+       },
+       "solde_initial": {
+        "date": "31/01/2026",
+        "montant": 150
+       },
+       "solde_final": {
+        "date": "28/02/2026",
+        "montant": 120
+       },
+       "operations": [
+        {
+         "date": "10/02/2026",
+         "libelle": "PRLV B",
+         "montant": -30
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "commandes": [
+    [
+     "scripts/genere_cfonb120.py",
+     "operations.json",
+     "-o",
+     "releve.txt"
+    ],
+    [
+     "scripts/verifie_cfonb120.py",
+     "releve.txt"
+    ]
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "CONFORME",
+     "2 relevé(s)"
+    ]
+   }
+  },
+  {
+   "nom": "Mois qui ne se suivent pas : refusé",
+   "entrees": {
+    "operations.json": {
+     "releves": [
+      {
+       "compte": {
+        "iban": "FR76 9999 9000 0100 0000 1234 537"
+       },
+       "solde_initial": {
+        "date": "31/12/2025",
+        "montant": 100
+       },
+       "solde_final": {
+        "date": "31/01/2026",
+        "montant": 150
+       },
+       "operations": [
+        {
+         "date": "10/01/2026",
+         "libelle": "VIR A",
+         "montant": 50
+        }
+       ]
+      },
+      {
+       "compte": {
+        "iban": "FR76 9999 9000 0100 0000 1234 537"
+       },
+       "solde_initial": {
+        "date": "31/01/2026",
+        "montant": 155
+       },
+       "solde_final": {
+        "date": "28/02/2026",
+        "montant": 125
+       },
+       "operations": [
+        {
+         "date": "10/02/2026",
+         "libelle": "PRLV B",
+         "montant": -30
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "commande": [
+    "scripts/genere_cfonb120.py",
+    "operations.json",
+    "-o",
+    "releve.txt"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "ne se suivent pas"
+    ]
+   }
+  },
+  {
+   "nom": "IBAN mal lu : la clé le révèle",
+   "entrees": {
+    "operations.json": {
+     "compte": {
+      "iban": "FR76 9999 9000 0100 0000 1235 537"
+     },
+     "solde_initial": {
+      "date": "31/12/2025",
+      "montant": 100
+     },
+     "solde_final": {
+      "date": "31/01/2026",
+      "montant": 150
+     },
+     "operations": [
+      {
+       "date": "10/01/2026",
+       "libelle": "VIR A",
+       "montant": 50
+      }
+     ]
+    }
+   },
+   "commande": [
+    "scripts/genere_cfonb120.py",
+    "operations.json",
+    "-o",
+    "releve.txt"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "clé de l'IBAN fausse"
+    ]
+   }
+  },
+  {
+   "nom": "Opération hors de la période refusée",
+   "entrees": {
+    "operations.json": {
+     "compte": {
+      "iban": "FR76 9999 9000 0100 0000 1234 537"
+     },
+     "solde_initial": {
+      "date": "31/12/2025",
+      "montant": 100
+     },
+     "solde_final": {
+      "date": "31/01/2026",
+      "montant": 150
+     },
+     "operations": [
+      {
+       "date": "10/02/2026",
+       "libelle": "VIR A",
+       "montant": 50
+      }
+     ]
+    }
+   },
+   "commande": [
+    "scripts/genere_cfonb120.py",
+    "operations.json",
+    "-o",
+    "releve.txt"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "hors période"
+    ]
+   }
+  },
+  {
+   "nom": "Fichier de banque abîmé : non conforme",
+   "entrees": {
+    "recu.txt": "01999990000000001EUR2 TROP COURT\n"
+   },
+   "commande": [
+    "scripts/verifie_cfonb120.py",
+    "recu.txt"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "NON CONFORME"
+    ]
+   }
+  }
+ ]
 }

@@ -15,7 +15,11 @@ description: >
   Emprunts et Echéances au format exact attendu par MyUnisoft (séparateur
   point-virgule, décimales à la virgule, dates JJ/MM/AAAA, encodage latin-1),
   accompagné d'un rapport de contrôle de cohérence.
-category: Comptabilité
+license: MIT
+metadata:
+  category: Comptabilité
+  version: "1.1.0"
+  exemples: "Transforme ce tableau d'amortissement en ZIP pour MyUnisoft ; Fais le fichier d'import de ce prêt bancaire ; Intègre ces deux emprunts dans le dossier EXEMPLE"
 ---
 
 # Import emprunt MyUnisoft
@@ -42,9 +46,9 @@ assurance). Le `nom_dossier` doit correspondre au dossier MyUnisoft.
 ### 2. Lire le tableau d'amortissement
 
 Le fichier source est presque toujours un PDF. Lire son contenu :
-- PDF texte → extraction directe (skill `pdf-reading`).
-- PDF scanné → OCR (skill `pdf` / `pdf-reading`), puis **relire attentivement**
-  les colonnes (l'OCR confond souvent virgule/point et décale les colonnes).
+- PDF texte → extraction directe (`pdfplumber`).
+- PDF scanné → le lire à l'image ou par reconnaissance de texte, puis **relire
+  attentivement** les colonnes (la reconnaissance confond souvent virgule/point et décale les colonnes).
 
 Extraire, depuis l'en-tête du tableau :
 capital emprunté, taux nominal, durée, date de souscription/déblocage, date de
@@ -114,20 +118,30 @@ Le script :
 Le script contrôle notamment :
 - **Somme des capitaux remboursés = capital emprunté** (contrôle clé) ;
 - **Nombre d'échéances = durée** (pour un remboursement mensuel) ;
+- **intérêts de chaque ligne** proches de capital restant dû × taux ÷ 12, ce qui
+  désigne la ligne mal lue ;
+- échéances en double, montants négatifs ;
 - 1re échéance = date `Echeance1` déclarée ;
 - échéances rattachées à un emprunt existant ; montant > 0.
 
 Si une **[ALERTE]** ou une **[ERREUR]** apparaît, la signaler à l'utilisateur et
 vérifier l'extraction avant de présenter le fichier (souvent : virgule mal lue,
-échéance manquante, ou dernière échéance d'ajustement). Le ZIP est tout de même
-généré pour inspection.
+échéance manquante, ou dernière échéance d'ajustement).
+
+Code retour : `0` tout est bon ; `2` ZIP produit mais à vérifier ; `1` donnée
+inutilisable (date impossible, compte manquant…), aucun ZIP produit. Ne jamais
+corriger un montant pour faire passer un contrôle : revenir au tableau de la banque.
 
 ### 6. Présenter le livrable
 
-Présenter le `.zip` à l'utilisateur avec `present_files`, accompagné d'un résumé court
+Remettre le `.zip` à l'utilisateur, accompagné d'un résumé court
 du rapport de contrôle (capital, intérêts, assurance, nb d'échéances, statut).
 Rappeler que l'import se fait dans MyUnisoft via la fonction d'import des
 emprunts du dossier concerné.
+
+## Dépendances
+
+Python 3, sans bibliothèque à installer pour `scripts/build_zip.py`.
 
 ## Notes
 

@@ -133,7 +133,8 @@ Un enregistrement obligatoire par immobilisation.
 
 - **Montants (centimes, 13 car.)** : `2002,50 €` → `0000000200250`.
   Le script multiplie par 100, arrondit, complète de zéros. Un montant absent
-  vaut `0000000000000`. QuadraIMMO ne gère pas de signe sur ces zones.
+  vaut `0000000000000`. QuadraIMMO ne gère pas de signe sur ces zones :
+  un montant négatif est refusé.
 - **Dates (JJMMAA)** : le JSON accepte `JJ/MM/AAAA`, `JJ-MM-AAAA`, `AAAA-MM-JJ`
   ou déjà `JJMMAA`. Une date absente est laissée en blanc (6 espaces).
 - **Taux (5 car.)** : `%×100`. `5 %` → `00500` ; `33,33 %` → `03333` ;
@@ -153,7 +154,7 @@ Un enregistrement obligatoire par immobilisation.
 - **Volet FISCAL entier** ← recopie du volet ÉCONOMIQUE si aucun champ fiscal
   n'est fourni (cas le plus fréquent : amortissement fiscal = comptable).
 - **N° d'immobilisation** ← numérotation `00001`, `00002`… si absent.
-- **État** ← `A` si totalement amortie, `C` si cédée, sinon `E`.
+- **État** ← `C` si cédée (même totalement amortie), `A` si totalement amortie, sinon `E`.
 
 ---
 
@@ -218,4 +219,5 @@ n'existe pas encore dans MyUnisoft.
 - **Cession** : `etat = "C"`, `date_cession` et `prix_cession` renseignés.
 - **Contrôle de cohérence** : le script vérifie valeur HT > 0, présence de la
   date de mise en service, `amort + dotation ≤ valeur`, cohérence VNC et
-  taux/durée, et unicité des n° d'immobilisation.
+  taux/durée, dotation ≤ une annuité pleine, dates de cession et unicité des n°
+  d'immobilisation.

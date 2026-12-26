@@ -1,0 +1,190 @@
+{
+ "cas": [
+  {
+   "nom": "Liasse simplifiée avec annexe",
+   "entrees": {
+    "liasse.pdf": {
+     "fichier": "liasse-simplifiee-pdf.txt"
+    },
+    "annexe.pdf": {
+     "fichier": "annexe-pdf.txt"
+    }
+   },
+   "commande": [
+    "scripts/comptes_annuels.py",
+    "liasse.pdf",
+    "--annexe",
+    "annexe.pdf"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "régime simplifié, 3 pages, annexe jointe"
+    ],
+    "fichiers": {
+     "EXEMPLE SARL - Comptes annuels - cloture 31-12-2025.pdf": {
+      "type": "pdf",
+      "contient": [
+       "BILAN SIMPLIFIE",
+       "COMPTE DE RESULTAT SIMPLIFIE",
+       "Règles et méthodes comptables"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Liasse au régime normal, clôture au 30 juin",
+   "entrees": {
+    "liasse.pdf": {
+     "fichier": "liasse-normale-pdf.txt"
+    }
+   },
+   "commande": [
+    "scripts/comptes_annuels.py",
+    "liasse.pdf"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "régime normal, 4 pages, SANS annexe"
+    ],
+    "fichiers": {
+     "MENUISERIE EXEMPLE SAS - Comptes annuels - cloture 30-06-2025.pdf": {
+      "type": "pdf",
+      "contient": [
+       "2050-SD",
+       "2053-SD"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Pages de détail écrites à part",
+   "entrees": {
+    "liasse.pdf": {
+     "fichier": "liasse-simplifiee-pdf.txt"
+    }
+   },
+   "commande": [
+    "scripts/comptes_annuels.py",
+    "liasse.pdf",
+    "--avec-detail"
+   ],
+   "attendu": {
+    "code": 0,
+    "fichiers": {
+     "EXEMPLE SARL - DETAIL NE PAS DEPOSER - cloture 31-12-2025.pdf": {
+      "type": "pdf",
+      "contient": [
+       "DETAIL BILAN ACTIF"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Autre logiciel : nom et clôture donnés",
+   "entrees": {
+    "liasse.pdf": {
+     "fichier": "liasse-autre-logiciel-pdf.txt"
+    }
+   },
+   "commande": [
+    "scripts/comptes_annuels.py",
+    "liasse.pdf",
+    "--nom",
+    "EXEMPLE SARL",
+    "--cloture",
+    "31-12-2025"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "OK  liasse.pdf"
+    ]
+   }
+  },
+  {
+   "nom": "Nom illisible : demandé, jamais deviné",
+   "entrees": {
+    "liasse.pdf": {
+     "fichier": "liasse-autre-logiciel-pdf.txt"
+    }
+   },
+   "commande": [
+    "scripts/comptes_annuels.py",
+    "liasse.pdf"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "relancer avec --nom et --cloture"
+    ]
+   }
+  },
+  {
+   "nom": "Document qui n'est pas une liasse refusé",
+   "entrees": {
+    "liasse.pdf": {
+     "fichier": "annexe-pdf.txt"
+    }
+   },
+   "commande": [
+    "scripts/comptes_annuels.py",
+    "liasse.pdf"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "non identifiés sans ambiguïté"
+    ]
+   }
+  },
+  {
+   "nom": "Même liasse donnée deux fois : signalé",
+   "entrees": {
+    "a.pdf": {
+     "fichier": "liasse-normale-pdf.txt"
+    },
+    "b.pdf": {
+     "fichier": "liasse-normale-pdf.txt"
+    }
+   },
+   "commande": [
+    "scripts/comptes_annuels.py",
+    "a.pdf",
+    "b.pdf"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "même société et même clôture"
+    ]
+   }
+  },
+  {
+   "nom": "Date de clôture impossible refusée",
+   "entrees": {
+    "liasse.pdf": {
+     "fichier": "liasse-normale-pdf.txt"
+    }
+   },
+   "commande": [
+    "scripts/comptes_annuels.py",
+    "liasse.pdf",
+    "--nom",
+    "EXEMPLE",
+    "--cloture",
+    "31-02-2025"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "Date de clôture impossible"
+    ]
+   }
+  }
+ ]
+}

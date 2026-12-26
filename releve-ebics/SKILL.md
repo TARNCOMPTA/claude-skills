@@ -3,7 +3,7 @@ name: releve-ebics
 description: >-
   Convertit un relevé bancaire (PDF texte, scan/photo, Excel/CSV) en fichier
   EBICS au format CFONB 120 caractères, prêt à importer dans le logiciel
-  comptable, pour votre cabinet d'expertise comptable. Utiliser ce
+  comptable. Utiliser ce
   skill DÈS QUE l'utilisateur veut transformer, convertir ou intégrer un relevé
   bancaire en fichier EBICS / CFONB / « relevé 120 caractères », importer un
   relevé dans la compta, ou générer un fichier bancaire normé à partir d'un
@@ -14,7 +14,11 @@ description: >-
   l'objectif de l'importer en comptabilité. Livrable : fichier texte CFONB 120
   strictement conforme (enregistrements 01/04/05/07, montants signés, équation
   de solde vérifiée) + rapport de contrôle.
-category: Banque & imports
+license: MIT
+metadata:
+  category: Banque & imports
+  version: "1.1.0"
+  exemples: "Transforme ce relevé bancaire en fichier EBICS ; Convertis ces trois relevés PDF pour les importer dans la compta ; Vérifie ce fichier CFONB reçu de la banque"
 ---
 
 # Relevé bancaire → fichier EBICS (CFONB 120)
@@ -25,7 +29,7 @@ banque, pour import automatique dans le logiciel comptable. Le fichier généré
 doit être irréprochable : un montant mal signé ou un solde faux fausse le
 rapprochement bancaire du dossier client.
 
-Les deux scripts du skill (Python 3, sans dépendance) font le travail normatif :
+Les deux scripts du skill (Python 3, sans bibliothèque à installer) font le travail normatif :
 
 - `scripts/genere_cfonb120.py` : JSON d'opérations → fichier CFONB 120.
 - `scripts/verifie_cfonb120.py` : contrôle indépendant + décodage lisible.
@@ -34,9 +38,9 @@ Le travail intelligent — lire le relevé sans rien perdre — reste à ta char
 
 ## Étape 1 — Lire le relevé source
 
-- **PDF texte (e-relevé)** : `pdftotext -layout releve.pdf sortie.txt` puis lire
-  la sortie. L'option `-layout` préserve les colonnes Débit/Crédit, qui ne se
-  distinguent souvent QUE par la position horizontale du montant.
+- **PDF texte (e-relevé)** : `pdfplumber` avec `extract_text(layout=True)` (ou
+  `pdftotext -layout`). Garder la mise en page : les colonnes Débit et Crédit ne
+  se distinguent souvent QUE par la position horizontale du montant.
 - **Scan / photo** : lire le document visuellement, page par page, ligne par
   ligne. Ne jamais échantillonner : chaque opération compte.
 - **Excel / CSV** : lire avec pandas ou openpyxl ; repérer colonnes date,
@@ -105,9 +109,11 @@ Le script trie par date, code les montants (dernier caractère : crédit
 opération via `"cib"`), et **refuse de générer** si :
 
 - ancien solde + somme des mouvements ≠ nouveau solde (équation de la norme) ;
-- une opération sort de la période du relevé.
+- une opération sort de la période du relevé ;
+- la clé de l'IBAN est fausse (un caractère a été mal lu) ;
+- deux relevés du même compte ne se suivent pas (solde de fin ≠ solde de début).
 
-Dans ces deux cas, l'erreur vient presque toujours de l'extraction : opération
+Dans tous ces cas, l'erreur vient presque toujours de l'extraction : opération
 oubliée ou lue deux fois, sens débit/crédit inversé, solde mal lu. **Relire le
 relevé source et corriger le JSON.** Ne jamais équilibrer en inventant une
 opération d'ajustement ni en modifiant un solde : si le relevé lui-même semble

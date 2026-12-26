@@ -2,6 +2,7 @@
 """
 Remplit le modèle d'import officiel Evoliz (clients ou articles) à partir d'exports CSV.
 
+    python3 evoliz.py essai DOSSIER              modèles et exports fictifs, pour essayer
     python3 evoliz.py entetes MODELE.xlsx
     python3 evoliz.py clients  MODELE.xlsx export.csv [...] -o sortie.xlsx
     python3 evoliz.py articles MODELE.xlsx export.csv [...] -o sortie.xlsx
@@ -12,7 +13,7 @@ Options :
     --tout-particulier           tous les clients en « Particulier »
 Code retour : 0 = OK, 2 = fichier produit avec points à vérifier, 1 = erreur, aucun fichier.
 """
-import argparse, csv, json, os, re, shutil, subprocess, sys, tempfile, unicodedata
+import argparse, csv, io, json, os, re, sys, unicodedata, zipfile
 
 import openpyxl
 
@@ -54,14 +55,47 @@ def norm(t):
     return re.sub(r"\s+", " ", t).strip()
 
 
-def ouvrir_modele(chemin, tmp):
+def ouvrir_modele(chemin):
     if chemin.lower().endswith(".xls"):
-        if not shutil.which("soffice"):
-            sys.exit("Erreur : modèle .xls. Installer LibreOffice ou l'enregistrer en .xlsx.")
-        subprocess.run(["soffice", "--headless", "--convert-to", "xlsx", "--outdir", tmp,
-                        os.path.abspath(chemin)], check=True, capture_output=True)
-        chemin = os.path.join(tmp, os.path.splitext(os.path.basename(chemin))[0] + ".xlsx")
-    return openpyxl.load_workbook(chemin)
+        sys.exit("Erreur : modèle au format .xls. L'ouvrir dans Excel ou LibreOffice et l'enregistrer en .xlsx, "
+                 "sans rien modifier, puis relancer.")
+    try:
+        return openpyxl.load_workbook(chemin)
+    except (OSError, KeyError, ValueError, zipfile.BadZipFile, openpyxl.utils.exceptions.InvalidFileException) as ex:
+        sys.exit(f"Erreur : modèle {chemin} illisible ({ex}).")
+
+
+# Jeu d'essai : en-têtes reconstitués, données inventées. À ne jamais importer dans Evoliz.
+ESSAI = {
+    "modele-clients-essai.xlsx": ["Code *", "Société / Nom *", "Type *", "Forme juridique", "SIREN", "SIRET",
+                                  "TVA intracommunautaire", "Adresse", "Complément d'adresse", "Code postal", "Ville",
+                                  "Code pays (ISO 2)", "Téléphone", "Portable", "Commentaire"],
+    "modele-articles-essai.xlsx": ["Référence *", "Nature", "Désignation *", "Unité", "PU HT", "TVA", "Saisie",
+                                   "Prix d'achat HT"],
+    "clients-essai.csv": "CodeTiers;Nom;Particulier;Adresse1;Adresse2;CodePostal;Ville;CodePays;SIRET;Tel1;Email\n"
+                         "C001;EXEMPLE SARL;0;1 rue Fictive;;01000;VILLE;FR;12345678200010;0100000000;contact@exemple.fr\n"
+                         "C002;Mme MODÈLE;1;2 rue Fictive;Bât. B;31000;VILLE;FR;;0600000000;\n",
+    "articles-essai.csv": "CodeArticle;Libelle1;BlocNote;Mesure;FamilleTVA;FamilleComptableArt;PVHT;PANet\n"
+                          "A001;Pose de carrelage;Hors fourniture;M2;INTER;SERPOSE;45,50;\n"
+                          "A002;Carrelage gris;;M2;NORMA;MARCH;1 030,00;18,20\n",
+}
+
+
+def creer_essai(dossier):
+    os.makedirs(dossier, exist_ok=True)
+    chemins = [os.path.join(dossier, n) for n in ESSAI]
+    if any(os.path.exists(c) for c in chemins):
+        sys.exit(f"Erreur : {dossier} contient déjà un jeu d'essai.")
+    for chemin, contenu in zip(chemins, ESSAI.values()):
+        if isinstance(contenu, list):
+            wb = openpyxl.Workbook()
+            wb.active.append(contenu)
+            wb.save(chemin)
+        else:
+            with open(chemin, "w", encoding="utf-8") as f:
+                f.write(contenu)
+        print(chemin)
+    print("Jeu d'essai fictif, à ne pas importer dans Evoliz : pour un vrai dossier, télécharger le modèle officiel.")
 
 
 def colonnes(ws, mode, forcees):
@@ -85,14 +119,19 @@ def colonnes(ws, mode, forcees):
 
 
 def lire_csv(chemin):
-    brut = open(chemin, "rb").read()
+    try:
+        with open(chemin, "rb") as f:
+            brut = f.read()
+    except OSError as ex:
+        sys.exit(f"Erreur : export {chemin} illisible ({ex}).")
     try:
         texte = brut.decode("utf-8-sig")
     except UnicodeDecodeError:
         texte = brut.decode("cp1252", errors="replace")
     sep = max(";,\t", key=texte.split("\n", 1)[0].count)
-    lecteur = csv.DictReader(texte.splitlines(keepends=True), delimiter=sep)
-    return [{k.strip(): (v or "").strip() for k, v in l.items() if k} for l in lecteur]
+    lecteur = csv.DictReader(io.StringIO(texte, newline=""), delimiter=sep)
+    lignes = [{k.strip(): (v or "").strip() for k, v in l.items() if k} for l in lecteur]
+    return [l for l in lignes if any(l.values())]
 
 
 def luhn(n):
@@ -103,7 +142,8 @@ def luhn(n):
 def nombre(v):
     if not v:
         return None
-    return round(float(v.replace("\u00a0", "").replace(" ", "").replace(",", ".")), 4)
+    # "1 234,56 €", espaces insécables compris
+    return round(float("".join(v.split()).replace("€", "").replace(",", ".")), 4)
 
 
 def client(l, src, a, avis):
@@ -119,11 +159,15 @@ def client(l, src, a, avis):
         r["cp"] = "0" + r["cp"]
         avis.append(f"{qui} : code postal complété en {r['cp']}, à vérifier.")
     tel = re.sub(r"[^\d+]", "", g("telephone"))
-    if len(tel) == 9 and tel[0] != "0":
+    if tel.startswith("0033"):
+        tel = "+33" + tel[4:]
+    if len(tel) == 9 and tel[0] != "0" and r["pays"] == "FR":
         tel = "0" + tel
     r["portable" if tel.startswith(("06", "07", "+336", "+337")) else "telephone"] = tel
     brut = g("siret")
     siret = re.sub(r"\s", "", brut)
+    if siret and not siret.strip("0"):
+        siret = ""  # zéros de remplissage d'un ancien logiciel
     if siret:
         if re.fullmatch(r"\d{14}", siret):
             r["siret"], r["siren"] = siret, siret[:9]
@@ -179,16 +223,18 @@ def article(l, src, cfg, avis):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=["entetes", "clients", "articles"])
-    ap.add_argument("modele")
+    ap.add_argument("mode", choices=["essai", "entetes", "clients", "articles"])
+    ap.add_argument("modele", help="modèle .xlsx téléchargé d'Evoliz (ou dossier, pour « essai »)")
     ap.add_argument("exports", nargs="*")
     ap.add_argument("-o", "--sortie")
     ap.add_argument("--config")
     ap.add_argument("--pros-incomplets", choices=["garder", "particulier", "exclure"], default="garder")
     ap.add_argument("--tout-particulier", action="store_true")
     a = ap.parse_args()
-    with tempfile.TemporaryDirectory() as tmp:
-        wb = ouvrir_modele(a.modele, tmp)
+    if a.mode == "essai":
+        creer_essai(a.modele)
+        return
+    wb = ouvrir_modele(a.modele)
     ws = wb.active
     if a.mode == "entetes":
         for c in ws[1]:
@@ -198,7 +244,15 @@ def main():
         ap.error("indiquer au moins un export CSV et -o.")
     if any(c.value not in (None, "") for row in ws.iter_rows(min_row=2) for c in row):
         sys.exit("Erreur : le modèle contient déjà des lignes, repartir d'un modèle vierge.")
-    cfg = json.load(open(a.config, encoding="utf-8")) if a.config else {}
+    cfg = {}
+    if a.config:
+        try:
+            with open(a.config, encoding="utf-8") as f:
+                cfg = json.load(f)
+        except (OSError, ValueError) as ex:
+            sys.exit(f"Erreur : --config illisible ({ex}).")
+    if os.path.exists(a.sortie) and os.path.samefile(a.sortie, a.modele):
+        sys.exit("Erreur : la sortie écraserait le modèle vierge, choisir un autre nom.")
     cols = colonnes(ws, a.mode, cfg.get("cible", {}))
     src = {**SOURCES[a.mode], **cfg.get("source", {})}
     avis, lignes, vus = [], [], {}
@@ -219,7 +273,13 @@ def main():
             vus[r[cle]] = r
             lignes.append(r)
     if not lignes:
-        sys.exit("Erreur : aucune ligne exploitable.")
+        sys.exit("Erreur : aucune ligne exploitable.\n  " + "\n  ".join(avis[:20]))
+    # Même SIRET sous deux codes : le client serait créé deux fois dans Evoliz
+    par_siret = {}
+    for r in lignes:
+        if r.get("siret"):
+            par_siret.setdefault(r["siret"], []).append(r["code"])
+    avis += [f"SIRET {s} présent sous plusieurs codes : {', '.join(c)}." for s, c in par_siret.items() if len(c) > 1]
     for n, r in enumerate(lignes, 2):
         for champ, col in cols.items():
             v = r.get(champ)
@@ -235,7 +295,8 @@ def main():
     print(f"{len(lignes)} ligne(s) écrite(s) dans {a.sortie}")
     if avis:
         rapport = os.path.splitext(a.sortie)[0] + "_a_verifier.txt"
-        open(rapport, "w", encoding="utf-8").write("\n".join(avis) + "\n")
+        with open(rapport, "w", encoding="utf-8") as f:
+            f.write("\n".join(avis) + "\n")
         print(f"{len(avis)} point(s) à vérifier ({rapport}) :", *avis[:20], sep="\n  ")
         sys.exit(2)
 

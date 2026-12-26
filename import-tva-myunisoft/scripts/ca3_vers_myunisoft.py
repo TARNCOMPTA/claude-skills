@@ -431,7 +431,7 @@ def lire_sans_planter(chemin, par_medoc):
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("entrees", nargs="+")
     ap.add_argument("-o", "--sortie", default="import_tva_myunisoft.xlsx")
     ap.add_argument("--dossier")
@@ -490,6 +490,8 @@ def main():
         for prec, cour in zip(lst, lst[1:]):
             y, m = int(prec["periode"][:4]), int(prec["periode"][4:])
             suiv = f"{y + (m == 12)}{(m % 12) + 1:02d}"
+            if cour["periode"] == prec["periode"]:
+                continue  # doublon, déjà signalé
             if cour["periode"] != suiv:
                 cour["alertes"].append(f"Mois manquant entre {prec['periode']} et {cour['periode']}.")
                 continue

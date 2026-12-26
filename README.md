@@ -37,7 +37,7 @@ ressources éventuels). Copiez le dossier du skill :
 
 Ces skills sont des modèles génériques (logo, coordonnées, charte bordeaux à
 personnaliser). Pour votre cabinet, remplacez le logo, les constantes de
-coordonnées en tête des scripts et ajoutez votre propre logo et signature (voir
+coordonnées en tête des scripts (ou `assets/cabinet.json` pour les attestations) et ajoutez votre propre logo et signature (voir
 `attestations/assets/LISEZMOI.md`). Ni logo ni signature réels ne sont publiés
 dans ce dépôt.
 
@@ -45,7 +45,9 @@ dans ce dépôt.
 
 ```
 mon-skill/
-├─ SKILL.md          # frontmatter : name, description, category
+├─ SKILL.md          # en-tête : name, description, license, metadata (category, version, exemples)
+├─ CHANGELOG.md      # journal des changements, une section par version
+├─ apercu.png        # exemple de résultat (ou apercu.md)
 ├─ scripts/          # scripts Python exécutés par Claude
 ├─ references/       # documentation de référence chargée à la demande
 ├─ assets/           # polices, logos, gabarits

@@ -1,0 +1,69 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [4 0 R 6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 5 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 865 >>
+stream
+BT /F1 9 Tf 170 802 Td (SCHEMA D'ESSAI DU QUESTIONNAIRE 751-SD) Tj ET
+BT /F1 9 Tf 170 787 Td (Ceci n'est pas le formulaire officiel) Tj ET
+BT /F1 9 Tf 26 511 Td (Adresse courriel) Tj ET
+BT /F1 9 Tf 26 496 Td (T\351l\351phone portable) Tj ET
+BT /F1 9 Tf 26 483 Td (T\351l\351phone fixe) Tj ET
+BT /F1 9 Tf 26 468 Td (Date de d\351but d'activit\351) Tj ET
+BT /F1 9 Tf 26 454 Td (Date de cl\364ture du 1er exercice) Tj ET
+BT /F1 9 Tf 26 422 Td (Comptable : nom et adresse) Tj ET
+BT /F1 9 Tf 26 410 Td (Comptable : t\351l. et courriel) Tj ET
+BT /F1 9 Tf 26 397 Td (Organisme de gestion agr\351\351) Tj ET
+BT /F1 9 Tf 26 380 Td (Activit\351 exerc\351e au domicile) Tj ET
+BT /F1 9 Tf 26 288 Td (Situation des locaux) Tj ET
+BT /F1 9 Tf 26 268 Td (Num\351ro de lot) Tj ET
+BT /F1 9 Tf 26 250 Td (Pr\351c\351dent occupant) Tj ET
+BT /F1 9 Tf 26 231 Td (Superficie totale) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 7 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+7 0 obj
+<< /Length 633 >>
+stream
+BT /F1 9 Tf 26 810 Td (Propri\351taire) Tj ET
+BT /F1 9 Tf 26 767 Td (Locataire) Tj ET
+BT /F1 9 Tf 26 734 Td (Sous-locataire) Tj ET
+BT /F1 9 Tf 26 691 Td (Domiciliation commerciale) Tj ET
+BT /F1 9 Tf 26 655 Td (Domiciliation \340 titre gratuit) Tj ET
+BT /F1 9 Tf 26 632 Td (Pr\351cisions) Tj ET
+BT /F1 9 Tf 26 613 Td (Autres locataires) Tj ET
+BT /F1 9 Tf 26 590 Td (Places de parking) Tj ET
+BT /F1 9 Tf 26 475 Td (Option pour l'IS) Tj ET
+BT /F1 9 Tf 26 439 Td (Membre d'une SCM) Tj ET
+BT /F1 9 Tf 26 419 Td (Pr\351cisions SCM) Tj ET
+BT /F1 9 Tf 26 409 Td (Chambre de m\351tiers) Tj ET
+BT /F1 9 Tf 26 372 Td (Autres informations) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000344 00000 n 
+0000001260 00000 n 
+0000001386 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2070
+%%EOF

@@ -1,0 +1,103 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 6 /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 5 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 260 >>
+stream
+BT /F1 9 Tf 40 802 Td (N\260 2065-SD   IMPOT SUR LES SOCIETES) Tj ET
+BT /F1 9 Tf 40 782 Td (Cegid Quadra) Tj ET
+BT /F1 9 Tf 40 767 Td (0101202530062025 x 123 456 789 00012 MENUISERIE EXEMPLE SAS    1 rue Fictive) Tj ET
+BT /F1 9 Tf 40 747 Td (00000 VILLE) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 7 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+7 0 obj
+<< /Length 290 >>
+stream
+BT /F1 9 Tf 40 802 Td (N\260 2050-SD   BILAN ACTIF) Tj ET
+BT /F1 9 Tf 40 762 Td (Immobilisations corporelles   42 000) Tj ET
+BT /F1 9 Tf 40 744 Td (Cr\351ances clients   18 500) Tj ET
+BT /F1 9 Tf 40 726 Td (Disponibilit\351s   9 500) Tj ET
+BT /F1 9 Tf 40 708 Td (TOTAL ACTIF   70 000) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 9 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 275 >>
+stream
+BT /F1 9 Tf 40 802 Td (N\260 2051-SD   BILAN PASSIF) Tj ET
+BT /F1 9 Tf 40 762 Td (Capital social   10 000) Tj ET
+BT /F1 9 Tf 40 744 Td (R\351sultat de l'exercice   12 000) Tj ET
+BT /F1 9 Tf 40 726 Td (Dettes   48 000) Tj ET
+BT /F1 9 Tf 40 708 Td (TOTAL PASSIF   70 000) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 11 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 190 >>
+stream
+BT /F1 9 Tf 40 802 Td (N\260 2052-SD   COMPTE DE RESULTAT) Tj ET
+BT /F1 9 Tf 40 762 Td (Chiffre d'affaires net   150 000) Tj ET
+BT /F1 9 Tf 40 744 Td (Charges d'exploitation   136 000) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 13 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 173 >>
+stream
+BT /F1 9 Tf 40 802 Td (N\260 2053-SD   COMPTE DE RESULTAT \050SUITE\051) Tj ET
+BT /F1 9 Tf 40 762 Td (Imp\364t   2 000) Tj ET
+BT /F1 9 Tf 40 744 Td (BENEFICE   12 000) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 15 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 106 >>
+stream
+BT /F1 9 Tf 40 802 Td (N\260 2054-SD   IMMOBILISATIONS) Tj ET
+BT /F1 9 Tf 40 762 Td (Total   42 000) Tj ET
+endstream
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000148 00000 n 
+0000000245 00000 n 
+0000000371 00000 n 
+0000000682 00000 n 
+0000000808 00000 n 
+0000001149 00000 n 
+0000001275 00000 n 
+0000001601 00000 n 
+0000001729 00000 n 
+0000001971 00000 n 
+0000002099 00000 n 
+0000002324 00000 n 
+0000002452 00000 n 
+trailer
+<< /Size 16 /Root 1 0 R >>
+startxref
+2610
+%%EOF

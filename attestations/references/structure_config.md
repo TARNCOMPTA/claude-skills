@@ -2,8 +2,8 @@
 
 Le générateur `scripts/generate_attestation.py` consomme un fichier JSON décrivant
 le contenu de l'attestation. La charte graphique (logo, couleurs, polices, en-tête,
-pied de page, bloc signature) est **figée dans le script** : le JSON ne contient
-que le contenu variable.
+pied de page, bloc signature) est commune à toutes les attestations : le JSON ne
+contient que le contenu variable.
 
 ## Structure générale
 
@@ -26,23 +26,27 @@ que le contenu variable.
 
 | Champ | Obligatoire | Description |
 |-------|-------------|-------------|
-| `beneficiaire.nom` | recommandé | Dénomination ou nom du client. |
+| `beneficiaire.nom` | **oui** | Dénomination ou nom du client. |
 | `beneficiaire.siren` | non | SIREN ou SIRET. Omis → cellule masquée. |
 | `beneficiaire.adresse` | non | Adresse du bénéficiaire. Omis → cellule masquée. |
-| `objet` | recommandé | Corps principal de l'attestation, sous le titre « Objet de l'attestation ». Les retours à la ligne sont conservés. |
+| `objet` | **oui** | Corps principal de l'attestation, sous le titre « Objet de l'attestation ». Les retours à la ligne sont conservés. |
 | `sections` | non | Liste de sections structurées complémentaires (voir ci-dessous). |
 | `mention_finale` | non | Phrase de clôture. Défaut : mention « pour servir et valoir ce que de droit ». |
-| `fait_a` | non | Lieu. Défaut : `votre ville`. |
+| `fait_a` | non | Lieu. Défaut : `ville` de `assets/cabinet.json`. |
 | `fait_le` | non | Date ISO `AAAA-MM-JJ`, convertie en « 26 juin 2025 ». Défaut : date du jour. |
-| `accent` | non | Couleur d'accent hex. Défaut : `#8d1f4f` (bordeaux du cabinet). À ne pas changer sans raison. |
-| `soussigne_nom` | non | Signataire. Défaut : `Prénom NOM`. |
-| `numero_ordre` | non | N° au Tableau de l'Ordre. Défaut : `0000000000`. |
+| `accent` | non | Couleur d'accent hex. Défaut : celle de `assets/cabinet.json`. |
+| `soussigne_nom` | non | Signataire, s'il diffère de celui de `assets/cabinet.json`. |
+| `numero_ordre` | non | N° au Tableau de l'Ordre de ce signataire. |
 
-Les coordonnées du cabinet (y compris le **SIRET 000 000 000 00000**, affiché en
-en-tête et dans le pied de page), la qualité du signataire, l'image de signature
-et les mentions légales du pied de page sont gérées par le script (constantes
-`CABINET`, `SIGNATAIRE_DEFAUT`, etc.). Le document ne comporte plus de champ
-« Référence ».
+## Coordonnées du cabinet : `assets/cabinet.json`
+
+| Clé | Où elle apparaît |
+|---|---|
+| `nom`, `qualite`, `siret` | en-tête et pied de page |
+| `adresse`, `cp`, `tel`, `email` | en-tête |
+| `ville` | « Fait à », sauf si `fait_a` est donné |
+| `signataire`, `qualite_signataire`, `numero_ordre` | phrase d'ouverture et signature |
+| `accent` | couleur, au format `#RRVVBB` |
 
 ## Sections structurées (`sections`)
 

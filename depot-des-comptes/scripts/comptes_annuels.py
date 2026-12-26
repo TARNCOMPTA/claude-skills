@@ -15,6 +15,7 @@ import argparse
 import os
 import re
 import sys
+from datetime import datetime
 
 from pypdf import PdfReader, PdfWriter
 
@@ -73,15 +74,22 @@ def ecrire(chemin, pages):
         writer.write(f)
 
 
-def traiter(chemin, a):
+def traiter(chemin, a, faits):
     reader = PdfReader(chemin)
     regime, pages, detail = analyser(reader)
     nom, cloture = identite(reader, a.nom, a.cloture)
+    try:
+        datetime.strptime(cloture, "%d-%m-%Y")
+    except ValueError:
+        raise ValueError(f"Date de clôture impossible : {cloture}. Relancer avec --cloture JJ-MM-AAAA.")
     contenu = [reader.pages[i] for i in pages]
     if a.annexe:
         contenu += list(PdfReader(a.annexe).pages)
     sortie = os.path.join(a.outdir, f"{nom} - Comptes annuels - cloture {cloture}.pdf")
+    if sortie in faits:
+        raise ValueError(f"même société et même clôture que {faits[sortie]} : garder une seule des deux liasses.")
     ecrire(sortie, contenu)
+    faits[sortie] = chemin
     print(f"OK  {chemin} -> {sortie} (régime {regime}, {len(contenu)} pages, "
           f"{'annexe jointe' if a.annexe else 'SANS annexe'})")
     if a.avec_detail:
@@ -107,10 +115,10 @@ def main():
     if a.cloture and not re.fullmatch(r"\d{2}-\d{2}-\d{4}", a.cloture):
         ap.error("--cloture attend le format JJ-MM-AAAA.")
     os.makedirs(a.outdir, exist_ok=True)
-    code = 0
+    code, faits = 0, {}
     for chemin in a.pdfs:
         try:
-            traiter(chemin, a)
+            traiter(chemin, a, faits)
         except Exception as ex:
             code = 1
             print(f"ERREUR sur {chemin} : {ex}", file=sys.stderr)

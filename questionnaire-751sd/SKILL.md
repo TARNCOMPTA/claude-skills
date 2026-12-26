@@ -1,7 +1,11 @@
 ---
 name: questionnaire-751sd
 description: Remplit le questionnaire DGFIP 751-SD « relatif à l'activité professionnelle » (envoyé par le SIE après une création, reprise ou un transfert d'établissement, pour établir la CFE et qualifier les locaux) pour un client de votre cabinet. Déclencher DÈS QU'un PDF « 751-SD » / « Questionnaire relatif à l'activité professionnelle » est joint ou que l'utilisateur demande de le remplir — « remplis ce questionnaire », « remplis le 751-SD », « questionnaire activité professionnelle du SIE », « questionnaire CFE », « questionnaire établissement à retourner sous 30 jours », « le formulaire des impôts pour [client] ». Gère aussi les pièces annexes fournies (autorisation de domiciliation, bail, notification, statuts) à intégrer. Le formulaire est un PDF scanné SANS champ AcroForm — le livrable est le même PDF avec texte et croix superposés aux bons emplacements, plus un récapitulatif de contrôle des champs remplis et de ceux restant à confirmer.
-category: Fiscalité
+license: MIT
+metadata:
+  category: Fiscalité
+  version: "1.1.0"
+  exemples: "Remplis ce questionnaire 751-SD pour mon client ; Complète le questionnaire CFE du SIE avec cette autorisation de domiciliation ; Quelles pièces joindre au 751-SD ?"
 ---
 
 # Skill : Questionnaire 751-SD (SIE)
@@ -25,11 +29,13 @@ Le 751-SD vise **un contribuable précis** : lire l'en-tête (nom, adresse,
 ⚠️ Attention aux homonymies : la référence peut viser l'**exploitant individuel**
 (EI/BNC) et **non** la SCM dont il est membre — les deux ont des SIREN distincts.
 
-Consulter **le CRM du cabinet** (si disponible) :
-1. `search` / `list_clients` sur le nom ou le SIREN de la référence pour trouver le bon dossier ;
-2. `get_client(..., include_officers=True)` pour : forme juridique, régime fiscal
-   (`regime_fiscal`), `date_creation_entreprise`, `date_premiere_cloture`,
-   code APE (→ nature de l'activité), adresse, e-mail/téléphone, associés/dirigeants.
+Consulter **le dossier du client** (logiciel du cabinet ou CRM, si disponible) :
+1. trouver le bon dossier avec le nom ou le SIREN de la référence ;
+2. y relever : forme juridique, régime fiscal, date de création, date de première
+   clôture, code APE (→ nature de l'activité), adresse, courriel, téléphone,
+   associés et dirigeants.
+
+Sans accès à ce dossier, demander ces éléments à l'utilisateur.
 
 Lire attentivement chaque **pièce jointe** (elles conditionnent le cadre 3/4) :
 autorisation de domiciliation → statut d'occupation + société hébergeante +
@@ -43,9 +49,8 @@ de remplir, en particulier pour la date de début d'activité, le % de détentio
 en SCM et la surface à titre privatif.
 
 Champs texte = chaîne ; cases = `true` ; `cadre5` = liste de lignes.
-Valeurs par défaut au cadre 2 :
-`comptable_nom_adresse` = `Votre Cabinet – 0 rue de l'Exemple, 00000 VOTRE VILLE`,
-`comptable_tel_courriel` = `contact@votre-cabinet.fr`.
+Au cadre 2, mettre les coordonnées réelles du cabinet : le script refuse les
+valeurs d'exemple ci-dessous.
 Ne pas ré-écrire les éléments déjà **pré-imprimés** sur le scan (souvent :
 adresse courriel, téléphone, adresse du local).
 
@@ -67,10 +72,13 @@ Exemple minimal :
 
 ### Étape 3 — Générer le PDF rempli
 ```bash
-python scripts/fill_751sd.py --scan SCAN.pdf --config data.json --out 751-SD_<CLIENT>_rempli.pdf
+python3 scripts/fill_751sd.py --scan SCAN.pdf --config data.json --out 751-SD_<CLIENT>_rempli.pdf --apercu
 ```
-Puis **vérifier visuellement** : `pdftoppm -png -r 150 751-SD_<CLIENT>_rempli.pdf chk`
-et regarder `chk-1.png` / `chk-2.png`. Contrôler qu'aucun texte ne chevauche une
+Le script refuse un champ mal nommé, deux statuts cochés, une date impossible ou un
+scan sans verso. Un texte trop long est réduit ; s'il reste trop long, le code
+retour est 2 et le champ est cité : le raccourcir et relancer.
+
+Puis **vérifier visuellement** les deux images écrites à côté du PDF. Contrôler qu'aucun texte ne chevauche une
 consigne imprimée et que les croix tombent dans les cases.
 
 Si le scan est décalé (croix hors des cases de façon homogène) : lancer d'abord
@@ -78,7 +86,7 @@ Si le scan est décalé (croix hors des cases de façon homogène) : lancer d'ab
 (px @150 dpi). Détails dans la référence, §4.
 
 ### Étape 4 — Livrer + récapitulatif de contrôle
-Copier le PDF dans `/mnt/user-data/outputs/`, le présenter, puis lister en clair :
+Remettre le PDF, puis reprendre le récapitulatif affiché par le script :
 - les champs **remplis** (résumé),
 - les champs **laissés vides à compléter** (superficie, étage, n° de lot, OGA…),
 - les **hypothèses à confirmer** (date de début d'activité si transfert, % de détention),
@@ -88,5 +96,5 @@ Copier le PDF dans `/mnt/user-data/outputs/`, le présenter, puis lister en clai
   signer par le client, et le retour recommandé via la messagerie sécurisée du SIE.
 
 ## Dépendances
-`reportlab`, `pypdf`, `poppler-utils` (pdftoppm), `Pillow` (calibrage).
-Police : DejaVuSans (accents/guillemets) — chemin figé dans le script.
+`reportlab`, `pypdf`, `pypdfium2` et `pillow`, déjà présentes dans Claude. Aucun
+programme ni police à installer.

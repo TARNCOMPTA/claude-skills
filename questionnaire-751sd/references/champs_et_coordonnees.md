@@ -29,10 +29,10 @@ une chaîne ; `cadre5` attend une liste de lignes.
 | `date_cloture_1er_exercice` | JJ/MM/AAAA (BNC : 31/12/AAAA) |
 
 ### Page 1 — Cadre 2 : comptable
-| champ | valeur par défaut |
+| champ | contenu attendu |
 |---|---|
-| `comptable_nom_adresse` | `Votre Cabinet – 0 rue de l'Exemple, 00000 VOTRE VILLE` |
-| `comptable_tel_courriel` | `contact@votre-cabinet.fr` |
+| `comptable_nom_adresse` | nom et adresse réels du cabinet (l'exemple est refusé) |
+| `comptable_tel_courriel` | téléphone ou courriel du cabinet |
 | `oga` | n° / nom de l'AGA si adhérent, sinon vide |
 
 ### Page 1 — Cadre 3 : locaux
@@ -70,9 +70,9 @@ disposition des locaux…). `fait_a_le` / `qualite` : laissés **vides** par dé
 
 ## 4. Calibrage d'un nouveau scan
 ```bash
-python scripts/fill_751sd.py --scan NOUVEAU.pdf --check
+python3 scripts/fill_751sd.py --scan NOUVEAU.pdf --check
 ```
-Ouvre `calib-1.png` / `calib-2.png` (grille 50 px). Comparer la position d'un
+Écrit `calib-1.png` / `calib-2.png` (grille 50 px). Comparer la position d'un
 repère connu (p. ex. la case « domiciliation à titre gratuit », centre ≈ x422 / y385)
 à la carte du script. Si tout est décalé de façon homogène, relancer avec
 `--offset DX DY` (valeurs en px @150 dpi, positives = vers la droite / vers le bas).
@@ -80,7 +80,7 @@ Pour un ajustement fin d'un seul champ, éditer `FIELDS` dans le script.
 
 ## 5. Notes fiscales sensibles
 - **ⓐ Date de début d'activité** : par défaut, date de **création de l'entreprise**
-  (CRM `date_creation_entreprise`). En cas de **transfert** d'établissement, le SIE
+  (dossier du client). En cas de **transfert** d'établissement, le SIE
   peut attendre la date d'installation au **nouveau local** — le confirmer avec l'utilisateur
   et, à défaut, mentionner les deux dates au cadre 5.
 - **% de détention en SCM** : ne jamais deviner au-delà d'une hypothèse égalitaire

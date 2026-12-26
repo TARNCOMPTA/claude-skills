@@ -1,0 +1,14 @@
+{
+  "nom": "VOTRE CABINET",
+  "qualite": "Expertise comptable & Conseil",
+  "adresse": "0 rue de l'Exemple",
+  "cp": "00000 VOTRE VILLE",
+  "ville": "Votre Ville",
+  "tel": "Tél. 00 00 00 00 00",
+  "email": "contact@votre-cabinet.fr",
+  "siret": "000 000 000 00000",
+  "signataire": "Prénom NOM",
+  "numero_ordre": "0000000000",
+  "qualite_signataire": "Expert-comptable",
+  "accent": "#8d1f4f"
+}
