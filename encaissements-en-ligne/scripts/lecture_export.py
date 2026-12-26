@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lit l'export d'une plateforme d'encaissement (Stripe, SumUp, GoCardless ou autre) et classe chaque opération.
+"""Lit l'export d'une plateforme d'encaissement (Stripe, GoCardless ou autre) et classe chaque opération.
 
 Usage : python lecture_export.py EXPORT.csv [--colonnes "date=Jour,brut=Montant,frais=Frais"] [--types "topup=ignorer"]
 Montre la plateforme reconnue, les colonnes lues, le nombre et le total de chaque type d'opération.
@@ -28,8 +28,6 @@ PLATEFORMES = [
                 "virement": "payout id|automatic payout id", "date_virement": "payout expected arrival date|payout effective at utc|automatic payout effective at utc|automatic payout effective at", "piece": "invoice number"}),
     ("Stripe", {"signature": ["type", "amount", "fee", "net"], "id": "id", "date": "created utc|created", "type": "type", "brut": "amount", "frais": "fee", "net": "net",
                 "devise": "currency", "libelle": "description"}),
-    ("SumUp", {"signature": ["payout id", "transaction id", "total"], "id": "transaction id", "date": "date", "type": "transaction type", "brut": "total", "frais": "fee",
-               "verse": "payout", "libelle": "description", "statut": "status", "devise": "currency", "virement": "payout id", "date_virement": "payout date"}),
 ]
 AUTRE = {"id": "id|identifiant|reference|numero|transaction", "date": "date", "type": "type", "brut": "montant|brut|montant brut|amount|total", "frais": "frais|commission|commissions|fee",
          "net": "net|montant net", "devise": "devise|currency", "libelle": "libelle|description", "statut": "statut|status", "virement": "virement|versement id", "date_virement": "date du virement|date de versement",
@@ -169,12 +167,20 @@ def colonnes(titres, forcees):
     for champ, titre in forcees.items():
         if champ not in AUTRE:
             raise Refus(f"champ inconnu « {champ} » : choisir parmi {', '.join(AUTRE)}")
+        if norme(titre) == "aucune":
+            pos.pop(champ, None)
+            continue
         if norme(titre) not in noms:
             raise Refus(f"colonne « {titre} » absente de l'export")
         pos[champ] = noms.index(norme(titre))
     manque = [c for c in ("date", "brut", "frais") if c not in pos]
     if manque:
         raise Refus("colonnes non reconnues : " + ", ".join(manque) + f". Colonnes du fichier : {', '.join(str(t) for t in titres if t)}. Les indiquer avec --colonnes")
+    for champ, mots in (("type", {"type", "nature"}), ("statut", {"statut", "status", "etat"})):
+        doute = next((t for t in titres if mots & set(norme(t).split())), None)
+        if plate == "Autre" and champ not in pos and champ not in forcees and doute:
+            # Sans son type, un remboursement ou un virement passerait pour une vente
+            raise Refus(f"la colonne « {doute} » semble donner le {champ} de l'opération : la confirmer avec --colonnes \"{champ}={doute}\", ou \"{champ}=aucune\" pour l'ignorer")
     return plate, pos, [i for i in secours if "date" not in forcees and i != pos["date"]]
 
 
@@ -219,20 +225,15 @@ def lire(chemin, forcees=None, types=None):
             erreurs.append(f"ligne {n} : opération en {devise}, ce skill ne traite que l'euro")
             continue
         t = norme(v.get("type")).replace(" ", "_")
-        if plate == "SumUp" and t == "payout":
-            # Une ligne de versement par vente : « adjusted » est une somme retenue (avance, remboursement)
-            try:
-                brut, frais, net = -lit_montant(v.get("verse")), ZERO, None
-            except ValueError as e:
-                erreurs.append(f"ligne {n} : {e}")
-                continue
-            t = "retenue" if norme(v.get("statut")) == "adjusted" else t
         genre = correspond.get(t) if t else ("vente" if brut >= 0 else "remboursement")
         if genre is None:
             inconnus[t] = inconnus.get(t, 0) + 1
             continue
         if genre in ("remboursement", "virement") and brut > 0 and not re.search(ANNULATION, t) and (net is None or net > 0):
             brut, net = -brut, (net if net is None else -net)  # montants toujours positifs dans certains exports
+        if genre == "virement" and not brut and not net:
+            erreurs.append(f"ligne {n} : virement sans montant dans la colonne « {lignes[0][pos['brut']]} »")
+            continue
         # Selon l'export, les frais sont écrits en positif ou en négatif
         if net is not None and frais:
             if net == brut - frais:
@@ -248,7 +249,7 @@ def lire(chemin, forcees=None, types=None):
             continue
         ident = str(v.get("id") or "").strip()
         if ident:
-            cle = (ident, t, str(v.get("virement") or "") if plate == "SumUp" else "")
+            cle = (ident, t)
             if cle in vus:
                 erreurs.append(f"ligne {n} : l'opération {ident} figure déjà ligne {vus[cle]}")
                 continue
@@ -275,8 +276,8 @@ def lire(chemin, forcees=None, types=None):
                 o["net"] = o["brut"] - o["frais"]
     # Commissions et litiges toujours écrits en positif : ce sont pourtant des sorties d'argent
     retournes = 0
-    for g in ("commission", "litige") if plate in ("Autre", "SumUp") else ():
-        l = [o for o in ops if o["genre"] == g and o["type"] != "retenue"]
+    for g in ("commission", "litige") if plate == "Autre" else ():
+        l = [o for o in ops if o["genre"] == g]
         if l and all(o["brut"] >= 0 for o in l):
             for o in l:
                 if o["brut"] and not re.search(ANNULATION, o["type"]):
