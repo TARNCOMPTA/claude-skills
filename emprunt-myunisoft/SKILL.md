@@ -14,12 +14,13 @@ description: >
   l'intégrer en compta. Le livrable est un .zip contenant les fichiers
   Emprunts et Echéances au format exact attendu par MyUnisoft (séparateur
   point-virgule, décimales à la virgule, dates JJ/MM/AAAA, encodage latin-1),
-  accompagné d'un rapport de contrôle de cohérence.
+  accompagné d'un rapport de contrôle de cohérence. Calcule aussi, pour une
+  clôture, le capital restant dû, la part à moins d'un an et les intérêts courus.
 license: MIT
 metadata:
   category: Comptabilité
-  version: "1.1.0"
-  exemples: "Transforme ce tableau d'amortissement en ZIP pour MyUnisoft ; Fais le fichier d'import de ce prêt bancaire ; Intègre ces deux emprunts dans le dossier EXEMPLE"
+  version: "1.2.0"
+  exemples: "Transforme ce tableau d'amortissement en ZIP pour MyUnisoft ; Fais le fichier d'import de ce prêt bancaire ; Intègre ces deux emprunts dans le dossier EXEMPLE ; Calcule les intérêts courus et le capital restant dû au 31 décembre"
 ---
 
 # Import emprunt MyUnisoft
@@ -139,9 +140,30 @@ du rapport de contrôle (capital, intérêts, assurance, nb d'échéances, statu
 Rappeler que l'import se fait dans MyUnisoft via la fonction d'import des
 emprunts du dossier concerné.
 
+### 7. Préparer la clôture (facultatif)
+
+Avec le même JSON, pour réviser un bilan :
+
+```bash
+python3 scripts/exercice.py entree.json --debut 01/01/2025 --fin 31/12/2025 --solde-capital "13 182,39"
+```
+
+Le script donne, par emprunt : capital remboursé, intérêts, assurance, capital restant dû (à moins d'un
+an, de un à cinq ans, au-delà), intérêts courus à la clôture et à l'ouverture, charge d'intérêts de
+l'exercice. Il désigne la première ligne du tableau dont les intérêts sont faux, et compare avec les
+soldes 164 et 661 si `--solde-capital` et `--solde-interets` sont fournis.
+
+- Intérêts courus = capital restant dû × taux × nombre de jours depuis la dernière échéance ÷ 365.
+  Si le contrat compte en 360 jours, ajouter `--base 360`.
+- Les montants viennent du **tableau de la banque**, même si une ligne paraît fausse : signaler l'écart,
+  ne pas le corriger.
+- Écritures à proposer, comptes à confirmer : intérêts courus au débit du 661 et au crédit du 1688, et
+  reprise de ceux de l'an dernier.
+- `-o emprunts.csv` enregistre le tableau. Code retour : `0` bon, `2` à vérifier, `1` donnée inutilisable.
+
 ## Dépendances
 
-Python 3, sans bibliothèque à installer pour `scripts/build_zip.py`.
+Python 3, sans bibliothèque à installer pour les deux scripts.
 
 ## Notes
 

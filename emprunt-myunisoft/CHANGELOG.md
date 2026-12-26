@@ -1,5 +1,10 @@
 # Journal des changements
 
+## 1.2.0
+
+- Nouveau : montants de clôture (capital restant dû et son échéancier, intérêts courus, charge de l'exercice).
+- La première ligne fausse du tableau est désignée, et les soldes 164 et 661 sont comparés.
+
 ## 1.1.0
 
 - Correction : une durée ou une première échéance fausse ne donne plus le statut « prêt à importer ».

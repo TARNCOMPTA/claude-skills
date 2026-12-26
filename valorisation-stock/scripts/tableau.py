@@ -155,6 +155,8 @@ def feuille_excel(wb, titre, tetes, lignes, largeurs, formats=None):
                 c.number_format = (formats or {}).get(c.column, "#,##0.00")
     f.freeze_panes = "A2"
     f.auto_filter.ref = f.dimensions
+    f.page_setup.orientation, f.page_setup.fitToHeight, f.print_title_rows = "landscape", 0, "1:1"
+    f.sheet_properties.pageSetUpPr.fitToPage = True
     return f
 
 

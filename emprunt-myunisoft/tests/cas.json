@@ -1134,6 +1134,353 @@
      "il manque compte_capital"
     ]
    }
+  },
+  {
+   "nom": "Montants de l'exercice et ligne fausse",
+   "entrees": {
+    "entree.json": {
+     "nom_dossier": "EXEMPLE SARL",
+     "emprunts": [
+      {
+       "num": 1,
+       "motif": "Véhicule",
+       "compte_capital": "164110",
+       "compte_interet": "661160",
+       "compte_assurance": "616000",
+       "montant": 24000,
+       "date_souscription": "05/01/2025",
+       "echeance1": "05/02/2025",
+       "organisme": "BANQUE EXEMPLE",
+       "taux": 3,
+       "duree": 24,
+       "assurance_mt_tx": 6
+      }
+     ],
+     "echeances": [
+      {
+       "num": 1,
+       "date": "05/02/2025",
+       "rbt_capital": "971,55",
+       "montant_int": "60,00",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/03/2025",
+       "rbt_capital": "973,98",
+       "montant_int": "57,57",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/04/2025",
+       "rbt_capital": "976,41",
+       "montant_int": "55,14",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/05/2025",
+       "rbt_capital": "978,85",
+       "montant_int": "52,70",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/06/2025",
+       "rbt_capital": "981,30",
+       "montant_int": "50,25",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/07/2025",
+       "rbt_capital": "983,76",
+       "montant_int": "47,79",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/08/2025",
+       "rbt_capital": "986,21",
+       "montant_int": "45,34",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/09/2025",
+       "rbt_capital": "988,68",
+       "montant_int": "42,87",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/10/2025",
+       "rbt_capital": "987,15",
+       "montant_int": "44,40",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/11/2025",
+       "rbt_capital": "993,62",
+       "montant_int": "37,93",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/12/2025",
+       "rbt_capital": "996,10",
+       "montant_int": "35,45",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/01/2026",
+       "rbt_capital": "998,59",
+       "montant_int": "32,96",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/02/2026",
+       "rbt_capital": "1001,09",
+       "montant_int": "30,46",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/03/2026",
+       "rbt_capital": "1003,59",
+       "montant_int": "27,96",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/04/2026",
+       "rbt_capital": "1006,10",
+       "montant_int": "25,45",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/05/2026",
+       "rbt_capital": "1008,62",
+       "montant_int": "22,93",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/06/2026",
+       "rbt_capital": "1011,14",
+       "montant_int": "20,41",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/07/2026",
+       "rbt_capital": "1013,67",
+       "montant_int": "17,88",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/08/2026",
+       "rbt_capital": "1016,20",
+       "montant_int": "15,35",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/09/2026",
+       "rbt_capital": "1018,74",
+       "montant_int": "12,81",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/10/2026",
+       "rbt_capital": "1021,29",
+       "montant_int": "10,26",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/11/2026",
+       "rbt_capital": "1023,84",
+       "montant_int": "7,71",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/12/2026",
+       "rbt_capital": "1026,40",
+       "montant_int": "5,15",
+       "montant_ass": "6,00"
+      },
+      {
+       "num": 1,
+       "date": "05/01/2027",
+       "rbt_capital": "1033,12",
+       "montant_int": "2,58",
+       "montant_ass": "6,00"
+      }
+     ]
+    }
+   },
+   "commande": [
+    "scripts/exercice.py",
+    "entree.json",
+    "--debut",
+    "01/01/2025",
+    "--fin",
+    "31/12/2025",
+    "-o",
+    "emprunts.csv"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "Capital restant dû à la clôture : 13 182,39 €",
+     "Intérêts courus à la clôture : 28,17 €",
+     "ligne 9 du 05/10/2025"
+    ],
+    "fichiers": {
+     "emprunts.csv": {
+      "contient": [
+       "10817,61"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Clôture d'un prêt sans anomalie",
+   "entrees": {
+    "entree.json": {
+     "nom_dossier": "EXEMPLE SARL",
+     "emprunts": [
+      {
+       "num": 1,
+       "motif": "Emprunt matériel",
+       "compte_capital": "164110",
+       "compte_interet": "661160",
+       "compte_assurance": "616000",
+       "montant": 12000,
+       "date_souscription": "05/12/2025",
+       "echeance1": "05/01/2026",
+       "type_organisme": "Organisme de crédit",
+       "organisme": "BANQUE EXEMPLE",
+       "echeance_constante": "Oui",
+       "type_remboursement": "Mois",
+       "taux": 3,
+       "duree": 12,
+       "assurance_constante": "Oui",
+       "assurance_mt_tx": 3
+      }
+     ],
+     "echeances": [
+      {
+       "num": 1,
+       "date": "05/01/2026",
+       "rbt_capital": 986.32,
+       "montant_int": 30.0,
+       "montant_ass": 3
+      },
+      {
+       "num": 1,
+       "date": "05/02/2026",
+       "rbt_capital": 988.79,
+       "montant_int": 27.53,
+       "montant_ass": 3
+      },
+      {
+       "num": 1,
+       "date": "05/03/2026",
+       "rbt_capital": 991.26,
+       "montant_int": 25.06,
+       "montant_ass": 3
+      },
+      {
+       "num": 1,
+       "date": "05/04/2026",
+       "rbt_capital": 993.74,
+       "montant_int": 22.58,
+       "montant_ass": 3
+      },
+      {
+       "num": 1,
+       "date": "05/05/2026",
+       "rbt_capital": 996.22,
+       "montant_int": 20.1,
+       "montant_ass": 3
+      },
+      {
+       "num": 1,
+       "date": "05/06/2026",
+       "rbt_capital": 998.71,
+       "montant_int": 17.61,
+       "montant_ass": 3
+      },
+      {
+       "num": 1,
+       "date": "05/07/2026",
+       "rbt_capital": 1001.21,
+       "montant_int": 15.11,
+       "montant_ass": 3
+      },
+      {
+       "num": 1,
+       "date": "05/08/2026",
+       "rbt_capital": 1003.71,
+       "montant_int": 12.61,
+       "montant_ass": 3
+      },
+      {
+       "num": 1,
+       "date": "05/09/2026",
+       "rbt_capital": 1006.22,
+       "montant_int": 10.1,
+       "montant_ass": 3
+      },
+      {
+       "num": 1,
+       "date": "05/10/2026",
+       "rbt_capital": 1008.74,
+       "montant_int": 7.58,
+       "montant_ass": 3
+      },
+      {
+       "num": 1,
+       "date": "05/11/2026",
+       "rbt_capital": 1011.26,
+       "montant_int": 5.06,
+       "montant_ass": 3
+      },
+      {
+       "num": 1,
+       "date": "05/12/2026",
+       "rbt_capital": 1013.82,
+       "montant_int": 2.53,
+       "montant_ass": 3
+      }
+     ]
+    }
+   },
+   "commande": [
+    "scripts/exercice.py",
+    "entree.json",
+    "--debut",
+    "01/07/2025",
+    "--fin",
+    "30/06/2026"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "contrôles bons"
+    ]
+   }
   }
  ]
 }

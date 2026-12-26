@@ -3,7 +3,7 @@ name: valorisation-stock
 description: Valorise un stock de clôture à partir des mouvements d'entrée et de sortie, au coût moyen pondéré et au premier entré, premier sorti. Compare les quantités à l'inventaire physique, repère les stocks négatifs, signale les articles à déprécier et livre un classeur Excel avec le détail du calcul. Utiliser ce skill dès que l'utilisateur demande de valoriser un stock, de calculer un CUMP, un PEPS ou un FIFO, de contrôler un inventaire, de chiffrer une variation de stock ou une dépréciation de stock.
 license: MIT
 metadata:
-  category: Révision & contrôle
+  category: Comptabilité
   version: "1.0.0"
   exemples: "Valorise ce stock au coût moyen pondéré ; Compare le CUMP et le premier entré premier sorti ; Contrôle cet inventaire avec les mouvements de l'année ; Quels articles faut-il déprécier ?"
   entrees: "Les mouvements de stock : article, date, type, quantité, coût unitaire hors taxes ; L'inventaire physique, avec les prix de vente si possible ; La méthode utilisée l'an dernier"

@@ -1,0 +1,10 @@
+Nom;SIRET;Code postal;Commune;Contact
+Menuiserie Imaginaire;123456782;81000;Albi;A
+Transports du Test;98765432400001;31000;Toulouse;B
+Bureau Fictif;12345609;75001;Paris;C
+Autre Nom;111111118;69001;Lyon;D
+Fleurs Inventées;;81000;Albi;E
+Garage Exemple;;33000;Bordeaux;F
+Numéro Faux;123456789;;;G
+Menuiserie Imaginaire;123 456 782;81000;Albi;H
+Exporté par Excel;7,80129E+13;;;I

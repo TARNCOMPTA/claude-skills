@@ -1,0 +1,174 @@
+{
+ "cas": [
+  {
+   "nom": "Compte en dollars et écart de change",
+   "entrees": {
+    "releve.csv": {
+     "fichier": "releve.csv"
+    },
+    "cours.csv": {
+     "fichier": "cours.csv"
+    }
+   },
+   "commande": [
+    "scripts/devises.py",
+    "releve.csv",
+    "--devise",
+    "USD",
+    "--cours",
+    "cours.csv",
+    "--solde-depart",
+    "5000",
+    "--solde-depart-euros",
+    "4 310,34",
+    "--cloture",
+    "30/11/2025",
+    "--compte-banque",
+    "51240000",
+    "-o",
+    ".",
+    "--solde-final",
+    "6605"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Perte de change à la clôture : -16,37",
+     "Écarts de change sur factures réglées : 20,00",
+     "Pas de cours au 30/11/2025"
+    ],
+    "fichiers": {
+     "ecritures-usd-20251130.txt": {
+      "contient": [
+       "Hébergement cloud\t0,00\t500,00\t\t\t\t-580,00\tUSD"
+      ]
+     },
+     "compte-usd-20251130.xlsx": {
+      "type": "xlsx"
+     }
+    }
+   }
+  },
+  {
+   "nom": "Virement vers l'euro au montant réel",
+   "entrees": {
+    "cours.csv": {
+     "fichier": "cours.csv"
+    },
+    "r.csv": "Date;Libellé;Montant;Montant en euros\n12/11/2025;Virement vers compte EUR;-1160,00;995,00\n"
+   },
+   "commande": [
+    "scripts/devises.py",
+    "r.csv",
+    "--devise",
+    "USD",
+    "--cours",
+    "cours.csv",
+    "--solde-depart",
+    "5000",
+    "--solde-depart-euros",
+    "4 310,34",
+    "--cloture",
+    "30/11/2025",
+    "--compte-banque",
+    "51240000",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Opérations converties : -995,00"
+    ]
+   }
+  },
+  {
+   "nom": "Lecture du relevé",
+   "entrees": {
+    "releve.csv": {
+     "fichier": "releve.csv"
+    }
+   },
+   "commande": [
+    "scripts/tableau.py",
+    "releve.csv"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "4 lignes non vides"
+    ]
+   }
+  },
+  {
+   "nom": "Solde du relevé qui ne suit pas",
+   "entrees": {
+    "releve-erreur.csv": {
+     "fichier": "releve-erreur.csv"
+    },
+    "cours.csv": {
+     "fichier": "cours.csv"
+    }
+   },
+   "commande": [
+    "scripts/devises.py",
+    "releve-erreur.csv",
+    "--devise",
+    "USD",
+    "--cours",
+    "cours.csv",
+    "--solde-depart",
+    "5000",
+    "--solde-depart-euros",
+    "4 310,34",
+    "--cloture",
+    "30/11/2025",
+    "--compte-banque",
+    "51240000",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "Une opération manque avant cette ligne"
+    ]
+   }
+  },
+  {
+   "nom": "Devise absente du fichier des cours",
+   "entrees": {
+    "releve.csv": {
+     "fichier": "releve.csv"
+    },
+    "cours.csv": {
+     "fichier": "cours.csv"
+    }
+   },
+   "commande": [
+    "scripts/devises.py",
+    "releve.csv",
+    "--devise",
+    "CHF",
+    "--cours",
+    "cours.csv",
+    "--solde-depart",
+    "5000",
+    "--solde-depart-euros",
+    "4 310,34",
+    "--cloture",
+    "30/11/2025",
+    "--compte-banque",
+    "51240000",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "aucune colonne CHF"
+    ]
+   }
+  }
+ ]
+}
