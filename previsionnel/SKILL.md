@@ -1,10 +1,10 @@
 ---
 name: previsionnel
-description: Génère un dossier prévisionnel financier PDF complet sur 3 exercices pour votre cabinet d'expertise comptable. Utiliser ce skill chaque fois que l'utilisateur demande un prévisionnel, un dossier prévisionnel, un business plan financier, un plan de financement, un dossier banque, un dossier de financement, un plan de continuation, un dossier tribunal, un prévisionnel pour création d'entreprise / reprise / cession, ou mentionne des termes comme "prévi", "BP financier", "compte de résultat prévisionnel", "plan de trésorerie prévisionnel", "bilan prévisionnel". Le livrable est un PDF de ~22 pages avec page de garde personnalisable, sommaire numéroté, 16 sections financières (investissements, financements, emprunts, CA, salaires, frais généraux, amortissements, compte de résultat, SIG, CAF, ratios, seuil de rentabilité, BFR, plan de financement, trésorerie, bilan), graphiques intégrés et annexes mensuelles trésorerie + TVA.
+description: Génère un dossier prévisionnel financier PDF complet, sur 1 à 5 exercices, pour votre cabinet d'expertise comptable. Utiliser ce skill chaque fois que l'utilisateur demande un prévisionnel, un dossier prévisionnel, un business plan financier, un plan de financement, un dossier banque, un dossier de financement, un plan de continuation, un dossier tribunal, un prévisionnel pour création d'entreprise / reprise / cession, ou mentionne des termes comme "prévi", "BP financier", "compte de résultat prévisionnel", "plan de trésorerie prévisionnel", "bilan prévisionnel". Le livrable est un PDF d'une vingtaine de pages avec page de garde personnalisable, sommaire numéroté, synthèse, états financiers (investissements, financements, emprunts, CA, salaires, frais généraux, amortissements, compte de résultat, SIG, CAF, ratios, seuil de rentabilité, BFR, plan de financement, trésorerie, bilan), graphiques intégrés et annexes mensuelles trésorerie + TVA.
 license: MIT
 metadata:
   category: Prévisionnel & financement
-  version: "1.2.0"
+  version: "1.2.1"
   exemples: "Fais-moi un prévi pour [client] ; Dossier de financement pour la banque, reprise d'un fonds de commerce ; Prévisionnel sur 3 ans pour une infirmière libérale ; Plan de continuation pour le tribunal"
 ---
 

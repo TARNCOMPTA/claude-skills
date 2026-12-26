@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 1.2.1
+
+- Description mise à jour : 1 à 5 exercices, et contenu réel du dossier.
+
 ## 1.2.0
 
 - Le dossier est produit par deux scripts fournis : mêmes hypothèses, mêmes chiffres et même PDF.
