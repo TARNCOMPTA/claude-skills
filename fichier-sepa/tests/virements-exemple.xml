@@ -1,0 +1,184 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.09">
+  <CstmrCdtTrfInitn>
+    <GrpHdr>
+      <MsgId>VIR202601051000009DE0</MsgId>
+      <CreDtTm>2026-01-05T10:00:00</CreDtTm>
+      <NbOfTxs>7</NbOfTxs>
+      <CtrlSum>18377.45</CtrlSum>
+      <InitgPty>
+        <Nm>Atelier Fictif</Nm>
+      </InitgPty>
+    </GrpHdr>
+    <PmtInf>
+      <PmtInfId>VIR202601051000009DE0-L1</PmtInfId>
+      <PmtMtd>TRF</PmtMtd>
+      <NbOfTxs>7</NbOfTxs>
+      <CtrlSum>18377.45</CtrlSum>
+      <PmtTpInf>
+        <SvcLvl>
+          <Cd>SEPA</Cd>
+        </SvcLvl>
+      </PmtTpInf>
+      <ReqdExctnDt>
+        <Dt>2026-01-08</Dt>
+      </ReqdExctnDt>
+      <Dbtr>
+        <Nm>Atelier Fictif</Nm>
+        <PstlAdr>
+          <StrtNm>rue de l'Exemple</StrtNm>
+          <BldgNb>1</BldgNb>
+          <PstCd>75000</PstCd>
+          <TwnNm>Paris</TwnNm>
+          <Ctry>FR</Ctry>
+        </PstlAdr>
+      </Dbtr>
+      <DbtrAcct>
+        <Id>
+          <IBAN>FR7699999311917555981736306</IBAN>
+        </Id>
+      </DbtrAcct>
+      <DbtrAgt>
+        <FinInstnId>
+          <Othr>
+            <Id>NOTPROVIDED</Id>
+          </Othr>
+        </FinInstnId>
+      </DbtrAgt>
+      <ChrgBr>SLEV</ChrgBr>
+      <CdtTrfTxInf>
+        <PmtId>
+          <EndToEndId>VIR202601051000009DE0-00001</EndToEndId>
+        </PmtId>
+        <Amt>
+          <InstdAmt Ccy="EUR">1250.40</InstdAmt>
+        </Amt>
+        <Cdtr>
+          <Nm>Grossiste Fictif</Nm>
+        </Cdtr>
+        <CdtrAcct>
+          <Id>
+            <IBAN>FR7699999170956701832627046</IBAN>
+          </Id>
+        </CdtrAcct>
+        <RmtInf>
+          <Ustrd>Facture 2025-118</Ustrd>
+        </RmtInf>
+      </CdtTrfTxInf>
+      <CdtTrfTxInf>
+        <PmtId>
+          <EndToEndId>VIR202601051000009DE0-00002</EndToEndId>
+        </PmtId>
+        <Amt>
+          <InstdAmt Ccy="EUR">384.00</InstdAmt>
+        </Amt>
+        <Cdtr>
+          <Nm>Imprimerie Modele</Nm>
+        </Cdtr>
+        <CdtrAcct>
+          <Id>
+            <IBAN>FR7699999616396678515733654</IBAN>
+          </Id>
+        </CdtrAcct>
+        <RmtInf>
+          <Ustrd>Facture F-0912</Ustrd>
+        </RmtInf>
+      </CdtTrfTxInf>
+      <CdtTrfTxInf>
+        <PmtId>
+          <EndToEndId>VIR202601051000009DE0-00003</EndToEndId>
+        </PmtId>
+        <Amt>
+          <InstdAmt Ccy="EUR">96.75</InstdAmt>
+        </Amt>
+        <Cdtr>
+          <Nm>Electricite Demo</Nm>
+        </Cdtr>
+        <CdtrAcct>
+          <Id>
+            <IBAN>FR7699999793786802141175467</IBAN>
+          </Id>
+        </CdtrAcct>
+        <RmtInf>
+          <Ustrd>Facture decembre</Ustrd>
+        </RmtInf>
+      </CdtTrfTxInf>
+      <CdtTrfTxInf>
+        <PmtId>
+          <EndToEndId>VIR202601051000009DE0-00004</EndToEndId>
+        </PmtId>
+        <Amt>
+          <InstdAmt Ccy="EUR">612.30</InstdAmt>
+        </Amt>
+        <Cdtr>
+          <Nm>Garage Imaginaire</Nm>
+        </Cdtr>
+        <CdtrAcct>
+          <Id>
+            <IBAN>FR7699999339953243037310144</IBAN>
+          </Id>
+        </CdtrAcct>
+        <RmtInf>
+          <Ustrd>Facture 4471</Ustrd>
+        </RmtInf>
+      </CdtTrfTxInf>
+      <CdtTrfTxInf>
+        <PmtId>
+          <EndToEndId>VIR202601051000009DE0-00005</EndToEndId>
+        </PmtId>
+        <Amt>
+          <InstdAmt Ccy="EUR">850.00</InstdAmt>
+        </Amt>
+        <Cdtr>
+          <Nm>Loyer SCI Exemple</Nm>
+        </Cdtr>
+        <CdtrAcct>
+          <Id>
+            <IBAN>FR7699999251339876554251996</IBAN>
+          </Id>
+        </CdtrAcct>
+        <RmtInf>
+          <Ustrd>Loyer janvier 2026</Ustrd>
+        </RmtInf>
+      </CdtTrfTxInf>
+      <CdtTrfTxInf>
+        <PmtId>
+          <EndToEndId>VIR202601051000009DE0-00006</EndToEndId>
+        </PmtId>
+        <Amt>
+          <InstdAmt Ccy="EUR">384.00</InstdAmt>
+        </Amt>
+        <Cdtr>
+          <Nm>Imprimerie Modele</Nm>
+        </Cdtr>
+        <CdtrAcct>
+          <Id>
+            <IBAN>FR7699999616396678515733654</IBAN>
+          </Id>
+        </CdtrAcct>
+        <RmtInf>
+          <Ustrd>Facture F-0913</Ustrd>
+        </RmtInf>
+      </CdtTrfTxInf>
+      <CdtTrfTxInf>
+        <PmtId>
+          <EndToEndId>VIR202601051000009DE0-00007</EndToEndId>
+        </PmtId>
+        <Amt>
+          <InstdAmt Ccy="EUR">14800.00</InstdAmt>
+        </Amt>
+        <Cdtr>
+          <Nm>Menuiserie Temoin</Nm>
+        </Cdtr>
+        <CdtrAcct>
+          <Id>
+            <IBAN>FR7699999520543071166368611</IBAN>
+          </Id>
+        </CdtrAcct>
+        <RmtInf>
+          <Ustrd>Facture 77, solde chantier</Ustrd>
+        </RmtInf>
+      </CdtTrfTxInf>
+    </PmtInf>
+  </CstmrCdtTrfInitn>
+</Document>

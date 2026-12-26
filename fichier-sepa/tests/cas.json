@@ -1,0 +1,338 @@
+{
+ "cas": [
+  {
+   "nom": "Virements fournisseurs",
+   "entrees": {
+    "emetteur.json": {
+     "fichier": "emetteur.json"
+    },
+    "fournisseurs.csv": {
+     "fichier": "fournisseurs.csv"
+    }
+   },
+   "commande": [
+    "scripts/genere_sepa.py",
+    "virement",
+    "fournisseurs.csv",
+    "--emetteur",
+    "emetteur.json",
+    "--date",
+    "08/01/2026",
+    "--total",
+    "18377,45",
+    "--maintenant",
+    "2026-01-05T10:00:00",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "7 virements, total 18 377,45 €",
+     "Payé deux fois ?"
+    ],
+    "fichiers": {
+     "virements-20260105-100000.xml": {
+      "contient": [
+       "pain.001.001.09",
+       "<CtrlSum>18377.45</CtrlSum>"
+      ]
+     },
+     "virements-20260105-100000.pdf": {
+      "type": "pdf",
+      "contient": [
+       "Virements SEPA à valider",
+       "18 377,45"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Prélèvements d'honoraires",
+   "entrees": {
+    "emetteur.json": {
+     "fichier": "emetteur.json"
+    },
+    "honoraires.csv": {
+     "fichier": "honoraires.csv"
+    }
+   },
+   "commande": [
+    "scripts/genere_sepa.py",
+    "prelevement",
+    "honoraires.csv",
+    "--emetteur",
+    "emetteur.json",
+    "--date",
+    "20/01/2026",
+    "--maintenant",
+    "2026-01-05T10:00:00",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "4 prélèvements, total 695,50 €",
+     "36 mois"
+    ],
+    "fichiers": {
+     "prelevements-20260105-100000.xml": {
+      "contient": [
+       "pain.008.001.08",
+       "SMNDA",
+       "MDT-002"
+      ]
+     },
+     "prelevements-20260105-100000.pdf": {
+      "type": "pdf",
+      "contient": [
+       "Prélèvements SEPA à valider"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "RIB changé depuis le dernier fichier",
+   "entrees": {
+    "emetteur.json": {
+     "fichier": "emetteur.json"
+    },
+    "fournisseurs-iban-change.csv": {
+     "fichier": "fournisseurs-iban-change.csv"
+    },
+    "virements-exemple.xml": {
+     "fichier": "virements-exemple.xml"
+    }
+   },
+   "commande": [
+    "scripts/genere_sepa.py",
+    "virement",
+    "fournisseurs-iban-change.csv",
+    "--emetteur",
+    "emetteur.json",
+    "--date",
+    "08/01/2026",
+    "--precedent",
+    "virements-exemple.xml",
+    "--maintenant",
+    "2026-01-05T10:00:00",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "IBAN CHANGÉ",
+     "Garage Imaginaire"
+    ]
+   }
+  },
+  {
+   "nom": "Lecture d'un tableau",
+   "entrees": {
+    "emetteur.json": {
+     "fichier": "emetteur.json"
+    },
+    "honoraires.csv": {
+     "fichier": "honoraires.csv"
+    }
+   },
+   "commande": [
+    "scripts/lecture_tableau.py",
+    "honoraires.csv"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "4 lignes lues",
+     "695.50"
+    ]
+   }
+  },
+  {
+   "nom": "Contrôle d'un fichier existant",
+   "entrees": {
+    "emetteur.json": {
+     "fichier": "emetteur.json"
+    },
+    "virements-exemple.xml": {
+     "fichier": "virements-exemple.xml"
+    }
+   },
+   "commande": [
+    "scripts/verifie_sepa.py",
+    "virements-exemple.xml",
+    "--date",
+    "05/01/2026"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "7 virements, total 18 377,45 €",
+     "Aucune erreur trouvée"
+    ]
+   }
+  },
+  {
+   "nom": "Récapitulatif d'un fichier existant",
+   "entrees": {
+    "emetteur.json": {
+     "fichier": "emetteur.json"
+    },
+    "virements-exemple.xml": {
+     "fichier": "virements-exemple.xml"
+    }
+   },
+   "commande": [
+    "scripts/recapitulatif.py",
+    "virements-exemple.xml",
+    "-o",
+    "r.pdf"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Récapitulatif"
+    ],
+    "fichiers": {
+     "r.pdf": {
+      "type": "pdf",
+      "contient": [
+       "Atelier Fictif"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Clé d'un ICS et d'un IBAN",
+   "entrees": {},
+   "commande": [
+    "scripts/regles_sepa.py",
+    "FR72ZZZ123456",
+    "FR7630006000011234567890189"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "ICS FR72ZZZ123456 : valide"
+    ]
+   }
+  },
+  {
+   "nom": "Tableau avec trois erreurs",
+   "entrees": {
+    "emetteur.json": {
+     "fichier": "emetteur.json"
+    },
+    "erreurs.csv": {
+     "fichier": "erreurs.csv"
+    }
+   },
+   "commande": [
+    "scripts/genere_sepa.py",
+    "virement",
+    "erreurs.csv",
+    "--emetteur",
+    "emetteur.json",
+    "--date",
+    "08/01/2026",
+    "--maintenant",
+    "2026-01-05T10:00:00",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "clé de l'IBAN fausse",
+     "montant ambigu",
+     "nom absent"
+    ]
+   }
+  },
+  {
+   "nom": "Total annoncé différent",
+   "entrees": {
+    "emetteur.json": {
+     "fichier": "emetteur.json"
+    },
+    "fournisseurs.csv": {
+     "fichier": "fournisseurs.csv"
+    }
+   },
+   "commande": [
+    "scripts/genere_sepa.py",
+    "virement",
+    "fournisseurs.csv",
+    "--emetteur",
+    "emetteur.json",
+    "--date",
+    "08/01/2026",
+    "--total",
+    "18000",
+    "--maintenant",
+    "2026-01-05T10:00:00",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "et non de 18 000,00 €"
+    ]
+   }
+  },
+  {
+   "nom": "Prélèvement sans identifiant créancier",
+   "entrees": {
+    "emetteur.json": {
+     "fichier": "emetteur.json"
+    },
+    "honoraires.csv": {
+     "fichier": "honoraires.csv"
+    }
+   },
+   "commande": [
+    "scripts/genere_sepa.py",
+    "prelevement",
+    "honoraires.csv",
+    "--nom",
+    "Atelier Fictif",
+    "--iban",
+    "FR7699999311917555981736306",
+    "--date",
+    "20/01/2026",
+    "--maintenant",
+    "2026-01-05T10:00:00",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "ICS"
+    ]
+   }
+  },
+  {
+   "nom": "Fichier qui n'est pas du SEPA",
+   "entrees": {
+    "x.xml": "<facture><montant>12</montant></facture>"
+   },
+   "commande": [
+    "scripts/verifie_sepa.py",
+    "x.xml"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "n'est pas un fichier SEPA"
+    ]
+   }
+  }
+ ]
+}

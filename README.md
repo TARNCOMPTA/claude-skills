@@ -15,6 +15,7 @@ Skills Comptables.
 | [attestations](attestations/) | Documents client | Attestations PDF (CA, honoraires, tenue de compta…) à la charte du cabinet, prêtes à signer |
 | [controle-fec](controle-fec/) | Comptabilité | Contrôle un FEC en 74 points (forme et comptabilité) : synthèse PDF, classeur Excel, comparaison avec l'exercice précédent |
 | [previsionnel](previsionnel/) | Prévisionnel & financement | Dossier prévisionnel PDF complet (~22 pages, graphiques) à partir d'un fichier d'hypothèses, avec contrôles de cohérence |
+| [fichier-sepa](fichier-sepa/) | Banque & imports | Crée le fichier SEPA (virements ou prélèvements) à déposer à la banque, à partir d'un tableau, avec contrôles et récapitulatif |
 | [releve-ebics](releve-ebics/) | Banque & imports | Convertit un relevé bancaire (PDF, scan, Excel) en fichier EBICS/CFONB 120 caractères |
 | [emprunt-myunisoft](emprunt-myunisoft/) | Comptabilité | Transforme un tableau d'amortissement d'emprunt en ZIP d'import MyUnisoft |
 | [immobilisations-myunisoft](immobilisations-myunisoft/) | Comptabilité | Transforme une liste d'immobilisations en fichier ASCII Quadra (QuadraIMMO) d'import MyUnisoft |
