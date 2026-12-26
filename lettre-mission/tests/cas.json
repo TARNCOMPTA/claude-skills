@@ -1,0 +1,1150 @@
+{
+ "cas": [
+  {
+   "nom": "SARL à l'IS avec paie : mentions de la norme NP 2300 et clauses du cabinet",
+   "entrees": {
+    "mission.json": {
+     "regime": "IS",
+     "date": "04/01/2027",
+     "reference": "LM-2027-001",
+     "client": {
+      "civilite": "Madame",
+      "prenom": "Dominique",
+      "nom": "MODÈLE",
+      "qualite": "Gérante",
+      "societe": "MENUISERIE EXEMPLE",
+      "siren": "123 456 782",
+      "adresse": "12 rue Fictive",
+      "cp_ville": "00000 VILLE-EXEMPLE",
+      "statut": "professionnel"
+     },
+     "entite": {
+      "activite": "Menuiserie bois",
+      "forme_juridique": "SARL",
+      "regime_tva": "Réel normal",
+      "debut_exercice": "01/01/2027",
+      "cloture": "31/12/2027",
+      "reprise": true,
+      "salaries": true
+     },
+     "collaborateur": "Alex FICTIF",
+     "prestations": {
+      "comptabilite": {
+       "lignes": [
+        "ventes",
+        "achats",
+        "banque",
+        "comptes_annuels"
+       ],
+       "honoraires": {
+        "type": "annuel",
+        "montant_ht": "2 400"
+       }
+      },
+      "fiscalite": {
+       "lignes": [
+        "liasse",
+        "tva",
+        "acomptes_is",
+        "cfe",
+        "das2"
+       ],
+       "honoraires": {
+        "type": "annuel",
+        "montant_ht": 900
+       }
+      },
+      "gestion": {
+       "lignes": [
+        "rdv_bilan",
+        "situation",
+        "facturation_electronique"
+       ],
+       "honoraires": {
+        "type": "inclus"
+       }
+      },
+      "juridique": {
+       "lignes": [
+        "assemblee",
+        "depot_comptes",
+        "registres"
+       ],
+       "honoraires": {
+        "type": "annuel",
+        "montant_ht": 350
+       }
+      },
+      "social": {
+       "lignes": [
+        "bulletins",
+        "dsn",
+        "mouvements",
+        "contrats"
+       ],
+       "honoraires": {
+        "type": "unitaire",
+        "prix_ht": "22,50",
+        "unite": "bulletin",
+        "quantite": 36
+       }
+      }
+     },
+     "paiement": {
+      "periodicite": "mensuelle",
+      "mode": "par prélèvement",
+      "delai_jours": 15
+     }
+    },
+    "cabinet.json": {
+     "nom": "CABINET FICTIF",
+     "forme": "SAS au capital de 10 000 €",
+     "adresse": "1 rue Imaginaire",
+     "cp_ville": "00000 VILLE-EXEMPLE",
+     "ville": "Ville-Exemple",
+     "tel": "Tél. 01 00 00 00 00",
+     "email": "contact@cabinet-fictif.example",
+     "siret": "000 000 000 00000",
+     "ordre": "Inscrit au tableau de l'Ordre des experts-comptables, région Exemple",
+     "signataire": "Camille EXEMPLE",
+     "assureur": "Assurance Fictive, 2 rue Imaginaire, 00000 VILLE-EXEMPLE",
+     "accent": "#8d1f4f",
+     "taux_tva": 20,
+     "preavis_mois": 3,
+     "plafond_responsabilite": 100000,
+     "prescription_ans": 3,
+     "indemnite_rupture_pourcent": 25,
+     "tribunal": "Tribunal de commerce de Ville-Exemple"
+    }
+   },
+   "commande": [
+    "scripts/genere_lettre.py",
+    "generer",
+    "mission.json",
+    "lettre.pdf",
+    "--cabinet",
+    "cabinet.json"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "4 460 € HT, 5 352 € TTC",
+     "30 septembre 2027"
+    ],
+    "fichiers": {
+     "lettre.pdf": {
+      "type": "pdf",
+      "contient": [
+       "ni un audit, ni",
+       "NP 2300",
+       "code de déontologie",
+       "déceler les erreurs",
+       "procédures de contrôle interne",
+       "plan comptable général",
+       "attestation",
+       "Annexe 1",
+       "Annexe 2",
+       "100 000 €",
+       "TRIBUNAL DE COMMERCE",
+       "sous-traitant"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Page d'essai aux couleurs du cabinet",
+   "entrees": {
+    "cabinet.json": {
+     "nom": "CABINET FICTIF",
+     "forme": "SAS au capital de 10 000 €",
+     "adresse": "1 rue Imaginaire",
+     "cp_ville": "00000 VILLE-EXEMPLE",
+     "ville": "Ville-Exemple",
+     "tel": "Tél. 01 00 00 00 00",
+     "email": "contact@cabinet-fictif.example",
+     "siret": "000 000 000 00000",
+     "ordre": "Inscrit au tableau de l'Ordre des experts-comptables, région Exemple",
+     "signataire": "Camille EXEMPLE",
+     "assureur": "Assurance Fictive, 2 rue Imaginaire, 00000 VILLE-EXEMPLE",
+     "accent": "#8d1f4f",
+     "taux_tva": 20,
+     "preavis_mois": 3,
+     "plafond_responsabilite": 100000,
+     "prescription_ans": 3,
+     "indemnite_rupture_pourcent": 25,
+     "tribunal": "Tribunal de commerce de Ville-Exemple"
+    }
+   },
+   "commande": [
+    "scripts/mise_en_page.py",
+    "essai.pdf",
+    "--cabinet",
+    "cabinet.json"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "logo.png : absent"
+    ],
+    "fichiers": {
+     "essai.pdf": {
+      "type": "pdf",
+      "contient": [
+       "CABINET FICTIF",
+       "Clause non écrite",
+       "Camille EXEMPLE"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "BNC signé tardivement : date limite reportée",
+   "entrees": {
+    "mission.json": {
+     "regime": "BNC",
+     "date": "15/11/2027",
+     "reference": "",
+     "client": {
+      "civilite": "M.",
+      "prenom": "Claude",
+      "nom": "SPÉCIMEN",
+      "siren": "123456782",
+      "adresse": "3 allée Fictive",
+      "cp_ville": "00000 VILLE-EXEMPLE",
+      "statut": "professionnel"
+     },
+     "entite": {
+      "activite": "Infirmier libéral",
+      "forme_juridique": "Entreprise individuelle",
+      "regime_tva": "Exonéré",
+      "debut_exercice": "01/01/2027",
+      "cloture": "31/12/2027"
+     },
+     "collaborateur": "",
+     "prestations": {
+      "comptabilite": {
+       "lignes": [
+        "recettes_depenses",
+        "banque",
+        "comptes_annuels"
+       ],
+       "honoraires": {
+        "type": "mensuel",
+        "montant_ht": 90
+       }
+      },
+      "fiscalite": {
+       "lignes": [
+        "liasse",
+        "revenus"
+       ],
+       "honoraires": {
+        "type": "inclus"
+       }
+      }
+     },
+     "paiement": {
+      "periodicite": "mensuelle",
+      "mode": "par prélèvement",
+      "delai_jours": 15
+     }
+    },
+    "cabinet.json": {
+     "nom": "CABINET FICTIF",
+     "forme": "SAS au capital de 10 000 €",
+     "adresse": "1 rue Imaginaire",
+     "cp_ville": "00000 VILLE-EXEMPLE",
+     "ville": "Ville-Exemple",
+     "tel": "Tél. 01 00 00 00 00",
+     "email": "contact@cabinet-fictif.example",
+     "siret": "000 000 000 00000",
+     "ordre": "Inscrit au tableau de l'Ordre des experts-comptables, région Exemple",
+     "signataire": "Camille EXEMPLE",
+     "assureur": "Assurance Fictive, 2 rue Imaginaire, 00000 VILLE-EXEMPLE",
+     "accent": "#8d1f4f",
+     "taux_tva": 20,
+     "preavis_mois": 3,
+     "plafond_responsabilite": 100000,
+     "prescription_ans": 3,
+     "indemnite_rupture_pourcent": 25,
+     "tribunal": "Tribunal de commerce de Ville-Exemple"
+    }
+   },
+   "commande": [
+    "scripts/genere_lettre.py",
+    "generer",
+    "mission.json",
+    "lettre.pdf",
+    "--cabinet",
+    "cabinet.json"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "1 080 € HT",
+     "choix du tribunal",
+     "déjà entamé"
+    ],
+    "fichiers": {
+     "lettre.pdf": {
+      "type": "pdf",
+      "contient": [
+       "2035",
+       "article 99",
+       "au plus tard le 31 décembre 2027"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "SCI non professionnelle : clauses écartées",
+   "entrees": {
+    "mission.json": {
+     "regime": "SCI",
+     "date": "04/01/2027",
+     "reference": "LM-2027-001",
+     "client": {
+      "civilite": "Madame",
+      "prenom": "Dominique",
+      "nom": "MODÈLE",
+      "qualite": "Gérante",
+      "societe": "SCI EXEMPLE",
+      "siren": "123 456 782",
+      "adresse": "12 rue Fictive",
+      "cp_ville": "00000 VILLE-EXEMPLE",
+      "statut": "non-professionnel"
+     },
+     "entite": {
+      "activite": "Location d'un immeuble",
+      "forme_juridique": "SCI",
+      "regime_tva": "Exonérée",
+      "debut_exercice": "01/01/2027",
+      "cloture": "31/12/2027"
+     },
+     "collaborateur": "Alex FICTIF",
+     "prestations": {
+      "comptabilite": {
+       "lignes": [
+        "ventes",
+        "achats",
+        "banque",
+        "comptes_annuels"
+       ],
+       "honoraires": {
+        "type": "annuel",
+        "montant_ht": 600
+       }
+      },
+      "fiscalite": {
+       "lignes": [
+        "liasse"
+       ],
+       "honoraires": {
+        "type": "inclus"
+       }
+      },
+      "juridique": {
+       "lignes": [
+        "assemblee"
+       ],
+       "honoraires": {
+        "type": "annuel",
+        "montant_ht": 150
+       }
+      }
+     },
+     "paiement": {
+      "periodicite": "annuelle",
+      "mode": "par virement"
+     },
+     "repartition": [
+      {
+       "travail": "Suivi des emprunts",
+       "qui": "les deux"
+      }
+     ]
+    },
+    "cabinet.json": {
+     "nom": "CABINET FICTIF",
+     "forme": "SAS au capital de 10 000 €",
+     "adresse": "1 rue Imaginaire",
+     "cp_ville": "00000 VILLE-EXEMPLE",
+     "ville": "Ville-Exemple",
+     "tel": "Tél. 01 00 00 00 00",
+     "email": "contact@cabinet-fictif.example",
+     "siret": "000 000 000 00000",
+     "ordre": "Inscrit au tableau de l'Ordre des experts-comptables, région Exemple",
+     "signataire": "Camille EXEMPLE",
+     "assureur": "Assurance Fictive, 2 rue Imaginaire, 00000 VILLE-EXEMPLE",
+     "accent": "#8d1f4f",
+     "taux_tva": 20,
+     "preavis_mois": 3,
+     "plafond_responsabilite": 100000,
+     "prescription_ans": 3,
+     "indemnite_rupture_pourcent": 25,
+     "tribunal": "Tribunal de commerce de Ville-Exemple"
+    }
+   },
+   "commande": [
+    "scripts/genere_lettre.py",
+    "generer",
+    "mission.json",
+    "lettre.pdf",
+    "--cabinet",
+    "cabinet.json"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "écartées",
+     "plafond de responsabilité",
+     "indemnité de rupture"
+    ],
+    "fichiers": {
+     "lettre.pdf": {
+      "type": "pdf",
+      "contient": [
+       "2072",
+       "Information sur la reconduction",
+       "Suivi des emprunts",
+       "non-professionnel"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Exercice de 18 mois avec commissaire aux comptes",
+   "entrees": {
+    "mission.json": {
+     "regime": "IS",
+     "date": "04/01/2027",
+     "reference": "LM-2027-001",
+     "client": {
+      "civilite": "Madame",
+      "prenom": "Dominique",
+      "nom": "MODÈLE",
+      "qualite": "Gérante",
+      "societe": "MENUISERIE EXEMPLE",
+      "siren": "123 456 782",
+      "adresse": "12 rue Fictive",
+      "cp_ville": "00000 VILLE-EXEMPLE",
+      "statut": "professionnel"
+     },
+     "entite": {
+      "activite": "Menuiserie bois",
+      "forme_juridique": "SARL",
+      "regime_tva": "Réel normal",
+      "debut_exercice": "01/07/2027",
+      "cloture": "31/12/2028",
+      "reprise": true,
+      "salaries": true,
+      "commissaire_aux_comptes": true
+     },
+     "collaborateur": "Alex FICTIF",
+     "prestations": {
+      "comptabilite": {
+       "lignes": [
+        "ventes",
+        "achats",
+        "banque",
+        "comptes_annuels"
+       ],
+       "honoraires": {
+        "type": "mensuel",
+        "montant_ht": 200
+       }
+      },
+      "fiscalite": {
+       "lignes": [
+        "liasse",
+        "tva",
+        "acomptes_is",
+        "cfe",
+        "das2"
+       ],
+       "honoraires": {
+        "type": "annuel",
+        "montant_ht": 900
+       }
+      },
+      "gestion": {
+       "lignes": [
+        "rdv_bilan",
+        "situation",
+        "facturation_electronique"
+       ],
+       "honoraires": {
+        "type": "inclus"
+       }
+      },
+      "juridique": {
+       "lignes": [
+        "assemblee",
+        "depot_comptes",
+        "registres"
+       ],
+       "honoraires": {
+        "type": "annuel",
+        "montant_ht": 350
+       }
+      },
+      "social": {
+       "lignes": [
+        "bulletins",
+        "dsn",
+        "mouvements",
+        "contrats"
+       ],
+       "honoraires": {
+        "type": "unitaire",
+        "prix_ht": "22,50",
+        "unite": "bulletin",
+        "quantite": 36
+       }
+      }
+     },
+     "paiement": {
+      "periodicite": "mensuelle",
+      "mode": "par prélèvement",
+      "delai_jours": 15
+     },
+     "conditions_particulieres": [
+      "Les comptes sont remis avant le 31 mars 2029."
+     ]
+    },
+    "cabinet.json": {
+     "nom": "CABINET FICTIF",
+     "forme": "SAS au capital de 10 000 €",
+     "adresse": "1 rue Imaginaire",
+     "cp_ville": "00000 VILLE-EXEMPLE",
+     "ville": "Ville-Exemple",
+     "tel": "Tél. 01 00 00 00 00",
+     "email": "contact@cabinet-fictif.example",
+     "siret": "000 000 000 00000",
+     "ordre": "Inscrit au tableau de l'Ordre des experts-comptables, région Exemple",
+     "signataire": "Camille EXEMPLE",
+     "assureur": "Assurance Fictive, 2 rue Imaginaire, 00000 VILLE-EXEMPLE",
+     "accent": "#8d1f4f",
+     "taux_tva": 20,
+     "preavis_mois": 3,
+     "plafond_responsabilite": 100000,
+     "prescription_ans": 3,
+     "indemnite_rupture_pourcent": 25,
+     "tribunal": "Tribunal de commerce de Ville-Exemple"
+    }
+   },
+   "commande": [
+    "scripts/genere_lettre.py",
+    "generer",
+    "mission.json",
+    "lettre.pdf",
+    "--cabinet",
+    "cabinet.json"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "5 660 € HT",
+     "Exercice de 18 mois"
+    ],
+    "fichiers": {
+     "lettre.pdf": {
+      "type": "pdf",
+      "contient": [
+       "compte rendu",
+       "31 mars 2029"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Liste des prestations d'un BNC",
+   "entrees": {},
+   "commande": [
+    "scripts/textes.py",
+    "BNC",
+    "--paie"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "recettes_depenses",
+     "bulletins",
+     "2035"
+    ]
+   }
+  },
+  {
+   "nom": "Fichier modèle vide : refusé tant qu'il n'est pas complété",
+   "entrees": {},
+   "commandes": [
+    [
+     "scripts/genere_lettre.py",
+     "modele",
+     "IS",
+     "m.json",
+     "--paie"
+    ],
+    [
+     "scripts/genere_lettre.py",
+     "generer",
+     "m.json",
+     "lettre.pdf"
+    ]
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "REFUS",
+     "client.nom est obligatoire",
+     "ne pas l'inventer"
+    ]
+   }
+  },
+  {
+   "nom": "Honoraire manquant",
+   "entrees": {
+    "mission.json": {
+     "regime": "IS",
+     "date": "04/01/2027",
+     "reference": "LM-2027-001",
+     "client": {
+      "civilite": "Madame",
+      "prenom": "Dominique",
+      "nom": "MODÈLE",
+      "qualite": "Gérante",
+      "societe": "MENUISERIE EXEMPLE",
+      "siren": "123 456 782",
+      "adresse": "12 rue Fictive",
+      "cp_ville": "00000 VILLE-EXEMPLE",
+      "statut": "professionnel"
+     },
+     "entite": {
+      "activite": "Menuiserie bois",
+      "forme_juridique": "SARL",
+      "regime_tva": "Réel normal",
+      "debut_exercice": "01/01/2027",
+      "cloture": "31/12/2027",
+      "reprise": true,
+      "salaries": true
+     },
+     "collaborateur": "Alex FICTIF",
+     "prestations": {
+      "comptabilite": {
+       "lignes": [
+        "ventes",
+        "achats",
+        "banque",
+        "comptes_annuels"
+       ],
+       "honoraires": {
+        "type": "annuel",
+        "montant_ht": "2 400"
+       }
+      },
+      "fiscalite": {
+       "lignes": [
+        "liasse",
+        "tva",
+        "acomptes_is",
+        "cfe",
+        "das2"
+       ],
+       "honoraires": {
+        "type": "annuel",
+        "montant_ht": null
+       }
+      },
+      "gestion": {
+       "lignes": [
+        "rdv_bilan",
+        "situation",
+        "facturation_electronique"
+       ],
+       "honoraires": {
+        "type": "inclus"
+       }
+      },
+      "juridique": {
+       "lignes": [
+        "assemblee",
+        "depot_comptes",
+        "registres"
+       ],
+       "honoraires": {
+        "type": "annuel",
+        "montant_ht": 350
+       }
+      },
+      "social": {
+       "lignes": [
+        "bulletins",
+        "dsn",
+        "mouvements",
+        "contrats"
+       ],
+       "honoraires": {
+        "type": "unitaire",
+        "prix_ht": "22,50",
+        "unite": "bulletin",
+        "quantite": 36
+       }
+      }
+     },
+     "paiement": {
+      "periodicite": "mensuelle",
+      "mode": "par prélèvement",
+      "delai_jours": 15
+     }
+    },
+    "cabinet.json": {
+     "nom": "CABINET FICTIF",
+     "forme": "SAS au capital de 10 000 €",
+     "adresse": "1 rue Imaginaire",
+     "cp_ville": "00000 VILLE-EXEMPLE",
+     "ville": "Ville-Exemple",
+     "tel": "Tél. 01 00 00 00 00",
+     "email": "contact@cabinet-fictif.example",
+     "siret": "000 000 000 00000",
+     "ordre": "Inscrit au tableau de l'Ordre des experts-comptables, région Exemple",
+     "signataire": "Camille EXEMPLE",
+     "assureur": "Assurance Fictive, 2 rue Imaginaire, 00000 VILLE-EXEMPLE",
+     "accent": "#8d1f4f",
+     "taux_tva": 20,
+     "preavis_mois": 3,
+     "plafond_responsabilite": 100000,
+     "prescription_ans": 3,
+     "indemnite_rupture_pourcent": 25,
+     "tribunal": "Tribunal de commerce de Ville-Exemple"
+    }
+   },
+   "commande": [
+    "scripts/genere_lettre.py",
+    "generer",
+    "mission.json",
+    "lettre.pdf",
+    "--cabinet",
+    "cabinet.json"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "REFUS",
+     "fiscalite",
+     "ne pas l'inventer"
+    ]
+   }
+  },
+  {
+   "nom": "Prestation mal écrite et prestation d'un autre régime",
+   "entrees": {
+    "mission.json": {
+     "regime": "BNC",
+     "date": "15/11/2027",
+     "reference": "",
+     "client": {
+      "civilite": "M.",
+      "prenom": "Claude",
+      "nom": "SPÉCIMEN",
+      "siren": "123456782",
+      "adresse": "3 allée Fictive",
+      "cp_ville": "00000 VILLE-EXEMPLE",
+      "statut": "professionnel"
+     },
+     "entite": {
+      "activite": "Infirmier libéral",
+      "forme_juridique": "Entreprise individuelle",
+      "regime_tva": "Exonéré",
+      "debut_exercice": "01/01/2027",
+      "cloture": "31/12/2027"
+     },
+     "collaborateur": "",
+     "prestations": {
+      "comptabilite": {
+       "lignes": [
+        "recettes_depenses",
+        "banque",
+        "comptes_annuels"
+       ],
+       "honoraires": {
+        "type": "mensuel",
+        "montant_ht": 90
+       }
+      },
+      "fiscalite": {
+       "lignes": [
+        "liase",
+        "acomptes_is"
+       ],
+       "honoraires": {
+        "type": "inclus"
+       }
+      }
+     },
+     "paiement": {
+      "periodicite": "mensuelle",
+      "mode": "par prélèvement",
+      "delai_jours": 15
+     }
+    },
+    "cabinet.json": {
+     "nom": "CABINET FICTIF",
+     "forme": "SAS au capital de 10 000 €",
+     "adresse": "1 rue Imaginaire",
+     "cp_ville": "00000 VILLE-EXEMPLE",
+     "ville": "Ville-Exemple",
+     "tel": "Tél. 01 00 00 00 00",
+     "email": "contact@cabinet-fictif.example",
+     "siret": "000 000 000 00000",
+     "ordre": "Inscrit au tableau de l'Ordre des experts-comptables, région Exemple",
+     "signataire": "Camille EXEMPLE",
+     "assureur": "Assurance Fictive, 2 rue Imaginaire, 00000 VILLE-EXEMPLE",
+     "accent": "#8d1f4f",
+     "taux_tva": 20,
+     "preavis_mois": 3,
+     "plafond_responsabilite": 100000,
+     "prescription_ans": 3,
+     "indemnite_rupture_pourcent": 25,
+     "tribunal": "Tribunal de commerce de Ville-Exemple"
+    }
+   },
+   "commande": [
+    "scripts/genere_lettre.py",
+    "generer",
+    "mission.json",
+    "lettre.pdf",
+    "--cabinet",
+    "cabinet.json"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "REFUS",
+     "vouliez-vous dire « liasse »",
+     "ne concerne pas le régime BNC"
+    ]
+   }
+  },
+  {
+   "nom": "TVA retenue pour un client exonéré",
+   "entrees": {
+    "mission.json": {
+     "regime": "BNC",
+     "date": "15/11/2027",
+     "reference": "",
+     "client": {
+      "civilite": "M.",
+      "prenom": "Claude",
+      "nom": "SPÉCIMEN",
+      "siren": "123456782",
+      "adresse": "3 allée Fictive",
+      "cp_ville": "00000 VILLE-EXEMPLE",
+      "statut": "professionnel"
+     },
+     "entite": {
+      "activite": "Infirmier libéral",
+      "forme_juridique": "Entreprise individuelle",
+      "regime_tva": "Exonéré",
+      "debut_exercice": "01/01/2027",
+      "cloture": "31/12/2027"
+     },
+     "collaborateur": "",
+     "prestations": {
+      "comptabilite": {
+       "lignes": [
+        "recettes_depenses",
+        "banque",
+        "comptes_annuels"
+       ],
+       "honoraires": {
+        "type": "mensuel",
+        "montant_ht": 90
+       }
+      },
+      "fiscalite": {
+       "lignes": [
+        "liasse",
+        "tva"
+       ],
+       "honoraires": {
+        "type": "inclus"
+       }
+      }
+     },
+     "paiement": {
+      "periodicite": "mensuelle",
+      "mode": "par prélèvement",
+      "delai_jours": 15
+     }
+    },
+    "cabinet.json": {
+     "nom": "CABINET FICTIF",
+     "forme": "SAS au capital de 10 000 €",
+     "adresse": "1 rue Imaginaire",
+     "cp_ville": "00000 VILLE-EXEMPLE",
+     "ville": "Ville-Exemple",
+     "tel": "Tél. 01 00 00 00 00",
+     "email": "contact@cabinet-fictif.example",
+     "siret": "000 000 000 00000",
+     "ordre": "Inscrit au tableau de l'Ordre des experts-comptables, région Exemple",
+     "signataire": "Camille EXEMPLE",
+     "assureur": "Assurance Fictive, 2 rue Imaginaire, 00000 VILLE-EXEMPLE",
+     "accent": "#8d1f4f",
+     "taux_tva": 20,
+     "preavis_mois": 3,
+     "plafond_responsabilite": 100000,
+     "prescription_ans": 3,
+     "indemnite_rupture_pourcent": 25,
+     "tribunal": "Tribunal de commerce de Ville-Exemple"
+    }
+   },
+   "commande": [
+    "scripts/genere_lettre.py",
+    "generer",
+    "mission.json",
+    "lettre.pdf",
+    "--cabinet",
+    "cabinet.json"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "REFUS",
+     "Exonéré"
+    ]
+   }
+  },
+  {
+   "nom": "Date impossible, délai trop long et texte oublié",
+   "entrees": {
+    "mission.json": {
+     "regime": "IS",
+     "date": "04/01/2027",
+     "reference": "LM-2027-001",
+     "client": {
+      "civilite": "Madame",
+      "prenom": "Dominique",
+      "nom": "MODÈLE",
+      "qualite": "Gérante",
+      "societe": "MENUISERIE EXEMPLE",
+      "siren": "123 456 782",
+      "adresse": "12 rue Fictive",
+      "cp_ville": "00000 VILLE-EXEMPLE",
+      "statut": "professionnel"
+     },
+     "entite": {
+      "activite": "Menuiserie bois",
+      "forme_juridique": "SARL",
+      "regime_tva": "Réel normal",
+      "debut_exercice": "01/01/2027",
+      "cloture": "31/02/2028",
+      "reprise": true,
+      "salaries": true
+     },
+     "collaborateur": "Alex FICTIF",
+     "prestations": {
+      "comptabilite": {
+       "lignes": [
+        "ventes",
+        "achats",
+        "banque",
+        "comptes_annuels"
+       ],
+       "honoraires": {
+        "type": "annuel",
+        "montant_ht": "2 400"
+       }
+      },
+      "fiscalite": {
+       "lignes": [
+        "liasse",
+        "tva",
+        "acomptes_is",
+        "cfe",
+        "das2"
+       ],
+       "honoraires": {
+        "type": "annuel",
+        "montant_ht": 900
+       }
+      },
+      "gestion": {
+       "lignes": [
+        "rdv_bilan",
+        "situation",
+        "facturation_electronique"
+       ],
+       "honoraires": {
+        "type": "inclus"
+       }
+      },
+      "juridique": {
+       "lignes": [
+        "assemblee",
+        "depot_comptes",
+        "registres"
+       ],
+       "honoraires": {
+        "type": "annuel",
+        "montant_ht": 350
+       }
+      },
+      "social": {
+       "lignes": [
+        "bulletins",
+        "dsn",
+        "mouvements",
+        "contrats"
+       ],
+       "honoraires": {
+        "type": "unitaire",
+        "prix_ht": "22,50",
+        "unite": "bulletin",
+        "quantite": 36
+       }
+      }
+     },
+     "paiement": {
+      "periodicite": "mensuelle",
+      "mode": "par prélèvement",
+      "delai_jours": 90
+     },
+     "conditions_particulieres": [
+      "Remise de [montant]"
+     ]
+    },
+    "cabinet.json": {
+     "nom": "CABINET FICTIF",
+     "forme": "SAS au capital de 10 000 €",
+     "adresse": "1 rue Imaginaire",
+     "cp_ville": "00000 VILLE-EXEMPLE",
+     "ville": "Ville-Exemple",
+     "tel": "Tél. 01 00 00 00 00",
+     "email": "contact@cabinet-fictif.example",
+     "siret": "000 000 000 00000",
+     "ordre": "Inscrit au tableau de l'Ordre des experts-comptables, région Exemple",
+     "signataire": "Camille EXEMPLE",
+     "assureur": "Assurance Fictive, 2 rue Imaginaire, 00000 VILLE-EXEMPLE",
+     "accent": "#8d1f4f",
+     "taux_tva": 20,
+     "preavis_mois": 3,
+     "plafond_responsabilite": 100000,
+     "prescription_ans": 3,
+     "indemnite_rupture_pourcent": 25,
+     "tribunal": "Tribunal de commerce de Ville-Exemple"
+    }
+   },
+   "commande": [
+    "scripts/genere_lettre.py",
+    "generer",
+    "mission.json",
+    "lettre.pdf",
+    "--cabinet",
+    "cabinet.json"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "REFUS",
+     "31/02/2028",
+     "L. 441-10",
+     "[montant]"
+    ]
+   }
+  },
+  {
+   "nom": "Client consommateur",
+   "entrees": {
+    "mission.json": {
+     "regime": "BNC",
+     "date": "15/11/2027",
+     "reference": "",
+     "client": {
+      "civilite": "M.",
+      "prenom": "Claude",
+      "nom": "SPÉCIMEN",
+      "siren": "123456782",
+      "adresse": "3 allée Fictive",
+      "cp_ville": "00000 VILLE-EXEMPLE",
+      "statut": "consommateur"
+     },
+     "entite": {
+      "activite": "Infirmier libéral",
+      "forme_juridique": "Entreprise individuelle",
+      "regime_tva": "Exonéré",
+      "debut_exercice": "01/01/2027",
+      "cloture": "31/12/2027"
+     },
+     "collaborateur": "",
+     "prestations": {
+      "comptabilite": {
+       "lignes": [
+        "recettes_depenses",
+        "banque",
+        "comptes_annuels"
+       ],
+       "honoraires": {
+        "type": "mensuel",
+        "montant_ht": 90
+       }
+      },
+      "fiscalite": {
+       "lignes": [
+        "liasse",
+        "revenus"
+       ],
+       "honoraires": {
+        "type": "inclus"
+       }
+      }
+     },
+     "paiement": {
+      "periodicite": "mensuelle",
+      "mode": "par prélèvement",
+      "delai_jours": 15
+     }
+    },
+    "cabinet.json": {
+     "nom": "CABINET FICTIF",
+     "forme": "SAS au capital de 10 000 €",
+     "adresse": "1 rue Imaginaire",
+     "cp_ville": "00000 VILLE-EXEMPLE",
+     "ville": "Ville-Exemple",
+     "tel": "Tél. 01 00 00 00 00",
+     "email": "contact@cabinet-fictif.example",
+     "siret": "000 000 000 00000",
+     "ordre": "Inscrit au tableau de l'Ordre des experts-comptables, région Exemple",
+     "signataire": "Camille EXEMPLE",
+     "assureur": "Assurance Fictive, 2 rue Imaginaire, 00000 VILLE-EXEMPLE",
+     "accent": "#8d1f4f",
+     "taux_tva": 20,
+     "preavis_mois": 3,
+     "plafond_responsabilite": 100000,
+     "prescription_ans": 3,
+     "indemnite_rupture_pourcent": 25,
+     "tribunal": "Tribunal de commerce de Ville-Exemple"
+    }
+   },
+   "commande": [
+    "scripts/genere_lettre.py",
+    "generer",
+    "mission.json",
+    "lettre.pdf",
+    "--cabinet",
+    "cabinet.json"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "REFUS",
+     "consommateur"
+    ]
+   }
+  }
+ ]
+}
