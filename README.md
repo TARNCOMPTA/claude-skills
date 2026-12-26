@@ -13,6 +13,7 @@ Skills Comptables.
 | Skill | Catégorie | Ce qu'il fait |
 |---|---|---|
 | [attestations](attestations/) | Documents client | Attestations PDF (CA, honoraires, tenue de compta…) à la charte du cabinet, prêtes à signer |
+| [lettre-mission](lettre-mission/) | Documents client | Lettre de mission PDF (présentation des comptes) : prestations, honoraires, répartition des travaux et conditions générales adaptées au client |
 | [controle-fec](controle-fec/) | Comptabilité | Contrôle un FEC en 74 points (forme et comptabilité) : synthèse PDF, classeur Excel, comparaison avec l'exercice précédent |
 | [previsionnel](previsionnel/) | Prévisionnel & financement | Dossier prévisionnel PDF complet (~22 pages, graphiques) à partir d'un fichier d'hypothèses, avec contrôles de cohérence |
 | [fichier-sepa](fichier-sepa/) | Banque & imports | Crée le fichier SEPA (virements ou prélèvements) à déposer à la banque, à partir d'un tableau, avec contrôles et récapitulatif |
@@ -37,7 +38,7 @@ ressources éventuels). Copiez le dossier du skill :
 
 Ces skills sont des modèles génériques (logo, coordonnées, charte bordeaux à
 personnaliser). Pour votre cabinet, remplacez le logo, les constantes de
-coordonnées en tête des scripts (ou `assets/cabinet.json` pour les attestations) et ajoutez votre propre logo et signature (voir
+coordonnées en tête des scripts (ou `assets/cabinet.json` pour les attestations et la lettre de mission) et ajoutez votre propre logo et signature (voir
 `attestations/assets/LISEZMOI.md`). Ni logo ni signature réels ne sont publiés
 dans ce dépôt.
 

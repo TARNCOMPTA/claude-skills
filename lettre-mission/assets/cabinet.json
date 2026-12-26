@@ -1,0 +1,22 @@
+{
+  "nom": "VOTRE CABINET",
+  "forme": "SARL au capital de 0 €",
+  "adresse": "0 rue de l'Exemple",
+  "cp_ville": "00000 VOTRE VILLE",
+  "ville": "Votre Ville",
+  "tel": "Tél. 00 00 00 00 00",
+  "email": "contact@votre-cabinet.fr",
+  "siret": "000 000 000 00000",
+  "ordre": "Inscrit au tableau de l'Ordre des experts-comptables, région …",
+  "signataire": "Prénom NOM",
+  "assureur": "Nom et adresse de l'assureur",
+  "accent": "#8d1f4f",
+  "taux_tva": 20,
+  "preavis_mois": 3,
+  "plafond_responsabilite": null,
+  "prescription_ans": null,
+  "indemnite_rupture_pourcent": null,
+  "indice_revision": null,
+  "tribunal": null,
+  "ancre_signature": null
+}
