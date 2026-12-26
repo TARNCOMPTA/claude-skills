@@ -1,0 +1,285 @@
+{
+ "cas": [
+  {
+   "nom": "Comptabilité saine, comparée à l'exercice précédent",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "sain/123456782FEC20251231.txt"
+    },
+    "123456782FEC20241231.txt": {
+     "fichier": "123456782FEC20241231.txt"
+    }
+   },
+   "commande": [
+    "scripts/controle_fec.py",
+    "123456782FEC20251231.txt",
+    "--precedent",
+    "123456782FEC20241231.txt",
+    "--forme",
+    "SARL",
+    "--nom",
+    "Atelier Fictif",
+    "--date",
+    "01/03/2026",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Fichier : aucune anomalie relevée",
+     "Comptabilité : aucune anomalie relevée"
+    ],
+    "fichiers": {
+     "controle-123456782FEC20251231.pdf": {
+      "type": "pdf",
+      "contient": [
+       "Atelier Fictif",
+       "Aucune anomalie relevée"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Comptabilité avec treize erreurs injectées",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "erreurs/123456782FEC20251231.txt"
+    },
+    "123456782FEC20241231.txt": {
+     "fichier": "123456782FEC20241231.txt"
+    }
+   },
+   "commande": [
+    "scripts/controle_fec.py",
+    "123456782FEC20251231.txt",
+    "--precedent",
+    "123456782FEC20241231.txt",
+    "--forme",
+    "SARL",
+    "--nom",
+    "Atelier Fictif",
+    "--date",
+    "01/03/2026",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "Compte courant d'associé débiteur",
+     "Caisse créditrice",
+     "sans doute en double"
+    ],
+    "fichiers": {
+     "controle-123456782FEC20251231.pdf": {
+      "type": "pdf",
+      "contient": [
+       "À corriger",
+       "4 000,00",
+       "Provision pour litige"
+      ]
+     },
+     "controle-123456782FEC20251231.json": {
+      "contient": [
+       "R05",
+       "P07"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Forme du fichier seule",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "sain/123456782FEC20251231.txt"
+    }
+   },
+   "commande": [
+    "scripts/lecture_fec.py",
+    "123456782FEC20251231.txt"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Forme conforme"
+    ]
+   }
+  },
+  {
+   "nom": "Fichier mal formé",
+   "entrees": {
+    "compta.txt": "JournalCode;JournalLib;EcritureNum;EcritureDate;CompteNum;CompteLib;CompAuxNum;CompAuxLib;PieceRef;PieceDate;EcritureLib;Debit;Credit;EcritureLet;DateLet;ValidDate;Montantdevise;Idevise\nVE;Ventes;1;05/01/2025;411000;Clients;C1;DUPONT;F1;05/01/2025;Facture;120.00;0;;;;;\nVE;Ventes;1;05/01/2025;707000;Ventes;;;F1;05/01/2025;Facture;0;120.00;;;;;\n"
+   },
+   "commande": [
+    "scripts/lecture_fec.py",
+    "compta.txt"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "Séparateur de colonnes non admis",
+     "Nom du fichier non conforme",
+     "ValidDate non rempli"
+    ]
+   }
+  },
+  {
+   "nom": "Chiffres clés et balance",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "sain/123456782FEC20251231.txt"
+    }
+   },
+   "commande": [
+    "scripts/analyse.py",
+    "123456782FEC20251231.txt",
+    "--compte",
+    "70"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Chiffre d'affaires (70)",
+     "707000"
+    ]
+   }
+  },
+  {
+   "nom": "Écritures, à-nouveaux et trésorerie",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "sain/123456782FEC20251231.txt"
+    },
+    "123456782FEC20241231.txt": {
+     "fichier": "123456782FEC20241231.txt"
+    }
+   },
+   "commande": [
+    "scripts/controles_ecritures.py",
+    "123456782FEC20251231.txt",
+    "--precedent",
+    "123456782FEC20241231.txt"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "sans anomalie"
+    ]
+   }
+  },
+  {
+   "nom": "Tiers, TVA, bilan et clôture",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "sain/123456782FEC20251231.txt"
+    },
+    "123456782FEC20241231.txt": {
+     "fichier": "123456782FEC20241231.txt"
+    }
+   },
+   "commande": [
+    "scripts/controles_comptes.py",
+    "123456782FEC20251231.txt",
+    "--precedent",
+    "123456782FEC20241231.txt"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "sans anomalie"
+    ]
+   }
+  },
+  {
+   "nom": "Tiers, TVA, bilan et clôture, avec erreurs",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "erreurs/123456782FEC20251231.txt"
+    },
+    "123456782FEC20241231.txt": {
+     "fichier": "123456782FEC20241231.txt"
+    }
+   },
+   "commande": [
+    "scripts/controles_comptes.py",
+    "123456782FEC20251231.txt",
+    "--precedent",
+    "123456782FEC20241231.txt"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "R05",
+     "K01"
+    ]
+   }
+  },
+  {
+   "nom": "Synthèse refaite à partir du JSON",
+   "entrees": {
+    "r.json": {
+     "fichier": "exemple-resultat.json"
+    }
+   },
+   "commande": [
+    "scripts/rapport.py",
+    "r.json",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Synthèse"
+    ],
+    "fichiers": {
+     "r.pdf": {
+      "type": "pdf",
+      "contient": [
+       "Contrôles effectués (74)"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Fichier qui n'est pas un FEC",
+   "entrees": {
+    "123456782FEC20251231.txt": "Bonjour,\nvoici le fichier demandé.\n"
+   },
+   "commande": [
+    "scripts/controle_fec.py",
+    "123456782FEC20251231.txt"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "Contrôle impossible"
+    ]
+   }
+  },
+  {
+   "nom": "Exercices qui ne se suivent pas",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "sain/123456782FEC20251231.txt"
+    }
+   },
+   "commande": [
+    "scripts/controle_fec.py",
+    "123456782FEC20251231.txt",
+    "--precedent",
+    "123456782FEC20251231.txt"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "doivent se suivre"
+    ]
+   }
+  }
+ ]
+}

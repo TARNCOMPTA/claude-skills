@@ -1,0 +1,945 @@
+{
+ "fichier": "123456782FEC20251231.txt",
+ "precedent": "123456782FEC20241231.txt",
+ "nom": "Atelier Fictif",
+ "siren": "123456782",
+ "forme": "SARL",
+ "debut": "01/01/2025",
+ "cloture": "31/12/2025",
+ "en_cours": false,
+ "date": "01/03/2026",
+ "seuil": 5000,
+ "nb_lignes": 790,
+ "nb_ecritures": 311,
+ "total_debit": 69702896,
+ "total_credit": 69702896,
+ "bilan_fichier": {
+  "corriger": 0,
+  "verifier": 0,
+  "info": 0
+ },
+ "bilan_comptes": {
+  "corriger": 0,
+  "verifier": 0,
+  "info": 0
+ },
+ "chiffres": [
+  [
+   "Chiffre d'affaires (70)",
+   12035653,
+   11685100
+  ],
+  [
+   "Total des produits (7)",
+   12035653,
+   11685100
+  ],
+  [
+   "Total des charges (6)",
+   10708590,
+   10650090
+  ],
+  [
+   "Résultat (7 − 6)",
+   1327063,
+   1035010
+  ],
+  [
+   "Trésorerie (50, 51, 53, 54)",
+   4839141,
+   3735470
+  ],
+  [
+   "Créances clients (41)",
+   1231550,
+   1195680
+  ],
+  [
+   "Dettes fournisseurs (40)",
+   696392,
+   696392
+  ],
+  [
+   "Emprunts (16)",
+   1800000,
+   2400000
+  ],
+  [
+   "Comptes courants d'associés (455)",
+   500000,
+   500000
+  ],
+  [
+   "Capitaux propres, résultat compris",
+   5882073,
+   4555010
+  ]
+ ],
+ "familles": {
+  "forme": "Forme du fichier",
+  "ecritures": "Écritures",
+  "ouverture": "À-nouveaux",
+  "tresorerie": "Trésorerie",
+  "tiers": "Clients et fournisseurs",
+  "tva": "TVA",
+  "resultat": "Charges et produits",
+  "bilan": "Immobilisations et emprunts",
+  "social": "Personnel et organismes",
+  "capitaux": "Associés, capitaux et impôt",
+  "cloture": "Clôture"
+ },
+ "constats": [],
+ "controles": [
+  {
+   "code": "F01",
+   "famille": "forme",
+   "titre": "Nom du fichier : SIREN, FEC, date de clôture",
+   "source": "LPF A47 A-1",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "F02",
+   "famille": "forme",
+   "titre": "Encodage admis",
+   "source": "LPF A47 A-1",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "F03",
+   "famille": "forme",
+   "titre": "Séparateur : tabulation ou barre |",
+   "source": "LPF A47 A-1",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "F04",
+   "famille": "forme",
+   "titre": "Les 18 colonnes, dans l'ordre et bien nommées",
+   "source": "LPF A47 A-1",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "F05",
+   "famille": "forme",
+   "titre": "Même nombre de colonnes sur chaque ligne",
+   "source": "LPF A47 A-1",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "F06",
+   "famille": "forme",
+   "titre": "Champs obligatoires remplis",
+   "source": "LPF A47 A-1 ; BOI-CF-IOR-60-40-20",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "F07",
+   "famille": "forme",
+   "titre": "Dates au format AAAAMMJJ",
+   "source": "LPF A47 A-1",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "F08",
+   "famille": "forme",
+   "titre": "Montants : virgule, deux décimales, sans séparateur de milliers",
+   "source": "LPF A47 A-1",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "F09",
+   "famille": "forme",
+   "titre": "Comptes commençant par trois chiffres du plan comptable",
+   "source": "BOI-CF-IOR-60-40-20 § 130",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "F10",
+   "famille": "forme",
+   "titre": "Un montant au débit ou au crédit",
+   "source": "BOI-CF-IOR-60-40-20 § 260",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "F11",
+   "famille": "forme",
+   "titre": "Comptes auxiliaires avec leur libellé",
+   "source": "BOI-CF-IOR-60-40-20 § 160",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "F12",
+   "famille": "forme",
+   "titre": "Lettrage et date de lettrage",
+   "source": "BOI-CF-IOR-60-40-20 § 240",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "F13",
+   "famille": "forme",
+   "titre": "Références de pièce exploitables",
+   "source": "BOI-CF-IOR-60-40-20 § 180 et 190",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "F14",
+   "famille": "forme",
+   "titre": "Libellés lisibles et uniques",
+   "source": "BOI-CF-IOR-60-40-20 § 90",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "E01",
+   "famille": "ecritures",
+   "titre": "Total des débits égal au total des crédits",
+   "source": "PCG 921-1 (partie double)",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "E02",
+   "famille": "ecritures",
+   "titre": "Chaque écriture est équilibrée",
+   "source": "PCG 921-1 ; BOI-CF-IOR-60-40-20 § 100",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "E03",
+   "famille": "ecritures",
+   "titre": "Numérotation continue des écritures",
+   "source": "BOI-CF-IOR-60-40-20 § 100",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "E04",
+   "famille": "ecritures",
+   "titre": "Une seule date et un seul journal par écriture",
+   "source": "BOI-CF-IOR-60-40-20 § 100",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "E05",
+   "famille": "ecritures",
+   "titre": "Dates comprises dans l'exercice",
+   "source": "BOI-CF-IOR-60-40-20 § 50 et 120",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "E06",
+   "famille": "ecritures",
+   "titre": "Validation des écritures à temps",
+   "source": "PCG 921-3 et 921-4 ; BOI-BIC-DECLA-30-10-20-40 § 80 à 140",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "E07",
+   "famille": "ecritures",
+   "titre": "Libellés sans doute en suspens",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "E08",
+   "famille": "ecritures",
+   "titre": "Pas d'écriture de solde des comptes 6 et 7",
+   "source": "LPF A47 A-1, VII",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "O01",
+   "famille": "ouverture",
+   "titre": "À-nouveaux présents et identifiables",
+   "source": "BOI-CF-IOR-60-40-20 § 50, 100 et 110",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "O02",
+   "famille": "ouverture",
+   "titre": "À-nouveaux égaux à la clôture précédente",
+   "source": "C. com. L123-19",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "T01",
+   "famille": "tresorerie",
+   "titre": "Caisse jamais créditrice",
+   "source": "CAA Versailles, 9 mars 2023, n° 20VE03108",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "T02",
+   "famille": "tresorerie",
+   "titre": "Paiements en espèces de plus de 1 000 €",
+   "source": "Code monétaire et financier, L112-6 et D112-3",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "T03",
+   "famille": "tresorerie",
+   "titre": "Apports en espèces de l'exploitant ou des associés",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "T04",
+   "famille": "tresorerie",
+   "titre": "Virements internes soldés (58)",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "T05",
+   "famille": "tresorerie",
+   "titre": "Relevés bancaires tous saisis",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "T06",
+   "famille": "tresorerie",
+   "titre": "Banque à découvert à la clôture",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "T07",
+   "famille": "tresorerie",
+   "titre": "Chèques et cartes à encaisser à jour (511)",
+   "source": "",
+   "etat": "sans objet",
+   "note": "pas de compte 511"
+  },
+  {
+   "code": "R01",
+   "famille": "tiers",
+   "titre": "Fournisseurs débiteurs",
+   "source": "C. com. L123-19 (pas de compensation au bilan)",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "R02",
+   "famille": "tiers",
+   "titre": "Clients créditeurs",
+   "source": "C. com. L123-19 (pas de compensation au bilan)",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "R03",
+   "famille": "tiers",
+   "titre": "Créances et dettes de plus d'un exercice",
+   "source": "C. com. L110-4 (prescription de cinq ans entre commerçants)",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "R04",
+   "famille": "tiers",
+   "titre": "Lettrages équilibrés",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "R05",
+   "famille": "tiers",
+   "titre": "Factures comptabilisées en double",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "R06",
+   "famille": "tiers",
+   "titre": "Fournisseurs payés deux fois",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "R07",
+   "famille": "tiers",
+   "titre": "Débiteurs et créditeurs divers mouvementés (45 et 46)",
+   "source": "",
+   "etat": "sans objet",
+   "note": "pas de compte 45 ou 46"
+  },
+  {
+   "code": "R08",
+   "famille": "tiers",
+   "titre": "Clients douteux dépréciés (416 et 491)",
+   "source": "",
+   "etat": "sans objet",
+   "note": "pas de client douteux (416)"
+  },
+  {
+   "code": "V01",
+   "famille": "tva",
+   "titre": "Taux de TVA collectée possibles",
+   "source": "CGI 278 et suivants",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "V02",
+   "famille": "tva",
+   "titre": "Taux de TVA déductible possibles",
+   "source": "CGI 271",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "V03",
+   "famille": "tva",
+   "titre": "Comptes de TVA du bon côté et soldés",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "V04",
+   "famille": "tva",
+   "titre": "TVA déduite sur transport de personnes et hôtel",
+   "source": "CGI annexe II, 206, IV",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "V05",
+   "famille": "tva",
+   "titre": "Autoliquidation de la TVA dans les deux sens",
+   "source": "CGI 283",
+   "etat": "sans objet",
+   "note": "pas de TVA due intracommunautaire ou autoliquidée (4452)"
+  },
+  {
+   "code": "P01",
+   "famille": "resultat",
+   "titre": "Charges et produits du bon côté",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "P02",
+   "famille": "resultat",
+   "titre": "Achats à immobiliser passés en charges",
+   "source": "BOI-BIC-CHG-20-30-10 § 20 à 40",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "P03",
+   "famille": "resultat",
+   "titre": "Charges à réintégrer au résultat fiscal",
+   "source": "CGI 39, 2 et 238 bis",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "P04",
+   "famille": "resultat",
+   "titre": "Cadeaux et réceptions : relevé des frais généraux",
+   "source": "CGI 39, 5 et 54 quater ; annexe IV, 4 J",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "P05",
+   "famille": "resultat",
+   "titre": "Charges mensuelles présentes chaque mois",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "P06",
+   "famille": "resultat",
+   "titre": "Pièces rattachées au bon exercice",
+   "source": "C. com. L123-12 et L123-21",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "P07",
+   "famille": "resultat",
+   "titre": "Suite des factures de vente sans trou ni doublon",
+   "source": "CGI annexe II, 242 nonies A, I, 7°",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "P08",
+   "famille": "resultat",
+   "titre": "Comptes supprimés par le nouveau plan comptable",
+   "source": "Règlement ANC 2022-06, exercices ouverts à compter du 1er janvier 2025",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "P09",
+   "famille": "resultat",
+   "titre": "Variations d'une année sur l'autre",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "P10",
+   "famille": "resultat",
+   "titre": "Taux de marge brute stable",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "I01",
+   "famille": "bilan",
+   "titre": "Immobilisations amorties",
+   "source": "CGI 39 B",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "I02",
+   "famille": "bilan",
+   "titre": "Dotations égales aux amortissements passés",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "I03",
+   "famille": "bilan",
+   "titre": "Sorties d'immobilisations complètes",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "I04",
+   "famille": "bilan",
+   "titre": "Immobilisations en cours mises en service",
+   "source": "",
+   "etat": "sans objet",
+   "note": "pas d'immobilisation en cours (23)"
+  },
+  {
+   "code": "I05",
+   "famille": "bilan",
+   "titre": "Emprunts remboursés, avec leurs intérêts",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "S01",
+   "famille": "social",
+   "titre": "Cotisations cohérentes avec les salaires",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "S02",
+   "famille": "social",
+   "titre": "Dettes de l'ouverture payées (personnel, organismes, État)",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "S03",
+   "famille": "social",
+   "titre": "Salariés et organismes sociaux créditeurs",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "K01",
+   "famille": "capitaux",
+   "titre": "Comptes courants d'associés jamais débiteurs",
+   "source": "C. com. L223-21, L225-43 et L227-12 ; CGI 111, a",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "K02",
+   "famille": "capitaux",
+   "titre": "Résultat précédent affecté",
+   "source": "C. com. L223-26",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "K03",
+   "famille": "capitaux",
+   "titre": "Réserve légale dotée",
+   "source": "C. com. L232-10",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "K04",
+   "famille": "capitaux",
+   "titre": "Capitaux propres d'au moins la moitié du capital",
+   "source": "C. com. L223-42 et L225-248",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "K05",
+   "famille": "capitaux",
+   "titre": "Impôt sur les sociétés comptabilisé",
+   "source": "CGI 219, I",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "K06",
+   "famille": "capitaux",
+   "titre": "Intérêts des comptes courants d'associés",
+   "source": "CGI 39, 1, 3° et 212",
+   "etat": "sans objet",
+   "note": "pas d'intérêts servis (6615)"
+  },
+  {
+   "code": "C01",
+   "famille": "cloture",
+   "titre": "Comptes d'attente soldés (47)",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "C02",
+   "famille": "cloture",
+   "titre": "Régularisations de l'ouverture extournées",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "C03",
+   "famille": "cloture",
+   "titre": "Écritures de fin d'exercice présentes",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "C04",
+   "famille": "cloture",
+   "titre": "Stock de clôture enregistré",
+   "source": "C. com. L123-12 (inventaire annuel)",
+   "etat": "ok",
+   "note": ""
+  },
+  {
+   "code": "C05",
+   "famille": "cloture",
+   "titre": "Provisions et dépréciations revues",
+   "source": "",
+   "etat": "sans objet",
+   "note": "pas de provision à l'ouverture"
+  },
+  {
+   "code": "C06",
+   "famille": "cloture",
+   "titre": "Charges et produits tous deux présents",
+   "source": "",
+   "etat": "ok",
+   "note": ""
+  }
+ ],
+ "descriptif": [
+  "Numérotation des écritures : une seule suite pour tout le fichier.",
+  "À-nouveaux : journal AN (« A-nouveaux »).",
+  "Codes des journaux, règles de codification des comptes, logiciel et version utilisés."
+ ],
+ "limites": [
+  "Le FEC ne contient ni les factures, ni les relevés de banque, ni les déclarations de TVA : ces rapprochements restent à faire.",
+  "Un point « à vérifier » est un signal, pas une erreur prouvée. Un contrôle sans anomalie ne prouve pas que le compte est juste.",
+  "Une facture oubliée des deux côtés, une vente jamais saisie ou une charge personnelle au libellé neutre ne se voient pas dans un FEC.",
+  "Avant une remise à l'administration, passer aussi le fichier dans l'outil officiel Test Compta Demat de la DGFiP."
+ ],
+ "balance": [
+  [
+   "101000",
+   "Capital",
+   -2000000,
+   0,
+   0
+  ],
+  [
+   "106100",
+   "Réserve légale",
+   -120000,
+   0,
+   51750
+  ],
+  [
+   "106800",
+   "Autres réserves",
+   -1400000,
+   0,
+   983260
+  ],
+  [
+   "120000",
+   "Résultat de l'exercice",
+   -1035010,
+   1035010,
+   0
+  ],
+  [
+   "164000",
+   "Emprunt banque",
+   -2400000,
+   600000,
+   0
+  ],
+  [
+   "215400",
+   "Matériel industriel",
+   4000000,
+   0,
+   0
+  ],
+  [
+   "281540",
+   "Amortissement matériel",
+   -1200000,
+   0,
+   400000
+  ],
+  [
+   "370000",
+   "Stock de marchandises",
+   945000,
+   990000,
+   945000
+  ],
+  [
+   "401000",
+   "Fournisseurs",
+   -673392,
+   7866468,
+   7866468
+  ],
+  [
+   "408100",
+   "Factures non parvenues",
+   -23000,
+   23000,
+   23000
+  ],
+  [
+   "411000",
+   "Clients",
+   1195680,
+   14442783,
+   14406913
+  ],
+  [
+   "421000",
+   "Personnel, rémunérations dues",
+   -165000,
+   1980000,
+   1980000
+  ],
+  [
+   "431000",
+   "Urssaf",
+   -120000,
+   1440000,
+   1440000
+  ],
+  [
+   "444000",
+   "État, impôt sur les bénéfices",
+   -182700,
+   182700,
+   234200
+  ],
+  [
+   "445510",
+   "TVA à décaisser",
+   -87048,
+   1090074,
+   1096052
+  ],
+  [
+   "445660",
+   "TVA déductible",
+   0,
+   1311078,
+   1311078
+  ],
+  [
+   "445710",
+   "TVA collectée 20 %",
+   0,
+   2407130,
+   2407130
+  ],
+  [
+   "455100",
+   "Compte courant gérant",
+   -500000,
+   0,
+   0
+  ],
+  [
+   "486000",
+   "Charges constatées d'avance",
+   30000,
+   30000,
+   30000
+  ],
+  [
+   "512000",
+   "Banque",
+   3665270,
+   14406913,
+   13343442
+  ],
+  [
+   "530000",
+   "Caisse",
+   70200,
+   120000,
+   79800
+  ],
+  [
+   "580000",
+   "Virements internes",
+   0,
+   120000,
+   120000
+  ],
+  [
+   "603700",
+   "Variation de stock",
+   0,
+   945000,
+   990000
+  ],
+  [
+   "606100",
+   "Électricité",
+   0,
+   302300,
+   23000
+  ],
+  [
+   "606400",
+   "Fournitures de bureau",
+   0,
+   41910,
+   0
+  ],
+  [
+   "607000",
+   "Achats de marchandises",
+   0,
+   5099400,
+   0
+  ],
+  [
+   "613200",
+   "Locations immobilières",
+   0,
+   1110000,
+   30000
+  ],
+  [
+   "625700",
+   "Réceptions",
+   0,
+   79800,
+   0
+  ],
+  [
+   "626000",
+   "Téléphone",
+   0,
+   54780,
+   0
+  ],
+  [
+   "641100",
+   "Salaires",
+   0,
+   2520000,
+   0
+  ],
+  [
+   "645100",
+   "Cotisations Urssaf",
+   0,
+   900000,
+   0
+  ],
+  [
+   "661100",
+   "Intérêts d'emprunt",
+   0,
+   64200,
+   0
+  ],
+  [
+   "681120",
+   "Dotations aux amortissements",
+   0,
+   400000,
+   0
+  ],
+  [
+   "695000",
+   "Impôt sur les bénéfices",
+   0,
+   234200,
+   0
+  ],
+  [
+   "707000",
+   "Ventes de marchandises",
+   0,
+   0,
+   12035653
+  ]
+ ],
+ "lignes": {}
+}
