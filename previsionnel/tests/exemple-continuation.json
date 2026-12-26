@@ -1,0 +1,28 @@
+{
+  "dossier": {"type": "continuation", "date_debut": "2027-07-01", "exercices": 3, "regime": "IS", "taux_is_reduit": true, "tva": "trimestrielle"},
+  "client": {"nom": "MENUISERIE EXEMPLE", "forme": "SARL", "dirigeant": "Dominique EXEMPLE", "adresse": "2 rue de l'Exemple, 00000 VILLE", "activite": "Menuiserie bois et agencement"},
+  "introduction": ["La société MENUISERIE EXEMPLE fabrique et pose des menuiseries en bois. Le présent document accompagne le projet de plan de continuation soumis au tribunal."],
+  "procedure": [
+    "La procédure de redressement judiciaire a été ouverte par jugement du 12 octobre 2026. La période d'observation a été renouvelée en avril 2027.",
+    "Le passif déclaré et admis s'élève à 96 000 €. Le projet prévoit son apurement en dix échéances annuelles progressives."
+  ],
+  "ouverture": {
+    "immobilisations_nettes": 48000, "dotations": [14000, 12000, 10000], "stocks": 12000, "creances": 38000, "tresorerie": 41000,
+    "capital": 20000, "reserve_legale": 2000, "reserves": -31000, "comptes_courants": 0, "fournisseurs": 17000, "dettes_fiscales_sociales": 15000, "deficit_reportable": 62000
+  },
+  "passif_plan": {"libelle": "Passif admis", "montant": 96000, "echeances": [4800, 4800, 9600]},
+  "emprunts": [{"libelle": "Emprunt machine existant", "montant": 20000, "taux": 2.4, "duree_mois": 30, "existant": true, "assurance_mensuelle": 0}],
+  "activites": [
+    {"libelle": "Fabrication et pose", "type": "production", "ca": 310000, "croissance": [3, 3], "taux_marge": 62, "tva": 10, "tva_sur": "encaissements", "delai_client_jours": 45}
+  ],
+  "achats": {"tva": 20, "delai_fournisseurs_jours": 30, "delai_frais_jours": 30, "stock_jours": 30},
+  "frais_generaux": [
+    {"libelle": "Loyer de l'atelier", "montant": 15600, "croissance": 2, "tva": 20},
+    {"libelle": "Énergie, entretien et carburant", "montant": 17500, "croissance": 2, "tva": 20},
+    {"libelle": "Assurances", "montant": 7800, "croissance": 3, "tva": 0},
+    {"libelle": "Honoraires", "montant": [9500, 6500, 6600], "tva": 20}
+  ],
+  "impots_taxes": [{"libelle": "Cotisation foncière des entreprises", "montant": 1900, "croissance": 2, "mois_paiement": 6}],
+  "salaires": [{"poste": "Menuisiers", "effectif": 2, "brut_mensuel": 2250, "augmentation": 1.5, "charges_patronales": 31, "charges_salariales": 21}],
+  "dirigeants": [{"nom": "Dominique EXEMPLE", "remuneration": [21000, 22000, 23000], "taux_cotisations": 45}]
+}

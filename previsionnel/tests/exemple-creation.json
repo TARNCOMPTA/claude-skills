@@ -1,0 +1,60 @@
+{
+  "dossier": {"type": "creation", "date_debut": "2027-01-01", "exercices": 3, "regime": "IS", "taux_is_reduit": true, "tva": "mensuelle"},
+  "client": {
+    "nom": "LES ATELIERS EXEMPLE", "forme": "SAS", "dirigeant": "Camille EXEMPLE", "adresse": "1 rue de l'Exemple, 00000 VILLE",
+    "activite": "Vente et réparation de vélos", "naf": "47.64Z", "email": "contact@exemple.fr", "telephone": "00 00 00 00 00"
+  },
+  "introduction": [
+    "Camille EXEMPLE envisage la création d'une boutique de vente et de réparation de vélos. Après dix ans passés dans la distribution d'articles de sport, dont quatre à la tête d'un atelier, Camille EXEMPLE souhaite exploiter sa propre enseigne.",
+    "Le projet s'inscrit dans une dynamique de développement des déplacements à vélo. La boutique s'adresse aux particuliers du bassin de vie et aux entreprises qui équipent leurs salariés.",
+    "L'activité repose sur deux métiers complémentaires : la vente de vélos et d'accessoires, et un atelier d'entretien et de réparation ouvert toute l'année. L'atelier amène une clientèle régulière et amortit la saisonnalité des ventes.",
+    "Le local, pris à bail commercial, comprend une surface de vente et un atelier équipé. Les travaux d'aménagement sont réalisés avant l'ouverture.",
+    "Le présent document constitue le plan prévisionnel des trois premiers exercices. Les projections sont estimatives et reposent sur des hypothèses jugées raisonnables à la date de leur établissement."
+  ],
+  "investissements": [
+    {"libelle": "Agencement du local", "montant_ht": 42000, "duree_ans": 8, "mois": 1, "tva": 20},
+    {"libelle": "Outillage de l'atelier", "montant_ht": 18000, "duree_ans": 5, "mois": 1, "tva": 20},
+    {"libelle": "Matériel informatique et caisse", "montant_ht": 6000, "duree_ans": 3, "mois": 1, "tva": 20},
+    {"libelle": "Site internet marchand", "montant_ht": 5400, "duree_ans": 3, "mois": 4, "tva": 20, "nature": "incorporelle"},
+    {"libelle": "Dépôt de garantie", "montant_ht": 4500, "duree_ans": 0, "mois": 1, "nature": "financiere", "tva": 0},
+    {"libelle": "Utilitaire d'occasion", "montant_ht": 14000, "duree_ans": 4, "mois": 14, "tva": 20}
+  ],
+  "apports": [
+    {"libelle": "Capital social", "type": "capital", "montant": 30000, "mois": 1},
+    {"libelle": "Compte courant de Camille EXEMPLE", "type": "compte_courant", "montant": 15000, "mois": 1, "remboursements": [0, 0, 5000]}
+  ],
+  "subventions": [
+    {"libelle": "Aide régionale à l'investissement", "type": "investissement", "montant": 8000, "mois": 6, "duree_ans": 5}
+  ],
+  "emprunts": [
+    {"libelle": "Emprunt bancaire", "montant": 80000, "taux": 3.9, "duree_mois": 84, "differe_mois": 3, "mois": 1, "assurance_mensuelle": 24}
+  ],
+  "activites": [
+    {"libelle": "Vente de vélos et accessoires", "type": "marchandises", "ca": 260000, "croissance": [12, 8], "taux_marge": 36, "tva": 20,
+     "delai_client_jours": 0, "saisonnalite": [5, 5, 8, 11, 12, 12, 10, 8, 9, 7, 5, 8]},
+    {"libelle": "Entretien et réparation", "type": "services", "ca": 78000, "croissance": [15, 10], "taux_marge": 80, "tva": 20,
+     "delai_client_jours": 15, "saisonnalite": [7, 7, 9, 10, 10, 9, 8, 6, 9, 9, 8, 8]}
+  ],
+  "achats": {"tva": 20, "delai_fournisseurs_jours": 45, "delai_frais_jours": 30, "stock_jours": 60},
+  "frais_generaux": [
+    {"libelle": "Loyer et charges locatives", "montant": 18000, "croissance": 2, "tva": 20},
+    {"libelle": "Énergie et eau", "montant": 3600, "croissance": 3, "tva": 20},
+    {"libelle": "Entretien et maintenance", "montant": 1800, "croissance": 2, "tva": 20},
+    {"libelle": "Assurances", "montant": 3200, "croissance": 2, "tva": 0},
+    {"libelle": "Honoraires", "montant": 4800, "croissance": 2, "tva": 20},
+    {"libelle": "Publicité et communication", "montant": [9000, 6500, 6500], "tva": 20},
+    {"libelle": "Télécommunications et logiciels", "montant": 2400, "croissance": 2, "tva": 20},
+    {"libelle": "Carburant et déplacements", "montant": [1500, 3000, 3100], "tva": 20},
+    {"libelle": "Commissions de paiement par carte", "pct_ca": 0.8, "tva": 0}
+  ],
+  "impots_taxes": [
+    {"libelle": "Cotisation foncière des entreprises", "montant": [0, 900, 920], "mois_paiement": 12},
+    {"libelle": "Formation et apprentissage", "montant": [420, 640, 760], "mois_paiement": 12}
+  ],
+  "salaires": [
+    {"poste": "Président (assimilé salarié)", "effectif": 1, "brut_mensuel": [1900, 2300, 2600], "charges_patronales": 42, "charges_salariales": 22, "mois_debut": 1},
+    {"poste": "Mécanicien cycles", "effectif": 1, "brut_mensuel": 2050, "augmentation": 2, "charges_patronales": 28, "charges_salariales": 21, "mois_debut": 1},
+    {"poste": "Vendeur à mi-temps", "effectif": 0.5, "brut_mensuel": 1950, "augmentation": 2, "charges_patronales": 22, "charges_salariales": 21, "mois_debut": 15}
+  ],
+  "dividendes": [0, 0, 3000]
+}
