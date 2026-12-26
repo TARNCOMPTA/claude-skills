@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 1.1.1
+
+- Fiche : ce qu'il faut fournir est précisé.
+
 ## 1.1.0
 
 - Deux liasses de la même société et de la même clôture : signalé, au lieu d'écraser le premier fichier.

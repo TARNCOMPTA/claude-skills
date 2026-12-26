@@ -4,8 +4,9 @@ description: Génère un dossier prévisionnel financier PDF complet, sur 1 à 5
 license: MIT
 metadata:
   category: Prévisionnel & financement
-  version: "1.2.1"
+  version: "1.2.2"
   exemples: "Fais-moi un prévi pour [client] ; Dossier de financement pour la banque, reprise d'un fonds de commerce ; Prévisionnel sur 3 ans pour une infirmière libérale ; Plan de continuation pour le tribunal"
+  entrees: "Les hypothèses du projet : activité, investissements, financements, chiffre d'affaires, charges et salaires"
 ---
 
 # Skill : Dossier Prévisionnel

@@ -4,8 +4,10 @@ description: Contrôle un fichier des écritures comptables (FEC) et rend une sy
 license: MIT
 metadata:
   category: Comptabilité
-  version: "1.0.0"
+  version: "1.0.1"
   exemples: "Contrôle ce FEC avant que je l'envoie à l'administration ; Vérifie la comptabilité de [client] à partir de son FEC ; Compare le FEC 2025 à celui de 2024 et dis-moi ce qui cloche ; On reprend un dossier, analyse le FEC de l'ancien cabinet"
+  entrees: "Le FEC à contrôler, sous son nom d'origine, et si possible celui de l'exercice précédent"
+  resultat: "Une synthèse PDF de 3 à 7 pages et un classeur Excel avec les lignes concernées"
 ---
 
 # Contrôle de FEC

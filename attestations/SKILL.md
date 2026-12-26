@@ -4,8 +4,9 @@ description: Génère des attestations PDF professionnelles pour votre cabinet d
 license: MIT
 metadata:
   category: Documents client
-  version: "2.0.0"
+  version: "2.0.1"
   exemples: "Fais une attestation de chiffre d'affaires pour la banque de ce client ; Prépare une attestation de tenue de comptabilité ; Atteste les honoraires versés par ce client en 2025"
+  entrees: "Le type d'attestation, les coordonnées du client et les chiffres à attester"
 ---
 
 # Skill : Attestations

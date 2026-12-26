@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 1.1.1
+
+- Fiche : ce qu'il faut fournir est précisé.
+
 ## 1.1.0
 
 - Correction : un nom de champ mal écrit était ignoré sans bruit ; il est refusé et le bon nom est proposé.

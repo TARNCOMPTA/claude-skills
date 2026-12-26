@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 1.1.1
+
+- Fiche : ce qu'il faut fournir et ce qu'on obtient sont précisés.
+
 ## 1.1.0
 
 - Un SIRET rempli de zéros est traité comme absent, un même SIRET sous deux codes est signalé.

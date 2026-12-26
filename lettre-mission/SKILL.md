@@ -1,11 +1,13 @@
 ---
 name: lettre-mission
-description: Génère une lettre de mission d'expertise comptable en PDF (mission de présentation des comptes, norme NP 2300), prête à signer, pour une société à l'IS, un BIC, un BNC ou une SCI à l'impôt sur le revenu. Comprend les prestations retenues, les honoraires donnés par le cabinet, le tableau de répartition des travaux et les conditions générales, adaptées selon que le client est professionnel ou non. Utiliser ce skill dès que l'utilisateur parle de lettre de mission, de contrat de mission, de LDM, d'engagement avec un nouveau client, de reprise de dossier à formaliser ou de renouvellement de mission. Refuse un honoraire manquant, une date impossible ou une prestation incohérente avec le régime du client.
+description: Génère une lettre de mission comptable en PDF pour une société à l'IS, un BIC, un BNC ou une SCI. Mission de présentation des comptes (norme NP 2300), lettre prête à signer. Comprend les prestations retenues, les honoraires donnés par le cabinet, le tableau de répartition des travaux et les conditions générales, adaptées selon que le client est professionnel ou non. Utiliser ce skill dès que l'utilisateur parle de lettre de mission, de contrat de mission, de LDM, d'engagement avec un nouveau client, de reprise de dossier à formaliser ou de renouvellement de mission. Refuse un honoraire manquant, une date impossible ou une prestation incohérente avec le régime du client.
 license: MIT
 metadata:
   category: Documents client
-  version: "1.0.0"
+  version: "1.0.1"
   exemples: "Fais une lettre de mission pour cette SARL ; Prépare la lettre de mission d'une infirmière libérale ; Lettre de mission avec la paie pour ce nouveau client"
+  entrees: "Les informations du client, les prestations retenues et vos honoraires"
+  resultat: "Un PDF de 6 à 8 pages à relire et à signer : la lettre, la répartition des travaux et les conditions générales"
 ---
 
 # Lettre de mission

@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 1.2.2
+
+- Fiche : ce qu'il faut fournir est précisé.
+
 ## 1.2.1
 
 - Description mise à jour : 1 à 5 exercices, et contenu réel du dossier.

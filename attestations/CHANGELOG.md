@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 2.0.1
+
+- Fiche : ce qu'il faut fournir est précisé.
+
 ## 2.0.0
 
 - Le PDF est produit avec une bibliothèque déjà présente dans Claude : plus rien à installer.

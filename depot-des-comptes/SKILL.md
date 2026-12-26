@@ -12,8 +12,9 @@ license: MIT
 metadata:
   category: Comptabilité
   tags: dépôt des comptes, greffe, liasse fiscale, bilan
-  version: "1.1.0"
+  version: "1.1.1"
   exemples: "Prépare les comptes à déposer au greffe à partir de cette liasse ; Sors le bilan et le compte de résultat de ces trois liasses ; Quelles pièces faut-il pour le dépôt des comptes de cette SARL ?"
+  entrees: "Une ou plusieurs liasses fiscales en PDF, et l'annexe si elle est à déposer"
 ---
 
 # Dépôt des comptes
