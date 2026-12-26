@@ -1,0 +1,147 @@
+{
+ "cas": [
+  {
+   "nom": "Crédit de TVA avec factures fragiles",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "123456782FEC20251231.txt"
+    }
+   },
+   "commande": [
+    "scripts/dossier_tva.py",
+    "123456782FEC20251231.txt",
+    "--fin",
+    "30/06/2025",
+    "--credit",
+    "6 000,00",
+    "-o",
+    "dossier.xlsx"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Crédit de TVA en comptabilité à la fin : 5 524,68 €",
+     "Doublon possible : 1 facture",
+     "Facture non parvenue : 1 facture",
+     "Service non payé"
+    ],
+    "fichiers": {
+     "dossier.xlsx": {
+      "type": "xlsx"
+     }
+    }
+   }
+  },
+  {
+   "nom": "Un seul trimestre, sans déclaration",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "123456782FEC20251231.txt"
+    }
+   },
+   "commande": [
+    "scripts/dossier_tva.py",
+    "123456782FEC20251231.txt",
+    "--debut",
+    "01/01/2025",
+    "--fin",
+    "31/03/2025",
+    "-o",
+    "dossier.xlsx"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "relancer avec --credit"
+    ],
+    "fichiers": {
+     "dossier.xlsx": {
+      "type": "xlsx"
+     }
+    }
+   }
+  },
+  {
+   "nom": "Comptes de TVA",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "123456782FEC20251231.txt"
+    }
+   },
+   "commande": [
+    "scripts/analyse.py",
+    "123456782FEC20251231.txt",
+    "--compte",
+    "445"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "445670"
+    ]
+   }
+  },
+  {
+   "nom": "Forme du fichier",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "123456782FEC20251231.txt"
+    }
+   },
+   "commande": [
+    "scripts/lecture_fec.py",
+    "123456782FEC20251231.txt"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "18 colonnes"
+    ]
+   }
+  },
+  {
+   "nom": "FEC sans TVA déductible",
+   "entrees": {
+    "sans-tva.txt": {
+     "fichier": "sans-tva.txt"
+    }
+   },
+   "commande": [
+    "scripts/dossier_tva.py",
+    "sans-tva.txt",
+    "-o",
+    "dossier.xlsx"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "aucun compte de TVA déductible"
+    ]
+   }
+  },
+  {
+   "nom": "Période hors du FEC",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "123456782FEC20251231.txt"
+    }
+   },
+   "commande": [
+    "scripts/dossier_tva.py",
+    "123456782FEC20251231.txt",
+    "--debut",
+    "01/01/2020",
+    "--fin",
+    "31/03/2020",
+    "-o",
+    "dossier.xlsx"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "aucune écriture dans la période"
+    ]
+   }
+  }
+ ]
+}

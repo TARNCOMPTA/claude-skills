@@ -1,0 +1,164 @@
+{
+ "cas": [
+  {
+   "nom": "Stock avec inventaire et dépréciation",
+   "entrees": {
+    "mouvements.csv": {
+     "fichier": "mouvements.csv"
+    },
+    "inventaire.csv": {
+     "fichier": "inventaire.csv"
+    }
+   },
+   "commande": [
+    "scripts/valoriser.py",
+    "mouvements.csv",
+    "--inventaire",
+    "inventaire.csv",
+    "--debut",
+    "01/01/2025",
+    "--fin",
+    "31/12/2025",
+    "--methode",
+    "cump",
+    "-o",
+    "stock.xlsx"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "A : 58 en stock ; 759,80 € ; 693,36 € ; 812,00 €",
+     "58 compté(s) pour 60 attendu(s)",
+     "Dépréciation à étudier : 63,80 €"
+    ],
+    "fichiers": {
+     "stock.xlsx": {
+      "type": "xlsx"
+     }
+    }
+   }
+  },
+  {
+   "nom": "Stock négatif en cours d'année",
+   "entrees": {
+    "mouvements-negatif.csv": {
+     "fichier": "mouvements-negatif.csv"
+    }
+   },
+   "commande": [
+    "scripts/valoriser.py",
+    "mouvements-negatif.csv",
+    "--debut",
+    "01/01/2025",
+    "--fin",
+    "31/12/2025",
+    "-o",
+    "stock.xlsx"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "stock négatif après la sortie du 03/04/2025",
+     "impossible pour 1 article(s)",
+     "A : 60 en stock ; 786,00 € ; 717,27 € ; 840,00 €"
+    ],
+    "fichiers": {
+     "stock.xlsx": {
+      "type": "xlsx"
+     }
+    }
+   }
+  },
+  {
+   "nom": "Moyenne sur une période trop longue",
+   "entrees": {
+    "mouvements.csv": {
+     "fichier": "mouvements.csv"
+    }
+   },
+   "commande": [
+    "scripts/valoriser.py",
+    "mouvements.csv",
+    "--debut",
+    "01/01/2025",
+    "--fin",
+    "31/12/2025",
+    "--methode",
+    "cump-periode",
+    "--methode-precedente",
+    "peps",
+    "-o",
+    "stock.xlsx"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "plus courte que la durée moyenne de stockage",
+     "Changement de méthode"
+    ]
+   }
+  },
+  {
+   "nom": "Lecture du tableau",
+   "entrees": {
+    "mouvements.csv": {
+     "fichier": "mouvements.csv"
+    }
+   },
+   "commande": [
+    "scripts/tableau.py",
+    "mouvements.csv"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "11 lignes non vides",
+     "Planche chêne"
+    ]
+   }
+  },
+  {
+   "nom": "Type et montant illisibles",
+   "entrees": {
+    "mouvements-erreurs.csv": {
+     "fichier": "mouvements-erreurs.csv"
+    }
+   },
+   "commande": [
+    "scripts/valoriser.py",
+    "mouvements-erreurs.csv",
+    "-o",
+    "stock.xlsx"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "« Livraison » inconnu"
+    ]
+   }
+  },
+  {
+   "nom": "Article de l'inventaire sans mouvement",
+   "entrees": {
+    "mouvements.csv": {
+     "fichier": "mouvements.csv"
+    },
+    "inventaire.csv": "Article;Quantité\nZ;3\n"
+   },
+   "commande": [
+    "scripts/valoriser.py",
+    "mouvements.csv",
+    "--inventaire",
+    "inventaire.csv",
+    "-o",
+    "stock.xlsx"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "son coût est inconnu"
+    ]
+   }
+  }
+ ]
+}

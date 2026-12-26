@@ -1,0 +1,3 @@
+{"journal": "GOC", "journal_libelle": "GoCardless", "compte_attente": "51180000",
+ "ventes": {"mode": "client", "compte": "41100000"},
+ "commissions": {"compte": "62780000", "tva": "facturee", "montant_tva": 1.30, "compte_tva_deductible": "44566000"}}

@@ -1,0 +1,3 @@
+{"journal": "SUM", "journal_libelle": "SumUp", "compte_attente": "51170000",
+ "ventes": {"mode": "vente", "compte": "70700000", "tva": 10, "compte_tva": "44571100"},
+ "commissions": {"compte": "62780000", "tva": "aucune"}, "virements": "ecrire", "compte_banque": "51210000"}

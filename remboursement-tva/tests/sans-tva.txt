@@ -1,0 +1,4 @@
+JournalCode	JournalLib	EcritureNum	EcritureDate	CompteNum	CompteLib	CompAuxNum	CompAuxLib	PieceRef	PieceDate	EcritureLib	Debit	Credit	EcritureLet	DateLet	ValidDate	Montantdevise	Idevise
+AN	A nouveaux	1	20250101	101000	Capital			AN	20250101	A nouveaux	0,00	91200,00			20250701		
+AN	A nouveaux	1	20250101	512000	Banque			AN	20250101	A nouveaux	90000,00	0,00			20250701		
+AC	Achats	2	20250115	215400	Matériel industriel			M-0117	20250115	MACHINES FICTIVES M-0117	18000,00	0,00			20250701		

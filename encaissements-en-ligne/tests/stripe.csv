@@ -1,0 +1,9 @@
+id,Type,Source,Amount,Fee,Net,Currency,Created (UTC),Available On (UTC),Description
+txn_01,charge,ch_01,240.00,3.85,236.15,eur,2025-11-03 09:12,2025-11-05 00:00,Facture F-101
+txn_02,payout,po_01,-356.15,0.00,-356.15,eur,2025-11-05 02:10,2025-11-07 00:00,STRIPE PAYOUT
+txn_03,charge,ch_02,600.00,9.25,590.75,eur,2025-11-10 14:30,2025-11-12 00:00,Facture F-102
+txn_04,refund,re_01,-60.00,0.00,-60.00,eur,2025-11-12 08:01,2025-11-12 00:00,Remboursement partiel F-102
+txn_05,payout,po_02,-530.75,0.00,-530.75,eur,2025-11-14 02:10,2025-11-18 00:00,STRIPE PAYOUT
+txn_06,charge,ch_03,120.00,2.05,117.95,eur,2025-11-27 17:44,2025-11-29 00:00,Facture F-103
+txn_07,payout,po_03,-117.95,0.00,-117.95,eur,2025-11-29 02:10,2025-12-02 00:00,STRIPE PAYOUT
+txn_08,charge,ch_04,60.00,1.15,58.85,eur,2025-11-30 23:30,2025-12-03 00:00,Facture F-104
