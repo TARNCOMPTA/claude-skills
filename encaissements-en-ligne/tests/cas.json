@@ -58,10 +58,10 @@
    }
   },
   {
-   "nom": "SumUp, ventes à créer avec TVA",
+   "nom": "Terminal de paiement non reconnu, ventes à créer avec TVA",
    "entrees": {
-    "sumup.csv": {
-     "fichier": "sumup.csv"
+    "terminal.csv": {
+     "fichier": "terminal.csv"
     },
     "vente.json": {
      "fichier": "vente.json"
@@ -69,7 +69,7 @@
    },
    "commande": [
     "scripts/encaissements.py",
-    "sumup.csv",
+    "terminal.csv",
     "--parametres",
     "vente.json",
     "-o",
@@ -82,10 +82,10 @@
      "Variation du solde : 0,00 €"
     ],
     "fichiers": {
-     "ecritures-sumup-20251106-20251111.txt": {
+     "ecritures-terminal-20251106-20251110.txt": {
       "contient": [
-       "SumUp ventes 2 opérations\t0,00\t80,00",
-       "SumUp virement vers la banque\t86,46\t0,00"
+       "Terminal ventes 2 opérations\t0,00\t80,00",
+       "Terminal virement vers la banque\t86,46\t0,00"
       ]
      }
     }
@@ -349,6 +349,22 @@
     "code": 0,
     "affiche": [
      "Virements vers la banque : -985,00 €"
+    ]
+   }
+  },
+  {
+   "nom": "Colonne de type au titre inhabituel",
+   "entrees": {
+    "e.csv": "Date;Transaction type;Total;Fee\n06/11/2025;Sale;55,00;0,96\n07/11/2025;Refund;11,00;0,00\n"
+   },
+   "commande": [
+    "scripts/lecture_export.py",
+    "e.csv"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "semble donner le type"
     ]
    }
   }

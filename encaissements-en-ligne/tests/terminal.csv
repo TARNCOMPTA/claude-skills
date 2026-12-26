@@ -1,0 +1,6 @@
+Date;Identifiant;Type;Statut;Description;Montant;Frais;Virement;Date du virement
+06/11/2025;T1;Vente;Réussie;Vente comptoir;55,00;0,96;P1;08/11/2025
+06/11/2025;T2;Vente;Échouée;Vente comptoir;18,00;0,00;;
+06/11/2025;T3;Vente;Réussie;Vente comptoir;33,00;0,58;P1;08/11/2025
+10/11/2025;T4;Vente;Réussie;Vente comptoir;110,00;1,93;P2;12/11/2025
+10/11/2025;T5;Remboursement;Réussi;Remboursement;11,00;0,00;P2;12/11/2025

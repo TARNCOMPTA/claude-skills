@@ -385,7 +385,7 @@ def traiter(a):
 
 
 def main():
-    p = argparse.ArgumentParser(description="Crée les écritures d'une plateforme d'encaissement (Stripe, SumUp, GoCardless…).")
+    p = argparse.ArgumentParser(description="Crée les écritures d'une plateforme d'encaissement (Stripe, GoCardless…).")
     p.add_argument("export", nargs="?")
     p.add_argument("--parametres", help="fichier JSON des comptes et de la TVA")
     p.add_argument("--modele", action="store_true", help="affiche un modèle de paramètres à remplir")

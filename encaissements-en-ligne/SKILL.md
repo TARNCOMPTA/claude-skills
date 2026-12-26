@@ -1,11 +1,11 @@
 ---
 name: encaissements-en-ligne
-description: Transforme l'export d'une plateforme d'encaissement (Stripe, SumUp, GoCardless ou autre) en écritures comptables prêtes à importer. Reprend les ventes au montant brut, isole les commissions et leur TVA, suit les remboursements et les litiges, contrôle le solde de la plateforme et retrouve chaque virement sur le relevé de banque. Utiliser ce skill dès que l'utilisateur fournit un export Stripe, SumUp ou GoCardless, demande de comptabiliser des paiements par carte ou des prélèvements en ligne, de convertir un export en FEC, d'expliquer un virement net de commissions ou un compte d'attente qui ne se solde pas.
+description: Transforme l'export d'une plateforme d'encaissement (Stripe, GoCardless ou autre) en écritures comptables prêtes à importer. Reprend les ventes au montant brut, isole les commissions et leur TVA, suit les remboursements et les litiges, contrôle le solde de la plateforme et retrouve chaque virement sur le relevé de banque. Utiliser ce skill dès que l'utilisateur fournit un export Stripe ou GoCardless, demande de comptabiliser des paiements par carte ou des prélèvements en ligne, de convertir un export en FEC, d'expliquer un virement net de commissions ou un compte d'attente qui ne se solde pas.
 license: MIT
 metadata:
   category: Banque & imports
   version: "1.0.0"
-  exemples: "Comptabilise cet export Stripe de novembre ; Transforme l'export SumUp en écritures à importer ; Le virement GoCardless ne correspond pas aux factures, explique l'écart ; Rapproche les virements Stripe de ce relevé de banque"
+  exemples: "Comptabilise cet export Stripe de novembre ; Transforme cet export GoCardless en écritures à importer ; Le virement GoCardless ne correspond pas aux factures, explique l'écart ; Rapproche les virements Stripe de ce relevé de banque"
   entrees: "L'export CSV ou Excel de la plateforme ; Les comptes à utiliser, et si les ventes sont déjà facturées en comptabilité ; La facture de commissions et le relevé de banque, si possible"
   resultat: "Un fichier d'écritures à importer (18 colonnes du FEC) et un classeur Excel de contrôle"
 ---
@@ -18,8 +18,7 @@ La banque reçoit un montant net, après commissions, qui regroupe plusieurs ven
 
 L'export, en CSV. Celui qui convient :
 - **Stripe** : Soldes, toutes les transactions, Exporter ; ou un rapport détaillé qui contient les virements ;
-- **GoCardless** : l'export des transactions d'un ou de plusieurs versements (*Payout breakdown*, *Payout reconciliation*) ;
-- **SumUp** : le rapport détaillé des transactions, avec les colonnes *Transaction type* et *Payout ID*.
+- **GoCardless** : l'export des transactions d'un ou de plusieurs versements (*Payout breakdown*, *Payout reconciliation*).
 
 Puis, **toujours demander** :
 1. **les ventes sont-elles déjà en comptabilité**, par des factures ou un logiciel de caisse ? C'est la question la plus importante : si oui, l'encaissement solde le client ; sinon, il crée la vente. Se tromper compte le chiffre d'affaires deux fois ;
@@ -94,4 +93,4 @@ Après l'import, l'utilisateur lettre les clients et valide. Ne rien importer ni
 - Euros seulement : un compte en devises demande un cours pour chaque opération.
 - Un seul taux de TVA en mode `vente`. Pour plusieurs taux, ou des ventes à l'étranger, enregistrer les ventes à part et utiliser le mode `client`.
 - Un relevé de carte American Express n'est pas un encaissement : c'est un relevé de dépenses, à traiter comme un relevé de banque.
-- Les plateformes changent leurs exports. Les colonnes de Stripe et de GoCardless viennent de leur documentation ; celles de SumUp, d'un outil public qui lit ses exports. `references/formats.md` donne le détail et les sources.
+- Les plateformes changent leurs exports. Les colonnes de Stripe et de GoCardless viennent de leur documentation. `references/formats.md` donne le détail et les sources.

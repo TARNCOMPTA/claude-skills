@@ -21,7 +21,7 @@ Skills Comptables.
 | [previsionnel](previsionnel/) | Prévisionnel & financement | Dossier prévisionnel PDF complet (~22 pages, graphiques) à partir d'un fichier d'hypothèses, avec contrôles de cohérence |
 | [fichier-sepa](fichier-sepa/) | Banque & imports | Crée le fichier SEPA (virements ou prélèvements) à déposer à la banque, à partir d'un tableau, avec contrôles et récapitulatif |
 | [releve-ebics](releve-ebics/) | Banque & imports | Convertit un relevé bancaire (PDF, scan, Excel) en fichier EBICS/CFONB 120 caractères |
-| [encaissements-en-ligne](encaissements-en-ligne/) | Banque & imports | Transforme un export Stripe, SumUp ou GoCardless en écritures, avec commissions et virements rapprochés |
+| [encaissements-en-ligne](encaissements-en-ligne/) | Banque & imports | Transforme un export Stripe ou GoCardless en écritures, avec commissions et virements rapprochés |
 | [compte-devises](compte-devises/) | Banque & imports | Convertit un compte en devises, calcule l'écart de change et prépare les écritures |
 | [emprunt-myunisoft](emprunt-myunisoft/) | Comptabilité | Transforme un tableau d'amortissement d'emprunt en ZIP d'import MyUnisoft, et calcule les montants de clôture |
 | [immobilisations-myunisoft](immobilisations-myunisoft/) | Comptabilité | Transforme une liste d'immobilisations en fichier ASCII Quadra (QuadraIMMO) d'import MyUnisoft |
