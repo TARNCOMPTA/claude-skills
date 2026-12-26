@@ -28,7 +28,14 @@
     ],
     "fichiers": {
      "liste.xlsx": {
-      "type": "xlsx"
+      "type": "zip",
+      "membres": {
+       "xl/worksheets/sheet1.xml": {
+        "contient": [
+         "LYON SERVICES INVENTES"
+        ]
+       }
+      }
      }
     }
    }

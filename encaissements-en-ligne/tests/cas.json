@@ -45,7 +45,14 @@
       ]
      },
      "controle-stripe-20251103-20251129.xlsx": {
-      "type": "xlsx"
+      "type": "zip",
+      "membres": {
+       "xl/worksheets/sheet1.xml": {
+        "contient": [
+         "Points"
+        ]
+       }
+      }
      }
     }
    }

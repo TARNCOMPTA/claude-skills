@@ -1,0 +1,45 @@
+{
+ "cabinet": {
+  "nom": "CABINET EXEMPLE",
+  "adresse": "1 rue des Exemples",
+  "code_postal": "81000",
+  "ville": "Albi",
+  "signataire": "Camille Exemple",
+  "qualite": "Expert-comptable",
+  "email": "contact@exemple.fr",
+  "telephone": "",
+  "conseil_regional": "Occitanie"
+ },
+ "confrere": {
+  "nom": "CABINET PRÉCÉDENT",
+  "contact": "",
+  "adresse": "2 rue des Exemples",
+  "code_postal": "81000",
+  "ville": "Albi"
+ },
+ "client": {
+  "nom": "SARL EXEMPLE",
+  "siren": "123456782",
+  "adresse": "3 rue des Exemples",
+  "code_postal": "81000",
+  "ville": "Albi",
+  "representant": "Alix Modèle",
+  "qualite": "Gérance"
+ },
+ "date": "14/11/2025",
+ "reponse_avant": "05/12/2025",
+ "premier_exercice": "01/01/2026",
+ "mission": "la présentation des comptes annuels",
+ "honoraires": "contestes",
+ "profil": [
+  "is",
+  "tva",
+  "salaries"
+ ],
+ "resiliation": {
+  "date_effet": "31/12/2025",
+  "preavis_verifie": true,
+  "date_lettre_mission": "12/03/2021"
+ },
+ "relance_du": ""
+}

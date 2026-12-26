@@ -1,0 +1,168 @@
+{
+ "cas": [
+  {
+   "nom": "Reprise d'une société avec salariés",
+   "entrees": {
+    "reprise.json": {
+     "fichier": "reprise.json"
+    }
+   },
+   "commande": [
+    "scripts/reprise.py",
+    "reprise.json",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "3 courrier(s) et une liste de 28 documents",
+     "préavis"
+    ],
+    "fichiers": {
+     "1-lettre-au-confrere-SARL-EXEMPLE.docx": {
+      "type": "zip",
+      "membres": {
+       "word/document.xml": {
+        "contient": [
+         "article 163",
+         "Documents demandés"
+        ]
+       }
+      }
+     },
+     "documents-SARL-EXEMPLE.xlsx": {
+      "type": "zip",
+      "membres": {
+       "xl/worksheets/sheet2.xml": {
+        "contient": [
+         "saisir la premi"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "nom": "Honoraires impayés et relance",
+   "entrees": {
+    "impayes.json": {
+     "fichier": "impayes.json"
+    }
+   },
+   "commande": [
+    "scripts/reprise.py",
+    "impayes.json",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "5 courrier(s)",
+     "saisir le conseil régional"
+    ],
+    "fichiers": {
+     "4-conseil-regional-SCI-DES-EXEMPLES.docx": {
+      "type": "zip",
+      "membres": {
+       "word/document.xml": {
+        "contient": [
+         "justification du paiement"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "nom": "Honoraires contestés",
+   "entrees": {
+    "contestes.json": {
+     "fichier": "contestes.json"
+    }
+   },
+   "commande": [
+    "scripts/reprise.py",
+    "contestes.json",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 0,
+    "fichiers": {
+     "4-conciliation-client-SARL-EXEMPLE.docx": {
+      "type": "zip",
+      "membres": {
+       "word/document.xml": {
+        "contient": [
+         "conciliation"
+        ]
+       }
+      }
+     },
+     "3-fin-de-mission-SARL-EXEMPLE.docx": {
+      "type": "zip",
+      "membres": {
+       "word/document.xml": {
+        "contient": [
+         "12/03/2021"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "nom": "Liste des documents seule",
+   "entrees": {},
+   "commande": [
+    "scripts/documents.py",
+    "bnc"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "contrôles à la réception"
+    ]
+   }
+  },
+  {
+   "nom": "Liste des courriers possibles",
+   "entrees": {},
+   "commande": [
+    "scripts/lettres.py"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "2012-432"
+    ]
+   }
+  },
+  {
+   "nom": "Informations manquantes ou fausses",
+   "entrees": {
+    "erreurs.json": {
+     "fichier": "erreurs.json"
+    }
+   },
+   "commande": [
+    "scripts/reprise.py",
+    "erreurs.json",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "client.siren faux",
+     "honoraires : inconnu"
+    ]
+   }
+  }
+ ]
+}

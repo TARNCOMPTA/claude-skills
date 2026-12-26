@@ -1,21 +1,15 @@
 ---
 name: emprunt-myunisoft
 description: >
-  Transforme un tableau d'amortissement d'emprunt (PDF, scan, ou tableur) en un
-  fichier ZIP normé prêt à être importé dans MyUnisoft (deux CSV liés :
-  Emprunts + Echéances). Utiliser ce skill DÈS QUE l'utilisateur veut intégrer,
-  importer ou saisir un emprunt / prêt bancaire dans MyUnisoft à partir d'un
-  tableau d'amortissement, d'un échéancier ou d'une offre de prêt. Déclencher
-  pour toute formulation du type « transforme cet emprunt en zip MyUnisoft »,
-  « importe ce prêt dans MyUnisoft », « fais le fichier d'import emprunt »,
-  « génère le zip emprunt », « intègre le tableau d'amortissement »,
-  « échéancier MyUnisoft », « saisie emprunt MyUnisoft », ou quand un PDF de
-  tableau d'amortissement / d'échéancier de prêt est fourni avec l'objectif de
-  l'intégrer en compta. Le livrable est un .zip contenant les fichiers
-  Emprunts et Echéances au format exact attendu par MyUnisoft (séparateur
-  point-virgule, décimales à la virgule, dates JJ/MM/AAAA, encodage latin-1),
-  accompagné d'un rapport de contrôle de cohérence. Calcule aussi, pour une
-  clôture, le capital restant dû, la part à moins d'un an et les intérêts courus.
+  Transforme un tableau d'amortissement d'emprunt (PDF, scan ou tableur) en ZIP
+  prêt à importer dans MyUnisoft (deux CSV liés : Emprunts et Echéances, au
+  format exact attendu), avec un rapport de contrôle. Calcule aussi, pour une
+  clôture, le capital restant dû, la part à moins d'un an et les intérêts
+  courus. Utiliser ce skill DÈS QUE l'utilisateur veut intégrer, importer ou
+  saisir un emprunt ou un prêt bancaire dans MyUnisoft, fournit un tableau
+  d'amortissement, un échéancier ou une offre de prêt, ou dit « transforme cet
+  emprunt en zip MyUnisoft », « importe ce prêt », « fais le fichier d'import
+  emprunt », « échéancier MyUnisoft », « calcule les intérêts courus ».
 license: MIT
 metadata:
   category: Comptabilité

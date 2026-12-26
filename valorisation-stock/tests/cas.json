@@ -33,7 +33,14 @@
     ],
     "fichiers": {
      "stock.xlsx": {
-      "type": "xlsx"
+      "type": "zip",
+      "membres": {
+       "xl/worksheets/sheet1.xml": {
+        "contient": [
+         "Points"
+        ]
+       }
+      }
      }
     }
    }
@@ -64,7 +71,14 @@
     ],
     "fichiers": {
      "stock.xlsx": {
-      "type": "xlsx"
+      "type": "zip",
+      "membres": {
+       "xl/worksheets/sheet1.xml": {
+        "contient": [
+         "Points"
+        ]
+       }
+      }
      }
     }
    }
