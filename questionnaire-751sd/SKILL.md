@@ -4,8 +4,9 @@ description: Remplit le questionnaire DGFIP 751-SD « relatif à l'activité pro
 license: MIT
 metadata:
   category: Fiscalité
-  version: "1.1.0"
+  version: "1.1.1"
   exemples: "Remplis ce questionnaire 751-SD pour mon client ; Complète le questionnaire CFE du SIE avec cette autorisation de domiciliation ; Quelles pièces joindre au 751-SD ?"
+  entrees: "Le questionnaire 751-SD en PDF, les informations du client et les pièces annexes (bail, domiciliation, statuts)"
 ---
 
 # Skill : Questionnaire 751-SD (SIE)

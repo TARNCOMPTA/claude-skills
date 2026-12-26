@@ -5,8 +5,10 @@ license: MIT
 metadata:
   category: Comptabilité
   tags: Evoliz, facturation, import, migration
-  version: "1.1.0"
+  version: "1.1.1"
   exemples: "Importe ces clients dans Evoliz ; Transforme cet export d'articles pour Evoliz ; Evoliz refuse mon fichier d'import, corrige-le"
+  entrees: "Le modèle d'import vierge téléchargé depuis Evoliz et l'export CSV de l'ancien logiciel"
+  resultat: "Un fichier Excel prêt à importer dans Evoliz, avec la liste des points à vérifier"
 ---
 
 # Import Evoliz

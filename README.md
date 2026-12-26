@@ -46,7 +46,7 @@ dans ce dépôt.
 
 ```
 mon-skill/
-├─ SKILL.md          # en-tête : name, description, license, metadata (category, version, exemples)
+├─ SKILL.md          # en-tête : name, description, license, metadata (category, version, exemples, entrees, resultat)
 ├─ CHANGELOG.md      # journal des changements, une section par version
 ├─ apercu.png        # exemple de résultat (ou apercu.md)
 ├─ scripts/          # scripts Python exécutés par Claude

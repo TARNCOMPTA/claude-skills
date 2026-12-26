@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 1.1.1
+
+- Fiche : ce qu'il faut fournir et ce qu'on obtient sont précisés.
+
 ## 1.1.0
 
 - Correction : un avoir gardait le nom d'une facture, son signe moins était perdu.

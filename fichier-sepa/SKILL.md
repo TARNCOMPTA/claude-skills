@@ -4,8 +4,10 @@ description: Crée un fichier bancaire SEPA (XML) à déposer sur le site de la 
 license: MIT
 metadata:
   category: Banque & imports
-  version: "1.0.0"
+  version: "1.0.1"
   exemples: "Fais-moi le fichier SEPA pour payer ces fournisseurs ; Prépare les virements de salaires de décembre à partir de ce tableau ; Crée le fichier de prélèvement des honoraires de janvier ; La banque refuse ce fichier SEPA, dis-moi pourquoi"
+  entrees: "Un tableau Excel ou CSV avec les noms, IBAN et montants, et le compte émetteur ; Pour des prélèvements, l'identifiant créancier (ICS) et les mandats"
+  resultat: "Un fichier XML à déposer sur le site de la banque et un récapitulatif PDF à valider"
 ---
 
 # Fichier SEPA : virements et prélèvements

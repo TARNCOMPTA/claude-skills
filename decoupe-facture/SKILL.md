@@ -10,8 +10,10 @@ license: MIT
 metadata:
   category: Comptabilité
   tags: factures, scan, MyUnisoft, pré-comptabilité
-  version: "1.1.0"
+  version: "1.1.1"
   exemples: "Découpe ce scan en une facture par PDF ; Sépare ces tickets de caisse photographiés ensemble ; Prépare ces justificatifs pour les importer dans MyUnisoft"
+  entrees: "Un scan ou une photo contenant plusieurs factures ou tickets"
+  resultat: "Un PDF d'une page par pièce, nommé avec la date, le fournisseur et le montant, et un ZIP à importer dans MyUnisoft"
 ---
 
 # Découpe de factures

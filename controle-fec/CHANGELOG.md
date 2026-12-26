@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 1.0.1
+
+- Fiche : ce qu'il faut fournir et ce qu'on obtient sont précisés.
+
 ## 1.0.0
 
 - Première version : 74 contrôles, 14 sur la forme du fichier et 60 sur la comptabilité, chacun avec sa règle.
