@@ -1,0 +1,18 @@
+{
+ "journal": "STR",
+ "journal_libelle": "Stripe",
+ "compte_attente": "51180000",
+ "ventes": {
+  "mode": "client",
+  "compte": "41100000"
+ },
+ "commissions": {
+  "compte": "62780000",
+  "tva": "autoliquidation",
+  "taux": 20,
+  "compte_tva_due": "44520000",
+  "compte_tva_deductible": "44566000"
+ },
+ "compte_litiges": "46700000",
+ "virements": "banque"
+}

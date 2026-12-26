@@ -1,0 +1,356 @@
+{
+ "cas": [
+  {
+   "nom": "Export Stripe avec rapprochement bancaire",
+   "entrees": {
+    "stripe.csv": {
+     "fichier": "stripe.csv"
+    },
+    "client.json": {
+     "fichier": "client.json"
+    },
+    "banque.csv": {
+     "fichier": "banque.csv"
+    }
+   },
+   "commande": [
+    "scripts/encaissements.py",
+    "stripe.csv",
+    "--parametres",
+    "client.json",
+    "--banque",
+    "banque.csv",
+    "--fin",
+    "30/11/2025",
+    "--solde-depart",
+    "120",
+    "--solde-final",
+    "0",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Ventes encaissées, montant brut : 960,00 €",
+     "Commissions : -15,15 €",
+     "écart -0,18 €",
+     "Solde attendu du 51180000 en fin de période : 118,13 €"
+    ],
+    "fichiers": {
+     "ecritures-stripe-20251103-20251129.txt": {
+      "contient": [
+       "Stripe encaissement Facture F-101\t240,00\t0,00",
+       "Stripe commissions 11/2025\t3,03\t0,00"
+      ]
+     },
+     "controle-stripe-20251103-20251129.xlsx": {
+      "type": "zip",
+      "membres": {
+       "xl/worksheets/sheet1.xml": {
+        "contient": [
+         "Points"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "nom": "SumUp, ventes à créer avec TVA",
+   "entrees": {
+    "sumup.csv": {
+     "fichier": "sumup.csv"
+    },
+    "vente.json": {
+     "fichier": "vente.json"
+    }
+   },
+   "commande": [
+    "scripts/encaissements.py",
+    "sumup.csv",
+    "--parametres",
+    "vente.json",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "1 paiement(s) échoué(s) ou annulé(s)",
+     "Variation du solde : 0,00 €"
+    ],
+    "fichiers": {
+     "ecritures-sumup-20251106-20251111.txt": {
+      "contient": [
+       "SumUp ventes 2 opérations\t0,00\t80,00",
+       "SumUp virement vers la banque\t86,46\t0,00"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "GoCardless, versements reconstitués",
+   "entrees": {
+    "gocardless.csv": {
+     "fichier": "gocardless.csv"
+    },
+    "prelevements.json": {
+     "fichier": "prelevements.json"
+    }
+   },
+   "commande": [
+    "scripts/encaissements.py",
+    "gocardless.csv",
+    "--parametres",
+    "prelevements.json",
+    "--solde-depart",
+    "0",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Virements vers la banque : -692,20 €",
+     "Solde de fin sur la plateforme : 0,00 €"
+    ],
+    "fichiers": {
+     "ecritures-gocardless-20251105-20251118.txt": {
+      "contient": [
+       "GoCardless commissions 11/2025\t6,50\t0,00"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Lecture seule de l'export",
+   "entrees": {
+    "stripe.csv": {
+     "fichier": "stripe.csv"
+    }
+   },
+   "commande": [
+    "scripts/lecture_export.py",
+    "stripe.csv"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Plateforme : Stripe",
+     "01/12/2025"
+    ]
+   }
+  },
+  {
+   "nom": "Opération dont le net est faux",
+   "entrees": {
+    "stripe-erreurs.csv": {
+     "fichier": "stripe-erreurs.csv"
+    },
+    "client.json": {
+     "fichier": "client.json"
+    }
+   },
+   "commande": [
+    "scripts/encaissements.py",
+    "stripe-erreurs.csv",
+    "--parametres",
+    "client.json",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "ne donne pas le net affiché"
+    ]
+   }
+  },
+  {
+   "nom": "Solde de la plateforme qui ne tombe pas juste",
+   "entrees": {
+    "stripe.csv": {
+     "fichier": "stripe.csv"
+    },
+    "client.json": {
+     "fichier": "client.json"
+    }
+   },
+   "commande": [
+    "scripts/encaissements.py",
+    "stripe.csv",
+    "--parametres",
+    "client.json",
+    "--solde-depart",
+    "100",
+    "--solde-final",
+    "0",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "le solde ne tombe pas juste"
+    ]
+   }
+  },
+  {
+   "nom": "Traitement des ventes non précisé",
+   "entrees": {
+    "stripe.csv": {
+     "fichier": "stripe.csv"
+    },
+    "p.json": {
+     "journal": "STR",
+     "journal_libelle": "Stripe",
+     "compte_attente": "51180000",
+     "commissions": {
+      "compte": "62780000",
+      "tva": "aucune"
+     }
+    }
+   },
+   "commande": [
+    "scripts/encaissements.py",
+    "stripe.csv",
+    "--parametres",
+    "p.json",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "ventes.mode"
+    ]
+   }
+  },
+  {
+   "nom": "Frais écrits en négatif, sans colonne de net",
+   "entrees": {
+    "e.csv": "Date;Montant;Frais\n01/11/2025;1000,00;-18,00\n02/11/2025;200,00;-4,50\n",
+    "p.json": {
+     "journal": "STR",
+     "journal_libelle": "Stripe",
+     "compte_attente": "51180000",
+     "ventes": {
+      "mode": "client",
+      "compte": "41100000"
+     },
+     "commissions": {
+      "compte": "62780000",
+      "tva": "autoliquidation",
+      "taux": 20,
+      "compte_tva_due": "44520000",
+      "compte_tva_deductible": "44566000"
+     },
+     "compte_litiges": "46700000",
+     "virements": "banque"
+    }
+   },
+   "commande": [
+    "scripts/encaissements.py",
+    "e.csv",
+    "--parametres",
+    "p.json",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 0,
+    "fichiers": {
+     "ecritures-stripe-20251101-20251102.txt": {
+      "contient": [
+       "62780000\tCommissions Stripe\t\t\tFRAIS-202511\t20251102\tStripe commissions 11/2025\t22,50\t0,00"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Commission et litige écrits en positif",
+   "entrees": {
+    "e.csv": "Date;Type;Montant;Frais\n01/11/2025;Vente;1000,00;0\n02/11/2025;Frais;25,00;0\n03/11/2025;Litige;55,00;0\n"
+   },
+   "commande": [
+    "scripts/lecture_export.py",
+    "e.csv"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "-55,00 €",
+     "-25,00 €"
+    ]
+   }
+  },
+  {
+   "nom": "Paiements échoués, refusés, annulés ou en attente",
+   "entrees": {
+    "e.csv": "Date;Montant;Frais;Statut\n01/11/2025;200;0;Réussie\n02/11/2025;500;0;Échouée\n02/11/2025;200;0;Refusée\n02/11/2025;200;0;Annulée\n02/11/2025;100;0;En attente\n"
+   },
+   "commande": [
+    "scripts/lecture_export.py",
+    "e.csv"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "4 paiement(s)",
+     "brut         200,00 €"
+    ]
+   }
+  },
+  {
+   "nom": "Virement en route à la fin du mois",
+   "entrees": {
+    "e.csv": "balance_transaction_id,created,reporting_category,gross,fee,net,currency,payout_expected_arrival_date\na,2025-11-10 10:00:00,charge,1000.00,15.00,985.00,eur,\nb,2025-11-28 01:00:00,payout,-985.00,0.00,-985.00,eur,2025-12-02\n",
+    "p.json": {
+     "journal": "STR",
+     "journal_libelle": "Stripe",
+     "compte_attente": "51180000",
+     "ventes": {
+      "mode": "client",
+      "compte": "41100000"
+     },
+     "commissions": {
+      "compte": "62780000",
+      "tva": "autoliquidation",
+      "taux": 20,
+      "compte_tva_due": "44520000",
+      "compte_tva_deductible": "44566000"
+     },
+     "compte_litiges": "46700000",
+     "virements": "banque"
+    }
+   },
+   "commande": [
+    "scripts/encaissements.py",
+    "e.csv",
+    "--parametres",
+    "p.json",
+    "--debut",
+    "01/11/2025",
+    "--fin",
+    "30/11/2025",
+    "--solde-depart",
+    "0",
+    "--solde-final",
+    "0",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Virements vers la banque : -985,00 €"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "cas": [
+  {
+   "nom": "Crédit de TVA avec factures fragiles",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "123456782FEC20251231.txt"
+    }
+   },
+   "commande": [
+    "scripts/dossier_tva.py",
+    "123456782FEC20251231.txt",
+    "--fin",
+    "30/06/2025",
+    "--credit",
+    "6 000,00",
+    "-o",
+    "dossier.xlsx"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Crédit de TVA en comptabilité à la fin : 5 524,68 €",
+     "Doublon possible : 1 facture",
+     "Facture non parvenue : 1 facture",
+     "Service non payé"
+    ],
+    "fichiers": {
+     "dossier.xlsx": {
+      "type": "zip",
+      "membres": {
+       "xl/worksheets/sheet1.xml": {
+        "contient": [
+         "Points"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "nom": "Un seul trimestre, sans déclaration",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "123456782FEC20251231.txt"
+    }
+   },
+   "commande": [
+    "scripts/dossier_tva.py",
+    "123456782FEC20251231.txt",
+    "--debut",
+    "01/01/2025",
+    "--fin",
+    "31/03/2025",
+    "-o",
+    "dossier.xlsx"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "relancer avec --credit"
+    ],
+    "fichiers": {
+     "dossier.xlsx": {
+      "type": "zip",
+      "membres": {
+       "xl/worksheets/sheet1.xml": {
+        "contient": [
+         "Points"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "nom": "Comptes de TVA",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "123456782FEC20251231.txt"
+    }
+   },
+   "commande": [
+    "scripts/analyse.py",
+    "123456782FEC20251231.txt",
+    "--compte",
+    "445"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "445670"
+    ]
+   }
+  },
+  {
+   "nom": "Forme du fichier",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "123456782FEC20251231.txt"
+    }
+   },
+   "commande": [
+    "scripts/lecture_fec.py",
+    "123456782FEC20251231.txt"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "18 colonnes"
+    ]
+   }
+  },
+  {
+   "nom": "FEC sans TVA déductible",
+   "entrees": {
+    "sans-tva.txt": {
+     "fichier": "sans-tva.txt"
+    }
+   },
+   "commande": [
+    "scripts/dossier_tva.py",
+    "sans-tva.txt",
+    "-o",
+    "dossier.xlsx"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "aucun compte de TVA déductible"
+    ]
+   }
+  },
+  {
+   "nom": "Période hors du FEC",
+   "entrees": {
+    "123456782FEC20251231.txt": {
+     "fichier": "123456782FEC20251231.txt"
+    }
+   },
+   "commande": [
+    "scripts/dossier_tva.py",
+    "123456782FEC20251231.txt",
+    "--debut",
+    "01/01/2020",
+    "--fin",
+    "31/03/2020",
+    "-o",
+    "dossier.xlsx"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "aucune écriture dans la période"
+    ]
+   }
+  },
+  {
+   "nom": "Sous-traitance autoliquidée et service payé en partie",
+   "entrees": {
+    "123456782FEC20260331.txt": "JournalCode\tJournalLib\tEcritureNum\tEcritureDate\tCompteNum\tCompteLib\tCompAuxNum\tCompAuxLib\tPieceRef\tPieceDate\tEcritureLib\tDebit\tCredit\tEcritureLet\tDateLet\tValidDate\tMontantdevise\tIdevise\nAN\tA nouveaux\t1\t20250401\t101000\tCompte 101000\t\t\tAN\t20250401\tA nouveaux\t0,00\t50000,00\t\t\t20250401\t\t\nAN\tA nouveaux\t1\t20250401\t512000\tCompte 512000\t\t\tAN\t20250401\tA nouveaux\t49000,00\t0,00\t\t\t20250401\t\t\nAN\tA nouveaux\t1\t20250401\t445670\tCompte 445670\t\t\tAN\t20250401\tA nouveaux\t1000,00\t0,00\t\t\t20250401\t\t\nAC\tAchats\t2\t20250410\t607000\tCompte 607000\t\t\tA1\t20250410\tGROSSISTE A1\t10000,00\t0,00\t\t\t20250410\t\t\nAC\tAchats\t2\t20250410\t445660\tCompte 445660\t\t\tA1\t20250410\tGROSSISTE A1\t2000,00\t0,00\t\t\t20250410\t\t\nAC\tAchats\t2\t20250410\t401000\tCompte 401000\tFGRO\tFGRO\tA1\t20250410\tGROSSISTE A1\t0,00\t12000,00\tA\t20250410\t20250410\t\t\nBQ\tBanque\t3\t20250510\t401000\tCompte 401000\tFGRO\tFGRO\tA1\t20250510\tVIR GROSSISTE\t12000,00\t0,00\tA\t20250510\t20250510\t\t\nBQ\tBanque\t3\t20250510\t512000\tCompte 512000\t\t\tA1\t20250510\tVIR GROSSISTE\t0,00\t12000,00\t\t\t20250510\t\t\nAC\tAchats\t4\t20250420\t607000\tCompte 607000\t\t\tAV1\t20250420\tGROSSISTE avoir\t0,00\t1000,00\t\t\t20250420\t\t\nAC\tAchats\t4\t20250420\t445660\tCompte 445660\t\t\tAV1\t20250420\tGROSSISTE avoir\t0,00\t200,00\t\t\t20250420\t\t\nAC\tAchats\t4\t20250420\t401000\tCompte 401000\tFGRO\tFGRO\tAV1\t20250420\tGROSSISTE avoir\t1200,00\t0,00\t\t\t20250420\t\t\nAC\tAchats\t5\t20250505\t604000\tCompte 604000\t\t\tST1\t20250505\tSOUS TRAITANT BTP\t5000,00\t0,00\t\t\t20250505\t\t\nAC\tAchats\t5\t20250505\t445660\tCompte 445660\t\t\tST1\t20250505\tSOUS TRAITANT BTP\t1000,00\t0,00\t\t\t20250505\t\t\nAC\tAchats\t5\t20250505\t445710\tCompte 445710\t\t\tST1\t20250505\tSOUS TRAITANT BTP\t0,00\t1000,00\t\t\t20250505\t\t\nAC\tAchats\t5\t20250505\t401000\tCompte 401000\tFST\tFST\tST1\t20250505\tSOUS TRAITANT BTP\t0,00\t5000,00\tB\t20250505\t20250505\t\t\nBQ\tBanque\t6\t20250605\t401000\tCompte 401000\tFST\tFST\tST1\t20250605\tVIR ST\t5000,00\t0,00\tB\t20250605\t20250605\t\t\nBQ\tBanque\t6\t20250605\t512000\tCompte 512000\t\t\tST1\t20250605\tVIR ST\t0,00\t5000,00\t\t\t20250605\t\t\nAC\tAchats\t7\t20250610\t622600\tCompte 622600\t\t\tS1\t20250610\tCONSEIL S1\t3000,00\t0,00\t\t\t20250610\t\t\nAC\tAchats\t7\t20250610\t445660\tCompte 445660\t\t\tS1\t20250610\tCONSEIL S1\t600,00\t0,00\t\t\t20250610\t\t\nAC\tAchats\t7\t20250610\t401000\tCompte 401000\tFCO\tFCO\tS1\t20250610\tCONSEIL S1\t0,00\t3600,00\tC\t20250610\t20250610\t\t\nBQ\tBanque\t8\t20250620\t401000\tCompte 401000\tFCO\tFCO\tS1\t20250620\tVIR 1\t1800,00\t0,00\tC\t20250620\t20250620\t\t\nBQ\tBanque\t8\t20250620\t512000\tCompte 512000\t\t\tS1\t20250620\tVIR 1\t0,00\t1800,00\t\t\t20250620\t\t\nBQ\tBanque\t9\t20250715\t401000\tCompte 401000\tFCO\tFCO\tS1\t20250715\tVIR 2\t1800,00\t0,00\tC\t20250715\t20250715\t\t\nBQ\tBanque\t9\t20250715\t512000\tCompte 512000\t\t\tS1\t20250715\tVIR 2\t0,00\t1800,00\t\t\t20250715\t\t\nVE\tVentes\t10\t20250515\t411000\tCompte 411000\tCX\tCX\tV1\t20250515\tPrestation V1\t2400,00\t0,00\t\t\t20250515\t\t\nVE\tVentes\t10\t20250515\t706000\tCompte 706000\t\t\tV1\t20250515\tPrestation V1\t0,00\t2000,00\t\t\t20250515\t\t\nVE\tVentes\t10\t20250515\t445740\tCompte 445740\t\t\tV1\t20250515\tPrestation V1\t0,00\t400,00\t\t\t20250515\t\t\nVE\tVentes\t11\t20250516\t411000\tCompte 411000\tCX\tCX\tV2\t20250516\tVente V2\t6000,00\t0,00\t\t\t20250516\t\t\nVE\tVentes\t11\t20250516\t707000\tCompte 707000\t\t\tV2\t20250516\tVente V2\t0,00\t5000,00\t\t\t20250516\t\t\nVE\tVentes\t11\t20250516\t445710\tCompte 445710\t\t\tV2\t20250516\tVente V2\t0,00\t1000,00\t\t\t20250516\t\t\nOD\tOperations diverses\t12\t20250528\t625100\tCompte 625100\t\t\tNDF5\t20250528\tNote de frais mai\t100,00\t0,00\t\t\t20250528\t\t\nOD\tOperations diverses\t12\t20250528\t445660\tCompte 445660\t\t\tNDF5\t20250528\tNote de frais mai\t20,00\t0,00\t\t\t20250528\t\t\nOD\tOperations diverses\t12\t20250528\t421000\tCompte 421000\t\t\tNDF5\t20250528\tNote de frais mai\t0,00\t120,00\t\t\t20250528\t\t\nAC\tAchats\t13\t20250601\t618500\tCompte 618500\t\t\tT1\t20250601\tSELF TRAINING formation\t500,00\t0,00\t\t\t20250601\t\t\nAC\tAchats\t13\t20250601\t445660\tCompte 445660\t\t\tT1\t20250601\tSELF TRAINING formation\t100,00\t0,00\t\t\t20250601\t\t\nAC\tAchats\t13\t20250601\t401000\tCompte 401000\tFTR\tFTR\tT1\t20250601\tSELF TRAINING formation\t0,00\t600,00\tD\t20250601\t20250601\t\t\nBQ\tBanque\t14\t20250610\t401000\tCompte 401000\tFTR\tFTR\tT1\t20250610\tVIR\t600,00\t0,00\tD\t20250610\t20250610\t\t\nBQ\tBanque\t14\t20250610\t512000\tCompte 512000\t\t\tT1\t20250610\tVIR\t0,00\t600,00\t\t\t20250610\t\t\n"
+   },
+   "commande": [
+    "scripts/dossier_tva.py",
+    "123456782FEC20260331.txt",
+    "--fin",
+    "30/06/2025",
+    "--credit",
+    "2 120",
+    "-o",
+    "d.xlsx"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "TVA déduite sur factures : 2 520,00",
+     "2 factures, 320,00"
+    ]
+   }
+  }
+ ]
+}

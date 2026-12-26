@@ -1,0 +1,11 @@
+Article;Désignation;Date;Mouvement;Quantité;Coût unitaire HT
+A;Planche chêne;01/01/2025;Stock de départ;100;10,00
+A;Planche chêne;10/02/2025;Entrée;50;13,00
+A;Planche chêne;15/03/2025;Sortie;120;
+A;Planche chêne;20/06/2025;Entrée;70;14,00
+A;Planche chêne;05/09/2025;Sortie;40;
+B;Quincaillerie;01/01/2025;Stock de départ;10;50,00
+B;Quincaillerie;03/04/2025;Sortie;15;
+B;Quincaillerie;10/04/2025;Entrée;20;55,00
+C;Vernis;01/01/2025;Stock de départ;12,5;8,125
+C;Vernis;02/11/2025;Sortie;2,5;

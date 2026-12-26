@@ -1,0 +1,171 @@
+{
+ "per_page=5&q=123456782": {
+  "results": [
+   {
+    "siren": "123456782",
+    "nom_complet": "MENUISERIE IMAGINAIRE",
+    "nom_raison_sociale": "MENUISERIE IMAGINAIRE",
+    "sigle": null,
+    "nature_juridique": "5710",
+    "activite_principale": "43.32A",
+    "etat_administratif": "A",
+    "date_creation": "2015-03-01",
+    "date_fermeture": null,
+    "siege": {
+     "siret": "12345678200002",
+     "adresse": "1 RUE DES EXEMPLES 81000 ALBI",
+     "code_postal": "81000",
+     "libelle_commune": "ALBI",
+     "statut_diffusion_etablissement": "O"
+    },
+    "matching_etablissements": []
+   }
+  ],
+  "total_results": 1
+ },
+ "per_page=5&q=98765432400001": {
+  "results": [
+   {
+    "siren": "987654324",
+    "nom_complet": "TRANSPORTS DU TEST",
+    "nom_raison_sociale": "TRANSPORTS DU TEST",
+    "sigle": null,
+    "nature_juridique": "5499",
+    "activite_principale": "49.41A",
+    "etat_administratif": "A",
+    "date_creation": "2015-03-01",
+    "date_fermeture": null,
+    "siege": {
+     "siret": "98765432400027",
+     "adresse": "2 RUE DES EXEMPLES 31000 TOULOUSE",
+     "code_postal": "31000",
+     "libelle_commune": "TOULOUSE",
+     "statut_diffusion_etablissement": "O"
+    },
+    "matching_etablissements": [
+     {
+      "siret": "98765432400001",
+      "adresse": "9 RUE ANCIENNE 31000 TOULOUSE",
+      "etat_administratif": "F"
+     }
+    ]
+   }
+  ],
+  "total_results": 1
+ },
+ "per_page=5&q=012345609": {
+  "results": [
+   {
+    "siren": "012345609",
+    "nom_complet": "BUREAU FICTIF",
+    "nom_raison_sociale": "BUREAU FICTIF",
+    "sigle": null,
+    "nature_juridique": "5720",
+    "activite_principale": "70.22Z",
+    "etat_administratif": "A",
+    "date_creation": "2015-03-01",
+    "date_fermeture": null,
+    "siege": {
+     "siret": "01234560900000",
+     "adresse": "3 RUE DES EXEMPLES 75001 PARIS",
+     "code_postal": "75001",
+     "libelle_commune": "PARIS",
+     "statut_diffusion_etablissement": "O"
+    },
+    "matching_etablissements": []
+   }
+  ],
+  "total_results": 1
+ },
+ "per_page=5&q=111111118": {
+  "results": [
+   {
+    "siren": "111111118",
+    "nom_complet": "LYON SERVICES INVENTES",
+    "nom_raison_sociale": "LYON SERVICES INVENTES",
+    "sigle": null,
+    "nature_juridique": "5499",
+    "activite_principale": "81.21Z",
+    "etat_administratif": "C",
+    "date_creation": "2015-03-01",
+    "date_fermeture": "2024-06-30",
+    "siege": {
+     "siret": "11111111800000",
+     "adresse": "4 RUE DES EXEMPLES 69001 LYON",
+     "code_postal": "69001",
+     "libelle_commune": "LYON",
+     "statut_diffusion_etablissement": "O"
+    },
+    "matching_etablissements": []
+   }
+  ],
+  "total_results": 1
+ },
+ "code_postal=81000&per_page=25&q=Fleurs+Invent%C3%A9es": {
+  "results": [
+   {
+    "siren": "222222002",
+    "nom_complet": "FLEURS INVENTEES",
+    "nom_raison_sociale": "FLEURS INVENTEES",
+    "sigle": null,
+    "nature_juridique": "1000",
+    "activite_principale": "47.76Z",
+    "etat_administratif": "A",
+    "date_creation": "2015-03-01",
+    "date_fermeture": null,
+    "siege": {
+     "siret": "22222200200000",
+     "adresse": "5 RUE DES EXEMPLES 81000 ALBI",
+     "code_postal": "81000",
+     "libelle_commune": "ALBI",
+     "statut_diffusion_etablissement": "O"
+    },
+    "matching_etablissements": []
+   }
+  ],
+  "total_results": 1
+ },
+ "code_postal=33000&per_page=25&q=Garage+Exemple": {
+  "results": [
+   {
+    "siren": "333333003",
+    "nom_complet": "GARAGE EXEMPLE",
+    "nom_raison_sociale": "GARAGE EXEMPLE",
+    "sigle": null,
+    "nature_juridique": "5499",
+    "activite_principale": "45.20A",
+    "etat_administratif": "A",
+    "date_creation": "2015-03-01",
+    "date_fermeture": null,
+    "siege": {
+     "siret": "33333300300000",
+     "adresse": "6 RUE DES EXEMPLES 33000 BORDEAUX",
+     "code_postal": "33000",
+     "libelle_commune": "BORDEAUX",
+     "statut_diffusion_etablissement": "O"
+    },
+    "matching_etablissements": []
+   },
+   {
+    "siren": "333334001",
+    "nom_complet": "GARAGE EXEMPLE",
+    "nom_raison_sociale": "GARAGE EXEMPLE",
+    "sigle": null,
+    "nature_juridique": "5720",
+    "activite_principale": "45.20A",
+    "etat_administratif": "A",
+    "date_creation": "2015-03-01",
+    "date_fermeture": null,
+    "siege": {
+     "siret": "33333400100000",
+     "adresse": "7 RUE DES EXEMPLES 33000 BORDEAUX",
+     "code_postal": "33000",
+     "libelle_commune": "BORDEAUX",
+     "statut_diffusion_etablissement": "O"
+    },
+    "matching_etablissements": []
+   }
+  ],
+  "total_results": 2
+ }
+}

@@ -1,0 +1,5 @@
+customers.id,customers.given_name,customers.family_name,customers.company_name,customers.email,resources.type,resources.description,resources.created_at,resources.charge_date,resources.status,resources.reference,gross_amount,gocardless_fees,app_fees,net_amount,currency,payouts.id,payouts.arrival_date,creditors.id,payments.id,refunds.id
+CU1,,,Atelier Fictif,a@exemple.fr,payment,Honoraires novembre,2025-10-28T08:00:00Z,2025-11-05,paid_out,F-201,360.00,-3.80,0.00,356.20,EUR,PO1,2025-11-07,CR1,PM1,
+CU2,Alix,Exemple,,b@exemple.fr,payment,Honoraires novembre,2025-10-28T08:00:00Z,2025-11-05,paid_out,F-202,120.00,-1.40,0.00,118.60,EUR,PO1,2025-11-07,CR1,PM2,
+CU3,,,Garage Inventé,c@exemple.fr,payment,Honoraires novembre,2025-10-28T08:00:00Z,2025-11-17,paid_out,F-203,240.00,-2.60,0.00,237.40,EUR,PO2,2025-11-19,CR1,PM3,
+CU2,Alix,Exemple,,b@exemple.fr,refund,Trop perçu,2025-11-18T08:00:00Z,,paid,F-202,-20.00,0.00,0.00,-20.00,EUR,PO2,2025-11-19,CR1,,RF1
