@@ -19,8 +19,9 @@ COLONNES = {
     "date": "date|date operation|date d operation|date comptable|jour", "libelle": "libelle|libelle operation|description|operation|details|motif",
     "montant": "montant|montant devise|montant en devise|amount", "debit": "debit|debit devise|sortie", "credit": "credit|credit devise|entree",
     "solde": "solde|solde devise|balance|solde en devise", "euros": "montant en euros|euros|montant eur|contre valeur|contrevaleur|contre valeur en euros|euros recus",
-    "facture": "valeur comptable|montant comptabilise|facture en euros|montant comptabilise en euros|valeur en compta", "compte": "compte|contrepartie|compte de contrepartie|compte comptable", "piece": "piece|reference|facture|n facture|n piece",
+    "devise": "devise|currency|monnaie|code devise|devise du compte", "facture": "valeur comptable|montant comptabilise|facture en euros|montant comptabilise en euros|valeur en compta", "compte": "compte|contrepartie|compte de contrepartie|compte comptable", "piece": "piece|reference|facture|n facture|n piece",
 }
+CODES = set("usd jpy bgn czk dkk gbp huf pln ron sek chf isk nok try aud brl cad cny hkd idr ils inr krw mxn myr nzd php sgd thb zar aed sar qar mad tnd dzd egp xof xaf xpf rub uah vnd twd clp cop pen ars".split())
 CHAMPS = ["JournalCode", "JournalLib", "EcritureNum", "EcritureDate", "CompteNum", "CompteLib", "CompAuxNum", "CompAuxLib", "PieceRef", "PieceDate", "EcritureLib", "Debit", "Credit", "EcritureLet", "DateLet", "ValidDate", "Montantdevise", "Idevise"]
 
 
@@ -40,6 +41,9 @@ def lire_cours(chemin, devise):
         if len(utiles) != 1:
             raise Refus(f"cours : aucune colonne {devise} dans {Path(chemin).name}")
         col = utiles[0]
+        autres = {x.upper() for x in titres[col].split() if x in CODES} | {c for m, c in (("livre", "GBP"), ("sterling", "GBP"), ("yen", "JPY"), ("yuan", "CNY")) if m in titres[col].split() and c != devise}
+        if autres:
+            raise Refus(f"cours : la colonne de {Path(chemin).name} est en {', '.join(sorted(autres))}, pas en {devise}")
     out = {}
     for n, r in lignes[1:]:
         v = r[col] if col < len(r) else None
@@ -71,16 +75,28 @@ def operations(chemin, cloture, dev):
     _, pos, lignes = lire(chemin, colonnes, ["date"])
     if "montant" not in pos and not {"debit", "credit"} <= set(pos):
         raise Refus("relevé : une colonne Montant, ou deux colonnes Débit et Crédit, sont attendues")
-    ops, err, hors = [], [], 0
+    ops, err, hors, autres, sorties = [], [], 0, {}, []
+    for _, r in lignes:
+        try:
+            sorties.append(lit_nombre(r[pos["debit"]]))
+        except (KeyError, IndexError, ValueError):
+            pass
+    # Une colonne Débit toute en négatif est une convention ; mêlée de positifs, le négatif est une annulation
+    signe = -1 if min(sorties, default=ZERO) < 0 and max(sorties, default=ZERO) <= 0 else 1
     for n, r in lignes:
         v = {c: (r[i] if i < len(r) else None) for c, i in pos.items()}
+
+        x = str(v.get("devise") or "").strip().upper()
+        if x and x != dev:
+            autres[x] = autres.get(x, 0) + 1
+            continue
 
         def nb(c, v=v):
             return None if v.get(c) in (None, "") or not str(v[c]).strip() else lit_nombre(v[c])
         try:
             m = nb("montant")
             if m is None:
-                m = abs(nb("credit") or ZERO) - abs(nb("debit") or ZERO)
+                m = (nb("credit") or ZERO) - signe * (nb("debit") or ZERO)
             if m is None or m == 0:
                 if re.search(r"solde|report|balance", norme(v.get("libelle"))):
                     continue
@@ -99,6 +115,8 @@ def operations(chemin, cloture, dev):
             hors += 1
             continue
         ops.append(o)
+    if autres:
+        raise Refus(f"le relevé mélange plusieurs devises : {', '.join(f'{n} ligne(s) en {x}' for x, n in autres.items())}. Garder seulement les lignes en {dev}, puis relancer pour chaque compte")
     if err:
         raise Refus(f"{len(err)} ligne(s) du relevé à corriger\n  - " + "\n  - ".join(err[:30]))
     if len(ops) > 1 and ops[0]["date"] > ops[-1]["date"]:
@@ -229,6 +247,17 @@ def ecrit_xlsx(syn, points, ops, ecr, dev, chemin):
     wb.save(chemin)
 
 
+def soldes(argv):
+    """Un montant négatif (--solde-depart -500,00) serait pris pour une option : on le colle à la sienne."""
+    out = []
+    for x in argv:
+        if out and re.fullmatch(r"--(solde|credit)[a-z-]*", out[-1]) and re.match(r"-\s?[\d.,]", x):
+            out[-1] += "=" + x
+        else:
+            out.append(x)
+    return out
+
+
 def main():
     p = argparse.ArgumentParser(description="Convertit un compte bancaire en devises et prépare ses écritures.")
     p.add_argument("releve", help="CSV ou Excel : date, libellé, montant en devise ; et si possible solde, montant en euros, compte")
@@ -246,7 +275,7 @@ def main():
     p.add_argument("--compte-gain-commercial", default="75600000")
     p.add_argument("--journal", default="BQD")
     p.add_argument("-o", "--sortie", default="sortie")
-    a = p.parse_args()
+    a = p.parse_args(soldes(sys.argv[1:]))
     try:
         traiter(a)
     except (Refus, ValueError) as e:

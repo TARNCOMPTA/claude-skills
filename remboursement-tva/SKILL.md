@@ -34,7 +34,7 @@ Ces règles changent en 2027 avec la fin du régime simplifié : relire `referen
 ## Étape 3 : lancer l'analyse
 
 ```bash
-python scripts/dossier_tva.py 123456789FEC20251231.txt --fin 30/06/2025 --credit "5 524,68" -o dossier.xlsx
+python scripts/dossier_tva.py 123456789FEC20251231.txt --fin 30/06/2025 --credit "5 525" -o dossier.xlsx
 ```
 
 | Option | Rôle |

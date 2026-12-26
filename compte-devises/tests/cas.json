@@ -176,6 +176,99 @@
      "aucune colonne CHF"
     ]
    }
+  },
+  {
+   "nom": "Cours d'une autre devise refusé",
+   "entrees": {
+    "r.csv": "Date;Libelle;Montant\n01/11/2025;A;1000\n",
+    "c.csv": "Date;GBP\n30/11/2025;0,87\n01/11/2025;0,87\n"
+   },
+   "commande": [
+    "scripts/devises.py",
+    "r.csv",
+    "--cours",
+    "c.csv",
+    "--devise",
+    "USD",
+    "--cloture",
+    "30/11/2025",
+    "--compte-banque",
+    "51240000",
+    "--solde-depart-euros",
+    "0",
+    "--solde-depart",
+    "0",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "est en GBP, pas en USD"
+    ]
+   }
+  },
+  {
+   "nom": "Relevé de plusieurs devises refusé",
+   "entrees": {
+    "r.csv": "Date;Libelle;Montant;Currency\n01/11/2025;A;1000;USD\n01/11/2025;B;1000;EUR\n",
+    "c.csv": "Date;USD\n30/11/2025;1,25\n01/11/2025;1,25\n"
+   },
+   "commande": [
+    "scripts/devises.py",
+    "r.csv",
+    "--cours",
+    "c.csv",
+    "--devise",
+    "USD",
+    "--cloture",
+    "30/11/2025",
+    "--compte-banque",
+    "51240000",
+    "--solde-depart-euros",
+    "0",
+    "--solde-depart",
+    "0",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "mélange plusieurs devises"
+    ]
+   }
+  },
+  {
+   "nom": "Annulation en négatif dans la colonne Crédit",
+   "entrees": {
+    "r.csv": "Date;Libelle;Debit;Credit\n01/11/2025;A;;1000\n01/11/2025;Annul;;-1000\n",
+    "c.csv": "Date;USD\n30/11/2025;1,25\n01/11/2025;1,25\n"
+   },
+   "commande": [
+    "scripts/devises.py",
+    "r.csv",
+    "--cours",
+    "c.csv",
+    "--devise",
+    "USD",
+    "--cloture",
+    "30/11/2025",
+    "--compte-banque",
+    "51240000",
+    "--solde-depart-euros",
+    "0",
+    "--solde-depart",
+    "0",
+    "-o",
+    "."
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Solde final en USD : 0,00"
+    ]
+   }
   }
  ]
 }

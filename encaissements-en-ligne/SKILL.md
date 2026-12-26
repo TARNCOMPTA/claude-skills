@@ -36,7 +36,7 @@ Ne jamais deviner un compte, un taux ou un traitement de TVA.
 python scripts/lecture_export.py export.csv
 ```
 
-Contrôler la plateforme reconnue, les colonnes et le nombre d'opérations par type. Si l'export n'est pas reconnu, indiquer les colonnes : `--colonnes "date=Jour,brut=Montant,frais=Commission,net=Net,type=Nature"`. Pour un type inconnu, demander à l'utilisateur ce que c'est, puis `--types "topup=vente"`.
+Contrôler la plateforme reconnue, les colonnes et le nombre d'opérations par type. Si l'export n'est pas reconnu, indiquer les colonnes : `--colonnes "date=Jour,brut=Montant,frais=Commission,net=Net,type=Nature"`. Pour un type inconnu, demander à l'utilisateur ce que c'est, puis `--types "topup=vente"`. Même option pour un statut inconnu : `--types "a verifier=ignorer"`.
 
 ## Étape 3 : écrire les paramètres
 

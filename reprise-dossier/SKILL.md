@@ -43,11 +43,11 @@ python scripts/reprise.py reprise.json -o reprise-exemple
 
 | Situation | Courriers |
 |---|---|
-| Toujours | lettre au confrère avec la liste en annexe, accord du client |
+| Premier envoi | lettre au confrère avec la liste en annexe, accord du client |
 | Client encore lié au confrère | lettre de fin de mission |
 | Honoraires contestés | proposition de conciliation au client |
 | Honoraires impayés | information du conseil régional, réserves au client |
-| Pas de réponse | relance |
+| Pas de réponse (`relance_du` rempli) | relance seule, avec la liste en annexe |
 
 Code de sortie 0 : fichiers créés. Code 2 : rien n'est écrit, le message dit ce qui manque.
 

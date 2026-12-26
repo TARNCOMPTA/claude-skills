@@ -134,6 +134,11 @@ def meme_nom(donne, r):
     return bool(a) and any(o and mots(o) == a for o in (r.get("nom_raison_sociale"), r.get("sigle"), re.sub(r"\(.*?\)", "", r.get("nom_complet") or "")))
 
 
+def commune(t):
+    """« ST-JUERY CEDEX » et « Saint-Juéry » sont la même commune ; « Albi » et « Albias », non."""
+    return " ".join({"st": "saint", "ste": "sainte"}.get(m, m) for m in norme(t).split() if m != "cedex" and not re.fullmatch(r"\d+(e|er|eme)?", m))
+
+
 def fiche(r):
     s = r.get("siege") or {}
     siren, ferme = r.get("siren") or "", r.get("etat_administratif") == "C"
@@ -184,13 +189,18 @@ def chercher(an, num, nom, cp, ville):
     rep = an.cherche(**q)
     res, total = rep.get("results") or [], rep.get("total_results") or 0
     if ville and not cp:
-        res = [r for r in res if norme(ville) in norme((r.get("siege") or {}).get("libelle_commune")) or any(norme(ville) in norme(e.get("libelle_commune")) for e in r.get("matching_etablissements") or [])] or res
+        ici = [r for r in res if commune(ville) in [commune(e.get("libelle_commune")) for e in [r.get("siege") or {}, *(r.get("matching_etablissements") or [])]]]
+        if res and not ici:
+            return "introuvable", ["aucune réponse pour ce nom dans cette commune ; ailleurs, voir la feuille Possibilités"], None, res[:5]
+        res = ici
     exacts = [r for r in res if meme_nom(nom, r)]
     actifs = [r for r in exacts if r.get("etat_administratif") == "A"]
     lieu = bool(cp or ville)
     choix = exacts if len(exacts) == 1 else actifs if len(actifs) == 1 else []
     if len(choix) == 1 and lieu and total <= 25:
-        return "trouvé par le nom", ["à confirmer : aucun numéro n'était donné"], choix[0], []
+        siege = choix[0].get("siege") or {}
+        ailleurs = cp and siege.get("code_postal") != cp.zfill(5) or ville and commune(ville) != commune(siege.get("libelle_commune"))
+        return "trouvé par le nom", ["à confirmer : aucun numéro n'était donné"] + (["siège dans une autre commune"] if ailleurs else []), choix[0], []
     if not res:
         return "introuvable", ["aucune réponse pour ce nom" + (" dans cette commune" if lieu else "")], None, []
     return "plusieurs possibilités", [f"{total} réponse(s)" + ("" if lieu else ", ajouter le code postal") + " : choisir dans la feuille Possibilités"], None, (exacts or res)[:5]

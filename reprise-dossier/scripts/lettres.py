@@ -112,24 +112,26 @@ def ecrire(d, dossier, nom):
         hono = "Notre client conteste une partie de vos honoraires. Je lui propose par écrit de recourir à la conciliation ou à l'arbitrage de l'Ordre."
     else:
         hono = "Je vous remercie de m'indiquer si des honoraires vous restent dus, avec leur montant et leur origine."
-    fait("1-lettre-au-confrere", "information du confrère, honoraires, demande de documents", entete, bloc(conf, conf.get("contact") or ""), cab["ville"], dt["date"], f"reprise du dossier {ident}", appel_conf, [
-        f"{cli['nom']} me sollicite pour vous succéder. La mission porterait sur {d['mission']}, à compter de l'exercice ouvert le {long(dt['premier_exercice'])}.",
-        "Conformément à l'article 163 de notre code de déontologie, je vous en informe avant d'accepter cette mission. Je vous remercie de me signaler tout élément qui devrait m'amener à y renoncer, dans le respect du secret professionnel.",
-        hono, *demande, salut], signe, mention="Annexe : documents demandés. Pièce jointe : accord écrit du client.",
-         annexe=[x for x in choisir(d["profil"])[0] if x[3] == "Confrère"])
-    fait("2-accord-du-client", "autorisation du client pour la transmission du dossier", bloc(cli, cli["representant"]), bloc(conf, conf.get("contact") or ""), cli["ville"], dt["date"], "accord pour la transmission de mon dossier comptable", "Madame, Monsieur,", [
-        f"Je confie désormais {d['mission']} de {ident} au cabinet {cab['nom']}, à compter de l'exercice ouvert le {long(dt['premier_exercice'])}.",
-        "Je vous autorise à lui transmettre directement l'ensemble des documents et des fichiers de mon dossier : comptabilité, déclarations fiscales et sociales, dossier juridique.",
-        "Je vous autorise également à échanger avec ce cabinet sur les points utiles à la reprise du dossier.",
-        "Je vous remercie de votre collaboration et vous prie d'agréer mes salutations distinguées."], [cli["representant"], cli.get("qualite") or "", "Signature :"])
-    r = d.get("resiliation")
-    if r:
-        avant = f" du {r['date_lettre_mission']}" if r.get("date_lettre_mission") else ""
-        fait("3-fin-de-mission", "lettre du client qui met fin à la mission précédente", bloc(cli, cli["representant"]), bloc(conf, conf.get("contact") or ""), cli["ville"], dt["date"], "fin de votre mission", "Madame, Monsieur,", [
-            f"Je mets fin à la mission que je vous ai confiée pour {ident} par la lettre de mission{avant}. Cette décision prend effet le {long(r['effet'])}" + (", dans le respect du préavis prévu." if r.get("preavis_verifie") else ". [PRÉAVIS À VÉRIFIER DANS L'ANCIENNE LETTRE DE MISSION]"),
-            "Je vous remercie de terminer les travaux en cours jusqu'à cette date et de m'adresser votre décompte d'honoraires.",
-            f"Le cabinet {cab['nom']} prend votre suite. Il vous contacte de son côté pour organiser la transmission du dossier.",
-            "Je vous remercie du travail accompli et vous prie d'agréer mes salutations distinguées."], [cli["representant"], cli.get("qualite") or "", "Signature :"], mention="À envoyer en recommandé avec avis de réception.")
+    relance = "relance_du" in dt
+    if not relance:   # sinon, ces courriers sont déjà partis
+        fait("1-lettre-au-confrere", "information du confrère, honoraires, demande de documents", entete, bloc(conf, conf.get("contact") or ""), cab["ville"], dt["date"], f"reprise du dossier {ident}", appel_conf, [
+            f"{cli['nom']} me sollicite pour vous succéder. La mission porterait sur {d['mission']}, à compter de l'exercice ouvert le {long(dt['premier_exercice'])}.",
+            "Conformément à l'article 163 de notre code de déontologie, je vous en informe avant d'accepter cette mission. Je vous remercie de me signaler tout élément qui devrait m'amener à y renoncer, dans le respect du secret professionnel.",
+            hono, *demande, salut], signe, mention="Annexe : documents demandés. Pièce jointe : accord écrit du client.",
+             annexe=[x for x in choisir(d["profil"])[0] if x[3] == "Confrère"])
+        fait("2-accord-du-client", "autorisation du client pour la transmission du dossier", bloc(cli, cli["representant"]), bloc(conf, conf.get("contact") or ""), cli["ville"], dt["date"], "accord pour la transmission de mon dossier comptable", "Madame, Monsieur,", [
+            f"Je confie désormais {d['mission']} de {ident} au cabinet {cab['nom']}, à compter de l'exercice ouvert le {long(dt['premier_exercice'])}.",
+            "Je vous autorise à lui transmettre directement l'ensemble des documents et des fichiers de mon dossier : comptabilité, déclarations fiscales et sociales, dossier juridique.",
+            "Je vous autorise également à échanger avec ce cabinet sur les points utiles à la reprise du dossier.",
+            "Je vous remercie de votre collaboration et vous prie d'agréer mes salutations distinguées."], [cli["representant"], cli.get("qualite") or "", "Signature :"])
+        r = d.get("resiliation")
+        if r:
+            avant = f" du {r['date_lettre_mission']}" if r.get("date_lettre_mission") else ""
+            fait("3-fin-de-mission", "lettre du client qui met fin à la mission précédente", bloc(cli, cli["representant"]), bloc(conf, conf.get("contact") or ""), cli["ville"], dt["date"], "fin de votre mission", "Madame, Monsieur,", [
+                f"Je mets fin à la mission que je vous ai confiée pour {ident} par la lettre de mission{avant}. Cette décision prend effet le {long(r['effet'])}" + (", dans le respect du préavis prévu." if r.get("preavis_verifie") else ". [PRÉAVIS À VÉRIFIER DANS L'ANCIENNE LETTRE DE MISSION]"),
+                "Je vous remercie de terminer les travaux en cours jusqu'à cette date et de m'adresser votre décompte d'honoraires.",
+                f"Le cabinet {cab['nom']} prend votre suite. Il vous contacte de son côté pour organiser la transmission du dossier.",
+                "Je vous remercie du travail accompli et vous prie d'agréer mes salutations distinguées."], [cli["representant"], cli.get("qualite") or "", "Signature :"], mention="À envoyer en recommandé avec avis de réception.")
     if d["honoraires"] == "contestes":
         fait("4-conciliation-client", "proposition écrite de conciliation au client", entete, bloc(cli, cli["representant"]), cab["ville"], dt["date"], "honoraires contestés de votre précédent expert-comptable", "Madame, Monsieur,", [
             f"Vous m'indiquez contester une partie des honoraires du cabinet {conf['nom']}.",
@@ -148,11 +150,12 @@ def ecrire(d, dossier, nom):
             "En pratique, deux conséquences sont possibles :", ["mon confrère peut retenir les travaux qu'il a réalisés et qui ne lui ont pas été payés ;", "la reprise des comptes peut être retardée, comme certaines déclarations."],
             "Je vous invite à régler ces honoraires, ou à me transmettre la preuve de leur paiement. Si vous les contestez, une conciliation devant l'Ordre est possible : dites-le-moi.",
             "Je vous prie d'agréer mes salutations distinguées."], signe)
-    if "relance_du" in dt:
+    if relance:
         fait("6-relance-au-confrere", "relance du confrère", entete, bloc(conf, conf.get("contact") or ""), cab["ville"], dt["date"], f"relance, dossier {ident}", appel_conf, [
             f"Par courrier du {long(dt['relance_du'])}, je vous ai informé de la reprise du dossier {cli['nom']} et je vous ai demandé les documents nécessaires. Sauf erreur, je n'ai pas reçu de réponse.",
             f"Je vous remercie de me les adresser avant le {long(dt['reponse_avant'])}. À défaut de tout, le fichier des écritures comptables, la dernière balance et la dernière liasse me permettraient de commencer.",
-            "Si un point empêche cette transmission, je vous remercie de me l'indiquer. L'article 163 de notre code de déontologie prévoit que le prédécesseur la favorise, avec l'accord du client.", salut], signe)
+            "Si un point empêche cette transmission, je vous remercie de me l'indiquer. L'article 163 de notre code de déontologie prévoit que le prédécesseur la favorise, avec l'accord du client.", salut], signe,
+             mention="Annexe : documents demandés.", annexe=[x for x in choisir(d["profil"])[0] if x[3] == "Confrère"])
     return crees
 
 
@@ -160,7 +163,7 @@ def main():
     p = argparse.ArgumentParser(description="Liste les courriers que reprise.py peut créer.")
     p.parse_args()
     print(f"Courriers possibles ({TEXTE}, vérifié le {long(date(2026, 12, 26))}) :")
-    for x in ("1 lettre au confrère : toujours", "2 accord du client : toujours", "3 fin de mission : si « resiliation » est rempli", "4 conciliation : honoraires contestés",
+    for x in ("1 lettre au confrère et 2 accord du client : au premier envoi", "3 fin de mission : au premier envoi, si « resiliation » est rempli", "4 conciliation : honoraires contestés",
               "4 conseil régional et 5 réserves au client : honoraires impayés", "6 relance : si « relance_du » est rempli"):
         print(f"  {x}")
 

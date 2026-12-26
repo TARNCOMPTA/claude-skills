@@ -8,16 +8,17 @@ intérêts courus, et la première ligne du tableau dont les intérêts paraisse
 Code retour : 0 = contrôles bons ; 2 = résultat donné mais à vérifier ; 1 = donnée inutilisable.
 """
 import argparse
+import calendar
 import csv
 import json
+import re
 import sys
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
-from build_zip import DonneeInvalide, date_fr, nombre
+from build_zip import PERIODES, DonneeInvalide, date_fr, nombre
 
 ZERO = Decimal(0)
-PERIODES = {"mois": 12, "trimestre": 4, "semestre": 2, "annee": 1, "année": 1, "an": 1}
 
 
 def cent(d):
@@ -33,10 +34,10 @@ def eur(d):
 
 
 def ans_apres(d, n):
-    try:
-        return d.replace(year=d.year + n)
-    except ValueError:
-        return date(d.year + n, 2, 28)
+    def dernier(a, m):
+        return calendar.monthrange(a, m)[1]
+    fin_de_mois = d.day == dernier(d.year, d.month)   # du 28/02/2023 au 29/02/2024
+    return date(d.year + n, d.month, dernier(d.year + n, d.month) if fin_de_mois else min(d.day, dernier(d.year + n, d.month)))
 
 
 def controler_lignes(lignes, montant, taux, periodes):
@@ -52,14 +53,15 @@ def controler_lignes(lignes, montant, taux, periodes):
 
 
 def analyser(e, echeances, debut, fin, base):
-    montant, taux = dec(e.get("montant"), "Montant"), dec(e.get("taux"), "Taux")
+    sans_taux = not str(e.get("taux") if e.get("taux") is not None else "").strip()
+    montant, taux = dec(e.get("montant"), "Montant"), ZERO if sans_taux else dec(e.get("taux"), "Taux")
     lignes = sorted((date_fr(x.get("date"), f"Échéance {i}").date(), dec(x.get("rbt_capital"), "Capital"), dec(x.get("montant_int"), "Intérêts"), dec(x.get("montant_ass"), "Assurance"))
                     for i, x in enumerate(echeances, 1))
     if not lignes or montant <= 0:
         raise DonneeInvalide(f"emprunt {e.get('num')} : montant ou échéances absents.")
     depart = date_fr(e.get("date_souscription"), "Date de souscription").date()
     if depart > fin:
-        raise DonneeInvalide(f"emprunt {e.get('num')} : souscrit le {depart:%d/%m/%Y}, après la clôture.")
+        return None   # rien à cette clôture
     dans = [x for x in lignes if debut <= x[0] <= fin]
     apres = [x for x in lignes if x[0] > fin]
 
@@ -82,10 +84,12 @@ def analyser(e, echeances, debut, fin, base):
          "courus": ic, "jours": n, "origine": origine, "courus_debut": ic0, "alertes": []}
     r["plus"] = r["crd"] - r["un_an"] - r["cinq_ans"]
     r["charge"] = r["interets"] + ic - ic0
+    commun = str(e.get("compte_assurance") or "").strip()
+    r["en661"] = r["charge"] + (r["assurance"] if commun and commun == str(e.get("compte_interet") or "").strip() else ZERO)
     total = sum((x[1] for x in lignes), ZERO)
     if abs(total - montant) > Decimal("0.02"):
         r["alertes"].append(f"le capital remboursé sur toute la durée ({eur(total)}) ne correspond pas au montant emprunté ({eur(montant)})")
-    periodes = PERIODES.get(str(e.get("type_remboursement") or "Mois").strip().lower())
+    periodes = PERIODES.get(str(e.get("type_remboursement") or "Mois").strip().lower()[:4])
     if taux and periodes:
         faux = controler_lignes(lignes, montant, taux, periodes)
         if len(faux) > max(3, len(lignes) // 4):
@@ -93,8 +97,10 @@ def analyser(e, echeances, debut, fin, base):
         elif faux:
             i, jour, lu, attendu = faux[0]
             r["alertes"].append(f"ligne {i} du {jour:%d/%m/%Y} : {eur(lu)} d'intérêts dans le tableau, {eur(attendu)} par le calcul. Première ligne fausse, {len(faux)} en tout")
-    elif not taux:
-        r["alertes"].append("taux absent : intérêts courus non calculés")
+    elif sans_taux or (not taux and any(x[2] for x in lignes)):
+        r["alertes"].append("taux absent ou nul : intérêts courus non calculés")
+    elif taux:
+        r["alertes"].append(f"périodicité « {e.get('type_remboursement')} » non reconnue : intérêts non contrôlés")
     if apres and ic:
         suivant = apres[0]
         prorata = cent(suivant[2] * n / max(1, (suivant[0] - origine).days))
@@ -103,6 +109,17 @@ def analyser(e, echeances, debut, fin, base):
     if any(x[1] == 0 for x in dans):
         r["alertes"].append("différé : des échéances de l'exercice ne remboursent pas de capital")
     return r
+
+
+def soldes(argv):
+    """Un montant négatif (--solde-depart -500,00) serait pris pour une option : on le colle à la sienne."""
+    out = []
+    for x in argv:
+        if out and re.fullmatch(r"--(solde|credit)[a-z-]*", out[-1]) and re.match(r"-\s?[\d.,]", x):
+            out[-1] += "=" + x
+        else:
+            out.append(x)
+    return out
 
 
 def main():
@@ -114,7 +131,7 @@ def main():
     p.add_argument("--solde-capital", help="solde du compte 164 en comptabilité, à comparer")
     p.add_argument("--solde-interets", help="solde du compte d'intérêts 661 en comptabilité, à comparer")
     p.add_argument("-o", "--sortie", help="tableau CSV à écrire")
-    a = p.parse_args()
+    a = p.parse_args(soldes(sys.argv[1:]))
     try:
         debut, fin = date_fr(a.debut, "Début").date(), date_fr(a.fin, "Fin").date()
         if debut >= fin:
@@ -127,12 +144,20 @@ def main():
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
             raise DonneeInvalide(f"fichier JSON illisible ou incomplet ({e}).") from None
         res = [analyser(e, par[str(e.get("num"))], debut, fin, a.base) for e in emprunts]
-        soldes = [(k, dec(v, k) if v else None) for k, v in (("compte 164", a.solde_capital), ("compte 661", a.solde_interets))]
+        plus_tard = [e.get("num") for e, r in zip(emprunts, res) if r is None]
+        res = [r for r in res if r]
+        if not res:
+            raise DonneeInvalide("aucun emprunt souscrit à cette date de clôture.")
+        compta = [(k, dec(v, k) if v else None) for k, v in (("compte 164", a.solde_capital), ("compte 661", a.solde_interets))]
     except DonneeInvalide as e:
         print(f"[ERREUR] {e}")
         return 1
     alerte = False
     print(f"Exercice du {debut:%d/%m/%Y} au {fin:%d/%m/%Y}")
+    if plus_tard:
+        print(f"Souscrit(s) après la clôture, non repris : emprunt {', '.join(map(str, plus_tard))}")
+    if any(r["en661"] != r["charge"] for r in res):
+        print("L'assurance est dans le même compte que les intérêts : elle est comptée dans la comparaison du 661.")
     for r in res:
         print(f"\nEmprunt {r['num']} {r['motif']}")
         for k, v in (("Capital remboursé", r["capital"]), ("Intérêts des échéances", r["interets"]), ("Assurance", r["assurance"]), ("Capital restant dû à la clôture", r["crd"]), ("  à moins d'un an", r["un_an"]),
@@ -143,8 +168,8 @@ def main():
         for x in r["alertes"]:
             alerte = True
             print(f"  [ALERTE] {x}")
-    tot = {"compte 164": sum((r["crd"] for r in res), ZERO), "compte 661": sum((r["charge"] for r in res), ZERO)}
-    for k, v in soldes:
+    tot = {"compte 164": sum((r["crd"] for r in res), ZERO), "compte 661": sum((r["en661"] for r in res), ZERO)}
+    for k, v in compta:
         if v is not None:
             e = cent(abs(v) - tot[k])
             print(f"\n{k} : {eur(abs(v))} en comptabilité, {eur(tot[k])} d'après le tableau, " + ("concordance." if not e else f"écart {eur(e)}."))

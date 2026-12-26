@@ -96,6 +96,85 @@
      "aucune colonne de nom"
     ]
    }
+  },
+  {
+   "nom": "Commune voisine jamais retenue",
+   "entrees": {
+    "l.csv": "Nom;Commune;Code postal\nBOULANGERIE MARTIN;Albi;\nMENUISERIE DURAND;Albi;\nTRANSPORTS LEROY;;81000\n",
+    "rep.json": {
+     "per_page=25&q=BOULANGERIE+MARTIN+Albi": {
+      "results": [
+       {
+        "siren": "123456782",
+        "nom_complet": "BOULANGERIE MARTIN",
+        "nom_raison_sociale": "BOULANGERIE MARTIN",
+        "nature_juridique": "5499",
+        "etat_administratif": "A",
+        "activite_principale": "10.71C",
+        "siege": {
+         "siret": "12345678200010",
+         "adresse": "1 RUE X 82350 ALBIAS",
+         "code_postal": "82350",
+         "libelle_commune": "ALBIAS"
+        }
+       }
+      ],
+      "total_results": 1
+     },
+     "per_page=25&q=MENUISERIE+DURAND+Albi": {
+      "results": [
+       {
+        "siren": "100000009",
+        "nom_complet": "MENUISERIE DURAND",
+        "nom_raison_sociale": "MENUISERIE DURAND",
+        "nature_juridique": "5499",
+        "etat_administratif": "A",
+        "activite_principale": "10.71C",
+        "siege": {
+         "siret": "10000000900010",
+         "adresse": "1 RUE X 29200 BREST",
+         "code_postal": "29200",
+         "libelle_commune": "BREST"
+        }
+       }
+      ],
+      "total_results": 1
+     },
+     "code_postal=81000&per_page=25&q=TRANSPORTS+LEROY": {
+      "results": [
+       {
+        "siren": "200000008",
+        "nom_complet": "TRANSPORTS LEROY",
+        "nom_raison_sociale": "TRANSPORTS LEROY",
+        "nature_juridique": "5499",
+        "etat_administratif": "C",
+        "activite_principale": "10.71C",
+        "siege": {
+         "siret": "20000000800010",
+         "adresse": "1 RUE X 81000 ALBI",
+         "code_postal": "81000",
+         "libelle_commune": "ALBI"
+        }
+       }
+      ],
+      "total_results": 1
+     }
+    }
+   },
+   "commande": [
+    "scripts/completer.py",
+    "l.csv",
+    "--reponses",
+    "rep.json",
+    "-o",
+    "l.xlsx"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "2 introuvable, 1 trouvé par le nom"
+    ]
+   }
   }
  ]
 }

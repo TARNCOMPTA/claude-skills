@@ -42,7 +42,10 @@ TYPES = {
     "virement": "payout payout_cancel payout_failure payout_reversal virement versement",
 }
 GENRE = {t: g for g, ts in TYPES.items() for t in ts.split()}
-ECHECS = {"failed", "cancelled", "canceled", "declined", "expired", "echoue", "annule", "refuse", "echec", "customer approval denied"}
+# Débuts de mot, pour couvrir « échoué », « échouée » et « échouées »
+ECHECS = ("fail", "cancel", "declin", "expir", "echou", "echec", "annul", "refus", "rejet", "customer approval denied", "error", "erreur", "abandon", "incomplet", "en attente", "pending", "processing", "en cours")
+REUSSIS = ("success", "succeed", "paid", "pay", "reussi", "effectu", "termin", "complet", "approuv", "approved", "accept", "valid", "regle", "captur", "encaiss", "vers", "adjusted", "refund", "partially refunded", "rembours", "ok")
+ANNULATION = "failure|reversal|cancel|annul|rejet|gagne|won"
 
 
 class Refus(Exception):
@@ -189,11 +192,17 @@ def lire(chemin, forcees=None, types=None):
         if g not in GENRES:
             raise Refus(f"type « {g} » inconnu : choisir parmi {', '.join(GENRES)}")
         correspond[norme(t).replace(" ", "_")] = g
-    ops, erreurs, inconnus, ecartees, vus, sens = [], [], {}, 0, {}, set()
+    correspond_statut = {norme(t): g for t, g in (types or {}).items()}
+    ops, erreurs, inconnus, ecartees, vus, sens, etats = [], [], {}, 0, {}, set(), {}
     for n, r in enumerate(lignes[1:], 2):
         v = {c: (r[i] if i < len(r) else None) for c, i in pos.items()}
-        if norme(v.get("statut")) in ECHECS:
+        statut = norme(v.get("statut"))
+        dit = correspond_statut.get(statut)
+        if dit == "ignorer" or (not dit and statut.startswith(ECHECS)):
             ecartees += 1
+            continue
+        if statut and not dit and not statut.startswith(REUSSIS):
+            etats[statut] = etats.get(statut, 0) + 1
             continue
         try:
             brut, frais = lit_montant(v["brut"]), lit_montant(v["frais"]) + lit_montant(v.get("frais2"))
@@ -222,7 +231,7 @@ def lire(chemin, forcees=None, types=None):
         if genre is None:
             inconnus[t] = inconnus.get(t, 0) + 1
             continue
-        if genre in ("remboursement", "virement") and brut > 0 and not re.search("failure|reversal|cancel", t) and (net is None or net > 0):
+        if genre in ("remboursement", "virement") and brut > 0 and not re.search(ANNULATION, t) and (net is None or net > 0):
             brut, net = -brut, (net if net is None else -net)  # montants toujours positifs dans certains exports
         # Selon l'export, les frais sont écrits en positif ou en négatif
         if net is not None and frais:
@@ -244,15 +253,34 @@ def lire(chemin, forcees=None, types=None):
                 erreurs.append(f"ligne {n} : l'opération {ident} figure déjà ligne {vus[cle]}")
                 continue
             vus[cle] = n
-        ops.append({"ligne": n, "id": ident, "date": jour, "genre": genre, "type": t, "brut": brut, "frais": frais, "net": brut - frais,
+        ops.append({"sans_net": net is None, "statut": statut, "ligne": n, "id": ident, "date": jour, "genre": genre, "type": t, "brut": brut, "frais": frais, "net": brut - frais,
                     "libelle": " ".join(str(v.get("libelle") or "").split()), "client": " ".join(str(v.get("client") or v.get("client2") or "").split()),
                     "piece": str(v.get("piece") or "").strip(), "virement": str(v.get("virement") or "").strip(), "date_virement": jv})
     if len(sens) > 1:
         erreurs.append("les frais sont tantôt ajoutés, tantôt retirés du brut : export incohérent")
+    if etats:
+        raise Refus("statuts inconnus : " + ", ".join(f"« {t} » ({n})" for t, n in etats.items()) + ". Dire quoi en faire avec --types, par exemple --types \"" + next(iter(etats)) + "=ignorer\", ou « =vente » pour les garder")
     if inconnus:
         raise Refus("types d'opération inconnus : " + ", ".join(f"« {t} » ({n})" for t, n in inconnus.items()) + ". Dire ce qu'ils sont avec --types, par exemple --types \"" + next(iter(inconnus)) + "=litige\"")
     if erreurs:
         raise Refus(f"{len(erreurs)} ligne(s) à corriger\n  - " + "\n  - ".join(erreurs[:15]))
+    # Sans colonne de net, le signe des frais se lit sur les ventes
+    signes = {o["frais"] > 0 for o in ops if o["genre"] == "vente" and o["sans_net"] and o["frais"] and o["brut"] > 0}
+    if len(signes) > 1:
+        raise Refus("les frais sont tantôt positifs, tantôt négatifs, et l'export n'a pas de colonne de net pour trancher : ajouter le net")
+    if signes == {False}:
+        for o in ops:
+            if o["sans_net"]:
+                o["frais"] = -o["frais"]
+                o["net"] = o["brut"] - o["frais"]
+    # Commissions et litiges toujours écrits en positif : ce sont pourtant des sorties d'argent
+    retournes = 0
+    for g in ("commission", "litige") if plate in ("Autre", "SumUp") else ():
+        l = [o for o in ops if o["genre"] == g and o["type"] != "retenue"]
+        if l and all(o["brut"] >= 0 for o in l):
+            for o in l:
+                if o["brut"] and not re.search(ANNULATION, o["type"]):
+                    o["brut"], o["net"], retournes = -o["brut"], -o["brut"] - o["frais"], retournes + 1
     ignorees = [o for o in ops if o["genre"] == "ignorer"]
     if sum((o["net"] for o in ignorees), ZERO):
         raise Refus(f"les opérations ignorées pèsent {euros(sum(o['net'] for o in ignorees))} sur le solde : leur donner un autre type")
@@ -260,7 +288,18 @@ def lire(chemin, forcees=None, types=None):
     if not ops:
         raise Refus("aucune opération à comptabiliser dans cet export")
     ops.sort(key=lambda o: (o["date"], o["ligne"]))
-    return ops, {"plateforme": plate, "ecartees": ecartees, "colonnes": {c: str(lignes[0][i]) for c, i in pos.items()}}
+    return ops, {"plateforme": plate, "ecartees": ecartees, "retournes": retournes, "rembourses": sum(o["genre"] == "vente" and o["statut"].startswith(("refund", "partially refunded", "rembours")) for o in ops), "colonnes": {c: str(lignes[0][i]) for c, i in pos.items()}}
+
+
+def soldes(argv):
+    """Un montant négatif (--solde-depart -500,00) serait pris pour une option : on le colle à la sienne."""
+    out = []
+    for x in argv:
+        if out and re.fullmatch(r"--(solde|credit)[a-z-]*", out[-1]) and re.match(r"-\s?[\d.,]", x):
+            out[-1] += "=" + x
+        else:
+            out.append(x)
+    return out
 
 
 def main():

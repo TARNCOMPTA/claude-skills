@@ -51,36 +51,38 @@ def blocs(x):
 
 
 def paiements(x):
-    """Pour chaque tiers et chaque lettrage : date du dernier règlement par la banque ou la caisse."""
+    """Pour chaque tiers et chaque lettrage : règlements par la banque ou la caisse, [(date, montant)]."""
     out = {}
     for l in blocs(x):
         if l[0].nature == "an" or not any(o.compte[:2] in ("51", "53") for o in l):
             continue
         for o in l:
             if o.let and o.debit and o.compte[:2] == "40" and o.date:
-                cle = (o.tiers, o.let)
-                out[cle] = max(out.get(cle, o.date), o.date)
+                out.setdefault((o.tiers, o.let), []).append((o.date, o.debit))
     return out if any(o.let for o in x.lignes if o.compte[:2] == "40") else None
 
 
-def facture(l, payes):
+def facture(l, payes, fin):
     """Décrit la facture portée par une écriture qui contient de la TVA déductible."""
     tva = sum(o.solde for o in l if o.compte.startswith("4456") and not o.compte.startswith("44567"))
-    due = -sum(o.solde for o in l if o.compte.startswith("4452"))
+    # TVA due sur un achat : 4452, ou 4457 pour la sous-traitance du bâtiment et les importations
+    due = -sum(o.solde for o in l if o.compte.startswith(("4452",) if any(y.compte[:2] == "70" for y in l) else ("4452", "4457")))
     base = [o for o in l if o.compte[:1] in "26" and o.compte[:2] not in ("28", "29", "68", "69")]
     tiers = max((o for o in l if o.compte[:2] == "40"), key=lambda o: abs(o.solde), default=None)
     autre = max((o for o in l if o.compte[:2] in ("51", "53", "42", "45", "46", "47", "58")), key=lambda o: abs(o.solde), default=None)
     ref = tiers or autre or l[0]
     ht = sum(o.solde for o in base)
     princ = max(base, key=lambda o: abs(o.solde), default=None)
-    paye = (payes or {}).get((tiers.tiers, tiers.let)) if tiers and tiers.let else None
+    regle = (payes or {}).get((tiers.tiers, tiers.let), []) if tiers and tiers.let else []
+    paye = max((d for d, _ in regle), default=None)
+    part = sum(m for d, m in regle if d <= fin) / sum(m for _, m in regle) if regle else 0
     if not tiers and autre and autre.compte[:2] in ("51", "53"):
         paye = autre.date
     c = princ.compte if princ else ""
     nature = "Immobilisation" if c[:1] == "2" else "Service" if c[:2] in ("61", "62") or c[:3] in ("604", "605") else "Bien" if c else "Sans charge"
     return {"date": l[0].pdate or l[0].date, "compta": l[0].date, "journal": l[0].journal, "ligne": l[0].n, "nom": (tiers.alib or tiers.lib or tiers.clib) if tiers else ref.lib,
             "cle": tiers.tiers if tiers and tiers.aux else norme(ref.lib)[:18], "tiers": tiers, "piece": ref.piece or l[0].piece, "lib": ref.lib, "fnp": any(o.compte.startswith("408") for o in l) or bool(re.search(r"(?i)\bFNP\b|non parvenue", ref.lib + " " + ref.piece)), "ht": ht, "tva": tva, "due": due, "compte": c,
-            "clib": princ.clib if princ else "", "nature": nature, "paye": paye, "obs": []}
+            "clib": princ.clib if princ else "", "nature": nature, "paye": paye, "part": part, "obs": []}
 
 
 def classer(x, debut, fin, payes):
@@ -96,7 +98,7 @@ def classer(x, debut, fin, payes):
         reste = [y for y in l if not y.compte.startswith("445") and y.compte[:3] not in ("658", "758", "635", "791")]
         if any(c.startswith(("4455", "44567", "44581", "44583")) for c in c445) or (not reste and any(c.startswith("4457") for c in c445)):
             continue  # centralisation de la déclaration
-        f = facture(l, payes)
+        f = facture(l, payes, fin)
         if not f["tva"]:
             continue
         (auto if f["due"] else regul if not reste else fac).append(f)
@@ -135,12 +137,13 @@ def examiner(fac, fin, debits):
                 f["taux"] = t
         texte = norme(f"{f['lib']} {f['nom']} {f['clib']}")
         for motif, dit in FRAGILES:
-            if re.search(rf"\b(?:{motif})", texte):
+            if re.search(rf"\b(?:{motif})[sx]?\b", texte):
                 f["obs"].append(dit)
                 break
         if f["nature"] == "Service" and f["tva"] > 0 and not debits:
             if f["paye"] and f["paye"] > fin:
-                f["obs"].append(f"Service payé le {jour(f['paye'])}, après la période : TVA déductible au paiement, sauf option du fournisseur pour les débits")
+                f["reste"] = f["tva"] - round(f["tva"] * f["part"])
+                f["obs"].append(f"Service payé en partie : {euros(f['reste'])} de TVA pour la part réglée après la période, jusqu'au {jour(f['paye'])}, sauf option du fournisseur pour les débits" if f["part"] else f"Service payé le {jour(f['paye'])}, après la période : TVA déductible au paiement, sauf option du fournisseur pour les débits")
             elif not f["paye"]:
                 f["obs"].append("Service sans paiement retrouvé : TVA déductible au paiement, sauf option du fournisseur pour les débits")
         if f["date"] and f["compta"] and f["date"].year < f["compta"].year - 2:
@@ -190,7 +193,7 @@ def traiter(a):
         voulu, defaut = lire_montant(a.credit)
         if defaut == "illisible":
             raise FecIllisible(f"crédit illisible ({a.credit})")
-        if voulu != credit:
+        if abs(voulu - credit) >= 500:   # la déclaration s'arrondit à l'euro, ligne par ligne
             points.append(f"Crédit de la déclaration {euros(voulu)}, crédit en comptabilité {euros(credit)} : écart {euros(voulu - credit)} à expliquer avant de demander le remboursement.")
     else:
         points.append("Crédit de la dernière déclaration non fourni : relancer avec --credit pour le comparer à la comptabilité.")
@@ -204,7 +207,7 @@ def traiter(a):
     if demande:
         points.append(f"Compte 44583 : {euros(demande)} de remboursement déjà demandé et non soldé. Vérifier qu'il n'est pas demandé une seconde fois.")
     for k, v in Counter(o.split(" : ")[0].split(", ")[0] if not o.startswith(("Même", "TVA à", "Service")) else "Doublon possible" if o.startswith("Même") else "TVA au-dessus de 20 %" if o.startswith("TVA à") else "Service non payé ou payé après la période" for f in fragile for o in f["obs"]).most_common():
-        t = sum(f["tva"] for f in fragile if any(o.startswith(k) or (k == "Doublon possible" and o.startswith("Même")) or (k.startswith("TVA au") and o.startswith("TVA à")) or (k.startswith("Service") and o.startswith("Service")) for o in f["obs"]))
+        t = sum(f.get("reste", f["tva"]) if k.startswith("Service") else f["tva"] for f in fragile if any(o.startswith(k) or (k == "Doublon possible" and o.startswith("Même")) or (k.startswith("TVA au") and o.startswith("TVA à")) or (k.startswith("Service") and o.startswith("Service")) for o in f["obs"]))
         points.append(f"{k} : {pluriel(v, 'facture')}, {euros(t)} de TVA.")
     services = sum(f["tva"] for f in fac if f["nature"] == "Service")
     if payes is None and services and not a.debits:
@@ -220,7 +223,7 @@ def traiter(a):
         points.append(f"Comptes de vente sans aucune TVA : {euros(sans, False)} sur {euros(total_ca, False)}. Exportations et autoliquidation ouvrent droit à déduction ; des ventes exonérées le réduisent.")
     syn = [(f"Remboursement de TVA, période du {jour(debut)} au {jour(fin)}", None), ("Crédit de TVA en comptabilité à la fin", credit), ("dont compte 44567, crédit à reporter", s567)]
     if voulu is not None:
-        syn += [("Crédit de la déclaration", voulu), ("Écart", voulu - credit)]
+        syn += [("Crédit de la déclaration", voulu), ("Écart, dû aux arrondis de la déclaration" if 0 < abs(voulu - credit) < 500 else "Écart", voulu - credit)]
     syn += [("D'où vient le crédit", None), ("Crédit de TVA au début de la période", ouverture), ("TVA déduite sur factures", tva)]
     syn += [(f"dont {k.lower()}s" if k != "Sans charge" else "dont écritures sans charge", v) for k, v in par.most_common()]
     syn += [("TVA collectée sur les ventes", -collectee), ("Autres mouvements : paiements, remboursements, régularisations", credit - ouverture - tva + collectee),
@@ -296,7 +299,7 @@ def ecrit(syn, points, fac, auto, regul, chemin, debut, fin):
         s.row_dimensions[n].height = 15 * (1 + len(p) // 92)
 
     def lignes(l):
-        return [[f["date"], f["nom"], f["piece"], f["ht"] / 100, f["tva"] / 100, (f["ht"] + f["tva"]) / 100, f["paye"], f["compte"], f["nature"], " ; ".join(f["obs"]) or (f"Plusieurs taux ou montant non soumis ({f['taux']:.1f} %)".replace(".", ",") if f.get("taux") else ""), f["journal"], f["ligne"]] for f in l]
+        return [[f["date"], f["nom"], f["piece"], f["ht"] / 100, f["tva"] / 100, (f["ht"] + f["tva"] - f["due"]) / 100, f["paye"], f["compte"], f["nature"], " ; ".join(f["obs"]) or (f"Plusieurs taux ou montant non soumis ({f['taux']:.1f} %)".replace(".", ",") if f.get("taux") else ""), f["journal"], f["ligne"]] for f in l]
     tetes, larg = ["Date", "Fournisseur", "N° de facture", "HT", "TVA", "TTC", "Payée le", "Compte", "Nature", "Observation", "Journal", "Ligne du FEC"], [12, 32, 18, 13, 12, 13, 12, 11, 15, 60, 9, 9]
     feuille("Factures", tetes, lignes(fac), larg, (4, 5, 6))
     feuille("À vérifier", tetes, lignes([f for f in fac if f["obs"]]), larg, (4, 5, 6))

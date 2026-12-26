@@ -5,6 +5,7 @@ Usage : python valoriser.py MOUVEMENTS [--inventaire INVENTAIRE] [--debut JJ/MM/
 Code de sortie : 0 classeur créé, 2 refusé (rien n'est écrit).
 """
 import argparse
+import re
 import sys
 from collections import OrderedDict
 from decimal import ROUND_HALF_UP, Decimal
@@ -31,15 +32,21 @@ def cent(d):
     return d.quantize(CENT, ROUND_HALF_UP)
 
 
+def cle(nom):
+    """« REF-1 » et « ref-1 » sont le même article."""
+    return " ".join(nom.split()).casefold()
+
+
 def mouvements(chemin, debut, fin):
     _, pos, lignes = lire(chemin, COLONNES, ["article", "date", "type", "quantite", "cout"])
-    arts, err, hors = OrderedDict(), [], 0
+    arts, err, hors, noms = OrderedDict(), [], 0, {}
     for n, r in lignes:
         v = {c: (r[i] if i < len(r) else None) for c, i in pos.items()}
         nom = str(v["article"] if v["article"] is not None else "").strip()
         if not nom or norme(nom).startswith("total"):
             err.append(f"ligne {n} : article absent, ou ligne de total à retirer")
             continue
+        nom = noms.setdefault(cle(nom), nom)
         g = GENRES.get(norme(v["type"]))
         try:
             if not g:
@@ -79,11 +86,11 @@ def mouvements(chemin, debut, fin):
 
 def inventaire(chemin, arts):
     _, pos, lignes = lire(chemin, INVENTAIRE, ["article", "quantite"])
-    cles, out, err = {norme(a): a for a in arts}, {}, []
+    cles, out, err = {cle(a): a for a in arts}, {}, []
     for n, r in lignes:
         v = {c: (r[i] if i < len(r) else None) for c, i in pos.items()}
         nom = str(v["article"] if v["article"] is not None else "").strip()
-        a = nom if nom in arts else cles.get(norme(nom))
+        a = cles.get(cle(nom))
         try:
             if not a:
                 raise ValueError("article sans aucun mouvement : son coût est inconnu")
@@ -188,6 +195,12 @@ def traiter(o):
         gratuits = [m for m in a["mvts"] if m["genre"] != "sortie" and m["q"] and not m["cout"]]
         if gratuits:
             points.append((2, f"{nom} : entrée à coût nul ligne {gratuits[0]['ligne']}. Confirmer qu'elle est gratuite."))
+    voisins = {}
+    for nom in arts:
+        voisins.setdefault(re.sub(r"[^a-z0-9]", "", norme(nom)) or nom, []).append(nom)
+    for l in voisins.values():
+        if len(l) > 1:
+            points.append((0, f"Codes presque identiques : {', '.join(l)}. S'il s'agit du même article, corriger le code et relancer."))
     meth = o.methode
     base = {n: a["valeurs"][meth] if meth else None for n, a in arts.items()}
     deprec = OrderedDict()

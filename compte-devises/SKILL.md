@@ -32,6 +32,8 @@ Ne jamais estimer un cours ni le citer de mémoire. Sans accès au fichier, le d
 
 **Sens des cours** : le script attend des unités de devise pour 1 euro (1 € = 1,16 USD), comme la BCE. Si le fichier donne l'inverse, le convertir avant.
 
+Un relevé qui mélange plusieurs devises est refusé : garder les lignes d'une seule devise, puis relancer pour chaque compte.
+
 ## Étape 3 : calculer
 
 ```bash

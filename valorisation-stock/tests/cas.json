@@ -173,6 +173,27 @@
      "son coût est inconnu"
     ]
    }
+  },
+  {
+   "nom": "Codes écrits de deux façons",
+   "entrees": {
+    "s.csv": "Article;Date;Type;Quantite;Cout\nREF-1;01/01/2025;initial;10;10\nref-1;02/01/2025;sortie;1;\nREF 2;02/01/2025;entree;4;10\nREF2;02/01/2025;entree;1;10\n"
+   },
+   "commande": [
+    "scripts/valoriser.py",
+    "s.csv",
+    "--methode",
+    "cump",
+    "-o",
+    "s.xlsx"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "REF-1 : 9 en stock",
+     "Codes presque identiques : REF 2, REF2"
+    ]
+   }
   }
  ]
 }

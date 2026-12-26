@@ -13,7 +13,7 @@ from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
-from lecture_export import ZERO, Refus, euros, lire, lit_date, lit_montant, norme, paires, tableau
+from lecture_export import ZERO, Refus, euros, lire, lit_date, lit_montant, norme, paires, soldes, tableau
 
 CHAMPS = ["JournalCode", "JournalLib", "EcritureNum", "EcritureDate", "CompteNum", "CompteLib", "CompAuxNum", "CompAuxLib", "PieceRef",
           "PieceDate", "EcritureLib", "Debit", "Credit", "EcritureLet", "DateLet", "ValidDate", "Montantdevise", "Idevise"]
@@ -96,7 +96,7 @@ def virements(ops):
     lignes = [o for o in ops if o["genre"] == "virement"]
     for o in lignes or [o for o in ops if o["virement"]]:
         cle = o["virement"] or o["id"] or o["ligne"]
-        g = out.setdefault(cle, {"id": str(o["virement"] or o["id"]), "date": o["date_virement"] or o["date"], "montant": ZERO, "deduit": not lignes})
+        g = out.setdefault(cle, {"id": str(o["virement"] or o["id"]), "date": o["date"] if lignes else o["date_virement"] or o["date"], "arrivee": o["date_virement"] or o["date"], "montant": ZERO, "deduit": not lignes})
         g["montant"] += -o["net"] if lignes else o["net"]
     return [g for g in out.values() if g["montant"]]
 
@@ -112,12 +112,19 @@ def lire_banque(chemin):
     d, m, c, b, l = pos("date", "date operation", "date d operation"), pos("montant"), pos("credit"), pos("debit"), pos("libelle", "libelle operation", "description")
     if d is None or (m is None and c is None):
         raise Refus("relevé de banque : colonnes Date et Montant (ou Débit et Crédit) attendues")
-    out = []
+    out, sorties = [], []
+    for r in lignes[1:]:
+        try:
+            sorties.append(lit_montant(r[b]) if b is not None else ZERO)
+        except (ValueError, IndexError):
+            pass
+    # Une colonne Débit toute en négatif est une convention ; mêlée de positifs, le négatif est une annulation
+    signe = -1 if min(sorties, default=ZERO) < 0 and max(sorties, default=ZERO) <= 0 else 1
     for n, r in enumerate(lignes[1:], 2):
         if not any(str(x or "").strip() for x in r):
             continue
         try:
-            val = lit_montant(r[m]) if m is not None else lit_montant(r[c]) - (abs(lit_montant(r[b])) if b is not None else ZERO)
+            val = lit_montant(r[m]) if m is not None else lit_montant(r[c]) - (signe * lit_montant(r[b]) if b is not None else ZERO)
             out.append({"ligne": n, "date": lit_date(r[d]), "montant": val, "libelle": str(r[l] or "") if l is not None else "", "pris": False})
         except (ValueError, IndexError) as e:
             raise Refus(f"relevé de banque, ligne {n} : {e}") from None
@@ -130,19 +137,19 @@ def rapprocher(virs, banque, plateforme):
     """Complète chaque virement : statut, date et montant en banque. Rend les crédits de la plateforme restés seuls."""
     fin, nom = max(b["date"] for b in banque), norme(plateforme)
     for v in virs:
-        proches = [b for b in banque if not b["pris"] and -1 <= (b["date"] - v["date"]).days <= DELAI_BANQUE]
+        proches = [b for b in banque if not b["pris"] and -1 <= (b["date"] - v["arrivee"]).days <= DELAI_BANQUE]
         exact = [b for b in proches if b["montant"] == v["montant"]]
         if exact:
             b = min(exact, key=lambda x: (nom not in norme(x["libelle"]), x["date"], x["ligne"]))
             v["autre"] = "" if plateforme == "Autre" or nom in norme(b["libelle"]) else b["libelle"]
             b["pris"], v["statut"], v["banque"], v["recu"] = True, "reçu", b["date"], b["montant"]
     for v in (x for x in virs if "statut" not in x):
-        proches = [b for b in banque if not b["pris"] and b["montant"] > 0 and -1 <= (b["date"] - v["date"]).days <= DELAI_BANQUE and nom in norme(b["libelle"])]
+        proches = [b for b in banque if not b["pris"] and b["montant"] > 0 and -1 <= (b["date"] - v["arrivee"]).days <= DELAI_BANQUE and nom in norme(b["libelle"])]
         if proches:
             b = min(proches, key=lambda x: abs(x["montant"] - v["montant"]))
             b["pris"], v["statut"], v["banque"], v["recu"] = True, "montant différent", b["date"], b["montant"]
         else:
-            v["statut"] = "en route" if (fin - v["date"]).days < DELAI_BANQUE else "introuvable"
+            v["statut"] = "en route" if (fin - v["arrivee"]).days < DELAI_BANQUE else "introuvable"
     debut = min((v["date"] for v in virs), default=fin)
     return [b for b in banque if not b["pris"] and b["montant"] > 0 and b["date"] >= debut and plateforme != "Autre" and norme(plateforme) in norme(b["libelle"])]
 
@@ -200,7 +207,7 @@ def ecritures(ops, virs, p, arrete):
         out[-1]["lignes"] = [(com["compte"], total - com["montant_tva"]), (com["compte_tva_deductible"], com["montant_tva"]), (att, -total)]
     if p.get("virements") == "ecrire":
         for v in virs:
-            ajoute(v["date"], f"{nom} virement vers la banque", v["id"], [(p["compte_banque"], v["montant"]), (att, -v["montant"])])
+            ajoute(v["arrivee"], f"{nom} virement vers la banque", v["id"], [(p["compte_banque"], v["montant"]), (att, -v["montant"])])
     out.sort(key=lambda e: e["date"])
     for n, e in enumerate(out, 1):
         e["num"] = n
@@ -274,8 +281,8 @@ def ecrit_xlsx(synthese, points, ecr, ops, virs, chemin):
             [[e["num"], e["date"], c, e["libelle"], e["piece"], max(m, ZERO), max(-m, ZERO)] for e in ecr for c, m in e["lignes"]], [7, 12, 14, 52, 24, 13, 13])
     feuille("Opérations", ["Ligne", "Date", "Type", "Référence", "Libellé", "Brut", "Frais", "Net"],
             [[o["ligne"], o["date"], o["genre"], o["id"], " ".join(x for x in (o["client"], o["libelle"]) if x), o["brut"], o["frais"], o["net"]] for o in ops], [7, 12, 15, 26, 46, 13, 11, 13])
-    feuille("Virements", ["Référence", "Date plateforme", "Montant", "Situation", "Date banque", "Reçu en banque"],
-            [[v["id"], v["date"], v["montant"], v.get("statut", "non rapproché"), v.get("banque"), v.get("recu")] for v in virs], [28, 16, 14, 20, 14, 16])
+    feuille("Virements", ["Référence", "Départ", "Arrivée prévue", "Montant", "Situation", "Date banque", "Reçu en banque"],
+            [[v["id"], v["date"], v["arrivee"], v["montant"], v.get("statut", "non rapproché"), v.get("banque"), v.get("recu")] for v in virs], [28, 13, 15, 14, 20, 14, 16])
     wb.save(chemin)
 
 
@@ -286,7 +293,10 @@ def traiter(a):
 
     def dedans(x):
         return not (debut and x["date"] < debut) and not (fin and x["date"] > fin)
-    virs = [v for v in virements(ops) if dedans(v)]
+    tous = virements(ops)
+    virs = [v for v in tous if dedans(v)]
+    # La banque est mouvementée à l'arrivée, la plateforme au départ du virement
+    ecrits = [v for v in tous if dedans({"date": v["arrivee"]})]
     hors = [o for o in ops if not dedans(o)]
     ops = [o for o in ops if o not in hors]
     if not ops:
@@ -304,7 +314,13 @@ def traiter(a):
     elif depart is None:
         depart = final - mouvement
         points.append(f"Solde de départ déduit du calcul ({euros(depart)}) : le confirmer sur la plateforme.")
-    ecr = ecritures(ops, virs, p, fin or max(o["date"] for o in ops))
+    ecr = ecritures(ops, ecrits, p, fin or max(o["date"] for o in ops))
+    if infos["retournes"]:
+        points.append(f"{infos['retournes']} commission(s) ou litige(s) écrit(s) en positif dans l'export, compté(s) en sortie d'argent. À confirmer.")
+    if infos["rembourses"] and not s["remboursement"]:
+        points.append(f"{infos['rembourses']} vente(s) au statut « remboursé », sans ligne de remboursement dans l'export : le remboursement n'est pas comptabilisé.")
+    if p.get("virements") == "ecrire" and [v["id"] for v in virs] != [v["id"] for v in ecrits]:
+        points.append("Des virements sont à cheval sur deux périodes : ils sont écrits à leur date d'arrivée en banque.")
     if hors:
         points.append(f"{len(hors)} opération(s) hors de la période, laissée(s) de côté.")
     if infos["ecartees"]:
@@ -347,7 +363,7 @@ def traiter(a):
     syn.append(("Solde de fin sur la plateforme", depart + mouvement) if depart is not None else ("Variation du solde", mouvement))
     syn += [("Compte d'attente", None)]
     if p.get("virements") == "ecrire":
-        syn.append((f"Mouvement du {p['compte_attente']} dans ces écritures", mouvement))
+        syn.append((f"Mouvement du {p['compte_attente']} dans ces écritures", mouvement + verse - sum((v["montant"] for v in ecrits), ZERO)))
     else:
         syn.append((f"Mouvement du {p['compte_attente']} dans ces écritures, avant la banque", mouvement + verse))
     if recu is not None:
@@ -381,7 +397,7 @@ def main():
     p.add_argument("--colonnes", help="champ=titre, séparés par des virgules, si l'export n'est pas reconnu")
     p.add_argument("--types", help="type de l'export=vente|remboursement|litige|commission|virement|ignorer")
     p.add_argument("-o", "--sortie", default="sortie")
-    a = p.parse_args()
+    a = p.parse_args(soldes(sys.argv[1:]))
     if a.modele:
         print(json.dumps(MODELE, ensure_ascii=False, indent=1))
         return

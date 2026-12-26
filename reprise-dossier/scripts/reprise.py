@@ -130,9 +130,9 @@ def main():
     if d["honoraires"] == "contestes":
         points.append("Honoraires contestés : proposer par écrit la conciliation au client.")
     r = d.get("resiliation")
-    if r and not r.get("preavis_verifie"):
+    if r and not d["dates"].get("relance_du") and not r.get("preavis_verifie"):
         points.append("Lettre de résiliation : le préavis de l'ancienne lettre de mission n'est pas vérifié. La lire avant l'envoi.")
-    if not r:
+    if not r and not d["dates"].get("relance_du"):
         points.append("Pas de lettre de résiliation demandée : vérifier que le client a bien mis fin à la mission précédente.")
     points.append("Courriers à relire et à signer. Rien n'est envoyé.")
     print("\nÀ vérifier\n" + "\n".join(f"  - {x}" for x in points))

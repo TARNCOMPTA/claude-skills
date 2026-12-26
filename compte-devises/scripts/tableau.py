@@ -31,7 +31,7 @@ def lit_nombre(v):
     if isinstance(v, bool):
         raise ValueError(f"nombre illisible ({v})")
     if isinstance(v, (int, float)):
-        return Decimal(repr(v))
+        return Decimal(repr(round(v, 10)))   # 0.1 + 0.2 calculé par Excel vaut 0.30000000000000004
     brut = str(v).strip()
     t = re.sub(r"(?i)[\s\u00a0\u202f']|€|eur(os?)?$", "", brut).replace("\u2212", "-")
     if not re.fullmatch(r"[+-]?[\d.,]*\d", t):
