@@ -171,6 +171,6 @@ toujours :
 - **Différé** : en cas de différé d'amortissement, les 1res échéances n'ont pas
   de capital (`rbt_capital = 0`). C'est normal ; le contrôle de durée peut alors
   alerter — vérifier manuellement.
-- **PDF scanné** : passer par l'OCR (voir skill `pdf` / `pdf-reading`) puis
+- **PDF scanné** : le lire à l'image ou par reconnaissance de texte, puis
   relire attentivement les colonnes, l'OCR confondant souvent `,` et `.` ou
   décalant des colonnes.

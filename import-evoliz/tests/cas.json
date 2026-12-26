@@ -1,0 +1,306 @@
+{
+ "cas": [
+  {
+   "nom": "Clients : modèle rempli, SIREN et TVA déduits du SIRET",
+   "entrees": {},
+   "commandes": [
+    [
+     "scripts/evoliz.py",
+     "essai",
+     "."
+    ],
+    [
+     "scripts/evoliz.py",
+     "clients",
+     "modele-clients-essai.xlsx",
+     "clients-essai.csv",
+     "-o",
+     "sortie.xlsx"
+    ]
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "2 ligne(s) écrite(s)"
+    ],
+    "fichiers": {
+     "sortie.xlsx": {
+      "type": "zip",
+      "membres": {
+       "xl/worksheets/sheet1.xml": {
+        "contient": [
+         "EXEMPLE SARL",
+         "Professionnel",
+         "123456782",
+         "Particulier",
+         "0600000000"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "nom": "Articles : unités, TVA et prix traduits",
+   "entrees": {},
+   "commandes": [
+    [
+     "scripts/evoliz.py",
+     "essai",
+     "."
+    ],
+    [
+     "scripts/evoliz.py",
+     "articles",
+     "modele-articles-essai.xlsx",
+     "articles-essai.csv",
+     "-o",
+     "sortie.xlsx"
+    ]
+   ],
+   "attendu": {
+    "code": 0,
+    "fichiers": {
+     "sortie.xlsx": {
+      "type": "zip",
+      "membres": {
+       "xl/worksheets/sheet1.xml": {
+        "contient": [
+         "M&#232;tre carr&#233;",
+         "Service",
+         "<v>1030</v>",
+         "<v>20</v>"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "nom": "En-têtes du modèle affichés",
+   "entrees": {},
+   "commandes": [
+    [
+     "scripts/evoliz.py",
+     "essai",
+     "."
+    ],
+    [
+     "scripts/evoliz.py",
+     "entetes",
+     "modele-clients-essai.xlsx"
+    ]
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Société / Nom *"
+    ]
+   }
+  },
+  {
+   "nom": "Autre logiciel : colonnes décrites dans la configuration",
+   "entrees": {
+    "export.csv": "Numero,Client,Genre\n7,CLIENT FICTIF,Oui\n",
+    "cfg.json": {
+     "source": {
+      "code": "Numero",
+      "nom": "Client",
+      "particulier": "Genre"
+     }
+    }
+   },
+   "commandes": [
+    [
+     "scripts/evoliz.py",
+     "essai",
+     "."
+    ],
+    [
+     "scripts/evoliz.py",
+     "clients",
+     "modele-clients-essai.xlsx",
+     "export.csv",
+     "-o",
+     "sortie.xlsx",
+     "--config",
+     "cfg.json"
+    ]
+   ],
+   "attendu": {
+    "code": 0,
+    "fichiers": {
+     "sortie.xlsx": {
+      "type": "zip",
+      "membres": {
+       "xl/worksheets/sheet1.xml": {
+        "contient": [
+         "CLIENT FICTIF"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "nom": "Professionnel sans SIRET, SIRET à zéro : signalés",
+   "entrees": {
+    "export.csv": "CodeTiers;Nom;Particulier;Adresse1;Adresse2;CodePostal;Ville;CodePays;SIRET;Tel1;Email\nC1;SANS SIRET;0;1 rue Fictive;;31000;VILLE;FR;;;\nC2;ZEROS;0;1 rue Fictive;;31000;VILLE;FR;00000000000000;;\n"
+   },
+   "commandes": [
+    [
+     "scripts/evoliz.py",
+     "essai",
+     "."
+    ],
+    [
+     "scripts/evoliz.py",
+     "clients",
+     "modele-clients-essai.xlsx",
+     "export.csv",
+     "-o",
+     "sortie.xlsx"
+    ]
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "C1 SANS SIRET : professionnel sans SIRET",
+     "C2 ZEROS : professionnel sans SIRET"
+    ]
+   }
+  },
+  {
+   "nom": "SIRET abîmé par Excel : laissé vide, jamais inventé",
+   "entrees": {
+    "export.csv": "CodeTiers;Nom;Particulier;Adresse1;Adresse2;CodePostal;Ville;CodePays;SIRET;Tel1;Email\nC1;ABIME;0;1 rue Fictive;;31000;VILLE;FR;1,23457E+13;;\n"
+   },
+   "commandes": [
+    [
+     "scripts/evoliz.py",
+     "essai",
+     "."
+    ],
+    [
+     "scripts/evoliz.py",
+     "clients",
+     "modele-clients-essai.xlsx",
+     "export.csv",
+     "-o",
+     "sortie.xlsx"
+    ]
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "SIRET inexploitable « 1,23457E+13 »"
+    ]
+   }
+  },
+  {
+   "nom": "Même SIRET sous deux codes : signalé",
+   "entrees": {
+    "export.csv": "CodeTiers;Nom;Particulier;Adresse1;Adresse2;CodePostal;Ville;CodePays;SIRET;Tel1;Email\nC1;UN;0;1 rue Fictive;;31000;VILLE;FR;12345678200010;;\nC2;DEUX;0;1 rue Fictive;;31000;VILLE;FR;12345678200010;;\n"
+   },
+   "commandes": [
+    [
+     "scripts/evoliz.py",
+     "essai",
+     "."
+    ],
+    [
+     "scripts/evoliz.py",
+     "clients",
+     "modele-clients-essai.xlsx",
+     "export.csv",
+     "-o",
+     "sortie.xlsx"
+    ]
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "présent sous plusieurs codes : C1, C2"
+    ]
+   }
+  },
+  {
+   "nom": "Unité inconnue : signalée",
+   "entrees": {
+    "export.csv": "CodeArticle;Libelle1;BlocNote;Mesure;FamilleTVA;FamilleComptableArt;PVHT;PANet\nA1;Objet;;XYZ;NORMA;MARCH;10;5\n"
+   },
+   "commandes": [
+    [
+     "scripts/evoliz.py",
+     "essai",
+     "."
+    ],
+    [
+     "scripts/evoliz.py",
+     "articles",
+     "modele-articles-essai.xlsx",
+     "export.csv",
+     "-o",
+     "sortie.xlsx"
+    ]
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "unité « XYZ » inconnue"
+    ]
+   }
+  },
+  {
+   "nom": "Export sans les bonnes colonnes : refusé",
+   "entrees": {
+    "export.csv": "a;b\n1;2\n"
+   },
+   "commandes": [
+    [
+     "scripts/evoliz.py",
+     "essai",
+     "."
+    ],
+    [
+     "scripts/evoliz.py",
+     "clients",
+     "modele-clients-essai.xlsx",
+     "export.csv",
+     "-o",
+     "sortie.xlsx"
+    ]
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "sans les colonnes"
+    ]
+   }
+  },
+  {
+   "nom": "Modèle illisible refusé",
+   "entrees": {
+    "modele.xlsx": "pas un classeur",
+    "export.csv": "CodeTiers;Nom;Particulier;Adresse1;Adresse2;CodePostal;Ville;CodePays;SIRET;Tel1;Email\nC1;X;0;1 rue Fictive;;31000;VILLE;FR;;;\n"
+   },
+   "commande": [
+    "scripts/evoliz.py",
+    "clients",
+    "modele.xlsx",
+    "export.csv",
+    "-o",
+    "sortie.xlsx"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "modèle modele.xlsx illisible"
+    ]
+   }
+  }
+ ]
+}

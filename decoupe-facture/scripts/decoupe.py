@@ -9,14 +9,20 @@ Découpe des scans contenant plusieurs pièces : un PDF d'une page par pièce, p
          "angle": 0, "masques": [[x0, y0, x1, y1]], "couleur": false,
          "date": "2026-01-15", "nature": "Facture", "fournisseur": "Exemple", "montant": "42,50"}]
    angle : degrés à appliquer (positif = sens inverse des aiguilles d'une montre).
-   montant : null s'il est illisible.
+   montant : null s'il est illisible ; négatif pour un avoir.
 3) Produire :
        python3 decoupe.py decouper pieces.json -o sortie
+4) Contrôler le lot : une page A4 par PDF, aucune page blanche, bon nombre de pièces :
+       python3 decoupe.py controler sortie --pieces 5
+
+Code retour : 0 = OK, 1 = erreur ou lot à revoir.
 
 Aucun caractère n'est ajouté ni redessiné : seules des opérations d'image sont appliquées.
 """
-import argparse, json, math, os, re, subprocess, sys, tempfile, unicodedata, zipfile
+import argparse, json, math, os, re, sys, unicodedata, zipfile
+from datetime import datetime
 
+import pypdfium2 as pdfium
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 A4 = (2480, 3508)          # A4 portrait à 300 dpi
@@ -31,17 +37,18 @@ def rendre(entrees, sortie, dpi):
         if len(entrees) > 1:
             base = f"{i:02d}_{base}"
         if f.lower().endswith(".pdf"):
-            with tempfile.TemporaryDirectory() as tmp:
-                subprocess.run(["pdftoppm", "-r", str(dpi), "-png", os.path.abspath(f),
-                                os.path.join(tmp, "p")], check=True)
-                for n, nom in enumerate(sorted(os.listdir(tmp)), 1):
-                    cible = os.path.join(sortie, f"{base}_p{n}.png")
-                    Image.open(os.path.join(tmp, nom)).save(cible)
-                    print(cible, Image.open(cible).size)
+            pdf = pdfium.PdfDocument(f)
+            for n in range(len(pdf)):
+                img = pdf[n].render(scale=dpi / 72).to_pil().convert("RGB")
+                cible = os.path.join(sortie, f"{base}_p{n + 1}.png")
+                img.save(cible)
+                print(cible, img.size)
+            pdf.close()
         else:
             cible = os.path.join(sortie, f"{base}_p1.png")
-            ImageOps.exif_transpose(Image.open(f)).convert("RGB").save(cible)
-            print(cible, Image.open(cible).size)
+            img = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
+            img.save(cible)
+            print(cible, img.size)
 
 
 def propre(texte):
@@ -49,11 +56,26 @@ def propre(texte):
     return re.sub(r"[^A-Za-z0-9,]+", "-", t).strip("-")
 
 
+def montant_nom(m):
+    """42.5, "42,50" ou "1 234,5 €" -> 42,50 ; un avoir garde son signe moins."""
+    if m in (None, ""):
+        return "MONTANT-A-VERIFIER"
+    s = "".join(str(m).split()).replace("€", "").replace("\u2212", "-").replace(",", ".")
+    try:
+        return f"{float(s):.2f}".replace(".", ",")
+    except ValueError:
+        raise ValueError(f"montant « {m} » illisible (mettre null si la pièce ne le montre pas)")
+
+
 def nom_fichier(p):
     date = p.get("date") or ""
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
-        date = "DATE-A-VERIFIER"
-    montant = propre(p["montant"]) if p.get("montant") else "MONTANT-A-VERIFIER"
+    if date:
+        try:
+            date = datetime.strptime(date, "%Y-%m-%d").strftime("%Y-%m-%d")
+        except ValueError:
+            raise ValueError(f"date « {date} » impossible (attendu AAAA-MM-JJ, ou null si illisible)")
+    date = date or "DATE-A-VERIFIER"
+    montant = montant_nom(p.get("montant"))
     nature = re.sub(r"-", "_", propre(p.get("nature") or "Piece"))
     return f"{date}_{nature}_{propre(p.get('fournisseur') or 'INCONNU')}_{montant}"
 
@@ -82,6 +104,53 @@ def traiter(p):
     return page
 
 
+def recouvrements(pieces):
+    """Paires de cadres d'une même page qui se recouvrent sans masque : une pièce
+    risque de contenir un morceau de sa voisine."""
+    alertes = []
+    for i, a in enumerate(pieces):
+        for j in range(i + 1, len(pieces)):
+            b = pieces[j]
+            if os.path.normpath(a["page"]) != os.path.normpath(b["page"]):
+                continue
+            (ax0, ay0, ax1, ay1), (bx0, by0, bx1, by1) = a["cadre"], b["cadre"]
+            commun = max(0, min(ax1, bx1) - max(ax0, bx0)) * max(0, min(ay1, by1) - max(ay0, by0))
+            plus_petit = min((ax1 - ax0) * (ay1 - ay0), (bx1 - bx0) * (by1 - by0))
+            if commun > 0.02 * plus_petit and not (a.get("masques") or b.get("masques")):
+                alertes.append(f"ATTENTION : les cadres des pièces {i + 1} et {j + 1} se recouvrent, vérifier ou ajouter un masque.")
+    return alertes
+
+
+def controler(dossier, attendu):
+    """Relit les PDF produits : une page A4 par pièce, non blanche, et le bon nombre."""
+    if not os.path.isdir(dossier):
+        sys.exit(f"Erreur : dossier {dossier} introuvable.")
+    noms = sorted(n for n in os.listdir(dossier) if n.lower().endswith(".pdf"))
+    defauts = [] if noms else ["aucun PDF dans ce dossier"]
+    if attendu is not None and len(noms) != attendu:
+        defauts.append(f"{len(noms)} PDF pour {attendu} pièce(s) repérée(s)")
+    for n in noms:
+        try:
+            pdf = pdfium.PdfDocument(os.path.join(dossier, n))
+        except pdfium.PdfiumError:
+            defauts.append(f"{n} : PDF illisible")
+            continue
+        if len(pdf) != 1:
+            defauts.append(f"{n} : {len(pdf)} pages, une seule attendue")
+        l, h = pdf[0].get_size()
+        if abs(l - 595) > 3 or abs(h - 842) > 3:
+            defauts.append(f"{n} : page de {l:.0f} x {h:.0f} points, A4 portrait attendu")
+        gris = pdf[0].render(scale=0.5).to_pil().convert("L")
+        if sum(gris.histogram()[:200]) < 0.0005 * gris.width * gris.height:
+            defauts.append(f"{n} : page presque blanche")
+        pdf.close()
+    for d in defauts:
+        print("A REVOIR :", d)
+    if defauts:
+        sys.exit(1)
+    print(f"Lot correct : {len(noms)} PDF, une page A4 chacun, aucune page blanche.")
+
+
 def planche(vignettes, chemin):
     col, w, h = 4, 440, 660
     p = Image.new("RGB", (col * w, math.ceil(len(vignettes) / col) * h), "#888888")
@@ -94,10 +163,16 @@ def planche(vignettes, chemin):
 
 
 def decouper(fichier, sortie):
-    with open(fichier, encoding="utf-8") as f:
-        pieces = json.load(f)
-    if not pieces:
+    try:
+        with open(fichier, encoding="utf-8") as f:
+            pieces = json.load(f)
+    except (OSError, ValueError) as ex:
+        sys.exit(f"Erreur : {fichier} illisible ({ex}).")
+    if not isinstance(pieces, list) or not pieces:
         sys.exit("Erreur : aucune pièce décrite.")
+    for i, p in enumerate(pieces, 1):
+        if not isinstance(p, dict) or not p.get("page") or len(p.get("cadre") or []) != 4:
+            sys.exit(f"Erreur sur la pièce {i} : « page » et « cadre » [x0, y0, x1, y1] sont obligatoires.")
     if os.path.isdir(sortie) and os.listdir(sortie):
         sys.exit(f"Erreur : {sortie} n'est pas vide, choisir un dossier neuf.")
     # tout est préparé avant d'écrire : une pièce en erreur ne laisse pas un lot incomplet
@@ -125,6 +200,8 @@ def decouper(fichier, sortie):
     for base, n in vus.items():
         if n > 1:
             print(f"ATTENTION : {n} pièces nommées {base}, vérifier qu'il ne s'agit pas d'un doublon.")
+    for alerte in recouvrements(pieces):
+        print(alerte)
     if any("A-VERIFIER" in n for n in noms):
         print("ATTENTION : date ou montant à vérifier sur au moins une pièce.")
     utilisees = {os.path.normpath(p["page"]) for p in pieces}
@@ -141,8 +218,17 @@ def main():
     r = sp.add_parser("rendre"); r.add_argument("entrees", nargs="+"); r.add_argument("-o", default="pages")
     r.add_argument("--dpi", type=int, default=200)
     c = sp.add_parser("decouper"); c.add_argument("pieces"); c.add_argument("-o", default="sortie")
+    v = sp.add_parser("controler"); v.add_argument("dossier"); v.add_argument("--pieces", type=int)
     a = ap.parse_args()
-    rendre(a.entrees, a.o, a.dpi) if a.cmd == "rendre" else decouper(a.pieces, a.o)
+    if a.cmd == "rendre":
+        try:
+            rendre(a.entrees, a.o, a.dpi)
+        except (OSError, pdfium.PdfiumError) as ex:
+            sys.exit(f"Erreur : fichier illisible ({ex}).")
+    elif a.cmd == "controler":
+        controler(a.dossier, a.pieces)
+    else:
+        decouper(a.pieces, a.o)
 
 
 if __name__ == "__main__":

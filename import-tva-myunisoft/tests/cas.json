@@ -1,0 +1,262 @@
+{
+ "cas": [
+  {
+   "nom": "Trois mois à la suite, crédit reporté",
+   "entrees": {
+    "01.pdf": {
+     "fichier": "ca3-janvier-pdf.txt"
+    },
+    "02.pdf": {
+     "fichier": "ca3-fevrier-pdf.txt"
+    },
+    "03.pdf": {
+     "fichier": "ca3-mars-pdf.txt"
+    }
+   },
+   "commande": [
+    "scripts/ca3_vers_myunisoft.py",
+    "01.pdf",
+    "02.pdf",
+    "03.pdf",
+    "--dossier",
+    "000123",
+    "-o",
+    "tva.xlsx"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "0 erreur(s), 0 alerte(s)",
+     "crédit 300",
+     "TVA due 600",
+     "11 ligne(s) écrite(s)"
+    ],
+    "fichiers": {
+     "tva.xlsx": {
+      "type": "zip",
+      "membres": {
+       "xl/worksheets/sheet1.xml": {
+        "contient": [
+         "000123",
+         "202602",
+         "12000"
+        ]
+       }
+      }
+     },
+     "tva_controle.txt": {
+      "contient": [
+       "3 déclaration(s)"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Liste des déclarations avant import",
+   "entrees": {
+    "01.pdf": {
+     "fichier": "ca3-janvier-pdf.txt"
+    },
+    "02.pdf": {
+     "fichier": "ca3-fevrier-pdf.txt"
+    },
+    "03.pdf": {
+     "fichier": "ca3-mars-pdf.txt"
+    }
+   },
+   "commande": [
+    "scripts/ca3_vers_myunisoft.py",
+    "01.pdf",
+    "02.pdf",
+    "--lister"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "01.pdf | EXEMPLE SARL | SIREN 123456789 | 202601"
+    ]
+   }
+  },
+  {
+   "nom": "Numéro de dossier donné par SIREN",
+   "entrees": {
+    "01.pdf": {
+     "fichier": "ca3-janvier-pdf.txt"
+    },
+    "02.pdf": {
+     "fichier": "ca3-fevrier-pdf.txt"
+    },
+    "03.pdf": {
+     "fichier": "ca3-mars-pdf.txt"
+    }
+   },
+   "commande": [
+    "scripts/ca3_vers_myunisoft.py",
+    "01.pdf",
+    "--dossiers",
+    "123456789=000456",
+    "-o",
+    "tva.xlsx"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "NODOSSIER 000456"
+    ]
+   }
+  },
+  {
+   "nom": "Taxe différente de base x taux : refusé",
+   "entrees": {
+    "04.pdf": {
+     "fichier": "ca3-taxe-fausse-pdf.txt"
+    }
+   },
+   "commande": [
+    "scripts/ca3_vers_myunisoft.py",
+    "04.pdf",
+    "--dossier",
+    "000123",
+    "-o",
+    "tva.xlsx"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "base 5000 x 20.00% = 1000",
+     "NON produit"
+    ]
+   }
+  },
+  {
+   "nom": "Crédit non reporté : refusé",
+   "entrees": {
+    "01.pdf": {
+     "fichier": "ca3-janvier-pdf.txt"
+    },
+    "02.pdf": {
+     "fichier": "ca3-report-oublie-pdf.txt"
+    }
+   },
+   "commande": [
+    "scripts/ca3_vers_myunisoft.py",
+    "01.pdf",
+    "02.pdf",
+    "--dossier",
+    "000123",
+    "-o",
+    "tva.xlsx"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "Report de crédit ligne 22 = 0"
+    ]
+   }
+  },
+  {
+   "nom": "Mois manquant : signalé",
+   "entrees": {
+    "01.pdf": {
+     "fichier": "ca3-janvier-pdf.txt"
+    },
+    "02.pdf": {
+     "fichier": "ca3-fevrier-pdf.txt"
+    },
+    "03.pdf": {
+     "fichier": "ca3-mars-pdf.txt"
+    }
+   },
+   "commande": [
+    "scripts/ca3_vers_myunisoft.py",
+    "01.pdf",
+    "03.pdf",
+    "--dossier",
+    "000123",
+    "-o",
+    "tva.xlsx"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "Mois manquant entre 202601 et 202603"
+    ]
+   }
+  },
+  {
+   "nom": "Même déclaration deux fois : refusée",
+   "entrees": {
+    "a.pdf": {
+     "fichier": "ca3-mars-pdf.txt"
+    },
+    "b.pdf": {
+     "fichier": "ca3-mars-pdf.txt"
+    }
+   },
+   "commande": [
+    "scripts/ca3_vers_myunisoft.py",
+    "a.pdf",
+    "b.pdf",
+    "--dossier",
+    "000123",
+    "-o",
+    "tva.xlsx"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "Doublon"
+    ]
+   }
+  },
+  {
+   "nom": "Numéro de dossier oublié : demandé",
+   "entrees": {
+    "01.pdf": {
+     "fichier": "ca3-janvier-pdf.txt"
+    },
+    "02.pdf": {
+     "fichier": "ca3-fevrier-pdf.txt"
+    },
+    "03.pdf": {
+     "fichier": "ca3-mars-pdf.txt"
+    }
+   },
+   "commande": [
+    "scripts/ca3_vers_myunisoft.py",
+    "01.pdf",
+    "-o",
+    "tva.xlsx"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "NODOSSIER inconnu pour SIREN 123456789"
+    ]
+   }
+  },
+  {
+   "nom": "Autre document refusé",
+   "entrees": {
+    "f.pdf": {
+     "fichier": "autre-document-pdf.txt"
+    }
+   },
+   "commande": [
+    "scripts/ca3_vers_myunisoft.py",
+    "f.pdf",
+    "--dossier",
+    "000123",
+    "-o",
+    "tva.xlsx"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "ne ressemble pas à une CA3"
+    ]
+   }
+  }
+ ]
+}

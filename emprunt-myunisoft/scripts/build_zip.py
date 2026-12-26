@@ -21,6 +21,9 @@ Contraintes de format reproduites à l'identique du modèle MyUnisoft :
 
 Usage :
     python3 build_zip.py entree.json [-o sortie.zip]
+
+Code retour : 0 = contrôles bons ; 2 = ZIP produit mais à vérifier ;
+1 = donnée inutilisable, aucun ZIP produit.
 """
 
 import argparse
@@ -28,6 +31,7 @@ import json
 import sys
 import unicodedata
 import zipfile
+from datetime import datetime
 from pathlib import Path
 
 # --- En-têtes EXACTS attendus par MyUnisoft (ne pas modifier) -----------------
@@ -51,19 +55,45 @@ class _CP850ZipInfo(zipfile.ZipInfo):
         return self.filename.encode("cp850", errors="replace"), self.flag_bits & ~0x800
 
 
+class DonneeInvalide(Exception):
+    """Donnée d'entrée inutilisable : le ZIP n'est pas produit."""
+
+
+# Caractères absents du latin-1, remplacés par leur équivalent plutôt que par « ? »
+EQUIVALENTS = str.maketrans({"\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-",
+                             "\u2014": "-", "\u2026": "...", "\u0153": "oe", "\u0152": "OE", "\u20ac": "EUR",
+                             "\u202f": " ", "\u00a0": " "})
+
+
+def nombre(v, champ):
+    """Nombre du JSON (12.5, "12,5", "1 234,56") -> float. Vide -> 0."""
+    if v in (None, ""):
+        return 0.0
+    if isinstance(v, str):
+        v = "".join(v.split()).replace("\u202f", "").replace("€", "").replace(",", ".")
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        raise DonneeInvalide(f"{champ} : montant illisible « {v} ».")
+
+
+def date_fr(v, champ):
+    """Date au format JJ/MM/AAAA, ou AAAA-MM-JJ qui est convertie."""
+    for fmt in ("%d/%m/%Y", "%Y-%m-%d", "%d-%m-%Y", "%d.%m.%Y"):
+        try:
+            return datetime.strptime(str(v).strip(), fmt)
+        except ValueError:
+            continue
+    raise DonneeInvalide(f"{champ} : date illisible « {v} » (attendu JJ/MM/AAAA).")
+
+
 # --- Formatage des nombres « à la française » ---------------------------------
 def fr_num(value, decimals=2):
     """Formate un nombre en chaîne française : virgule décimale, zéros de fin
     supprimés. Ex : 30000 -> '30000', 1.5 -> '1,5', 35.80 -> '35,8'."""
     if value is None or value == "":
         return ""
-    if isinstance(value, str):
-        v = value.strip().replace(" ", "").replace("\u202f", "").replace(",", ".")
-        try:
-            value = float(v)
-        except ValueError:
-            return value  # déjà une chaîne non numérique : on laisse tel quel
-    s = f"{float(value):.{decimals}f}"
+    s = f"{nombre(value, 'Montant'):.{decimals}f}"
     if "." in s:
         s = s.rstrip("0").rstrip(".")
     return s.replace(".", ",")
@@ -74,8 +104,8 @@ def texte(value):
     nettoie les retours à la ligne."""
     if value is None:
         return ""
-    s = str(value).replace(";", " ").replace("\r", " ").replace("\n", " ").strip()
-    return s
+    s = str(value).translate(EQUIVALENTS)
+    return s.replace(";", " ").replace("\r", " ").replace("\n", " ").strip()
 
 
 def slug_dossier(nom):
@@ -135,13 +165,67 @@ def build_echeances_csv(echeances):
     return CRLF.join(lignes) + CRLF
 
 
+# --- Lecture et mise en forme des données ------------------------------------
+def preparer(emprunts, echeances):
+    """Vérifie que chaque donnée est lisible, met les dates en JJ/MM/AAAA et classe
+    les échéances par emprunt puis par date. Lève DonneeInvalide sinon."""
+    if not isinstance(emprunts, list) or not emprunts:
+        raise DonneeInvalide("aucun emprunt dans le JSON (clé « emprunts »).")
+    if not isinstance(echeances, list) or not echeances:
+        raise DonneeInvalide("aucune échéance dans le JSON (clé « echeances »).")
+    vus = set()
+    for i, e in enumerate(emprunts, 1):
+        nom = f"Emprunt {i}"
+        manque = [c for c in ("num", "compte_capital", "compte_interet", "montant", "date_souscription", "echeance1")
+                  if e.get(c) in (None, "")]
+        if manque:
+            raise DonneeInvalide(f"{nom} : il manque {', '.join(manque)}.")
+        e["num"] = int(nombre(e["num"], f"{nom}, num"))
+        if e["num"] in vus:
+            raise DonneeInvalide(f"deux emprunts portent le n°{e['num']}.")
+        vus.add(e["num"])
+        for c in ("montant", "taux", "duree", "assurance_mt_tx"):
+            nombre(e.get(c), f"{nom}, {c}")
+        if e.get("duree") not in (None, ""):
+            e["duree"] = int(nombre(e["duree"], f"{nom}, duree"))
+        for c in ("date_souscription", "echeance1"):
+            e[c] = date_fr(e[c], f"{nom}, {c}").strftime("%d/%m/%Y")
+    for i, ec in enumerate(echeances, 1):
+        nom = f"Échéance {i}"
+        if ec.get("num") in (None, "") or ec.get("rbt_capital") in (None, ""):
+            raise DonneeInvalide(f"{nom} : il manque num ou rbt_capital (mettre 0 pour un différé).")
+        ec["num"] = int(nombre(ec["num"], f"{nom}, num"))
+        for c in ("rbt_capital", "montant_int", "montant_ass"):
+            nombre(ec.get(c), f"{nom}, {c}")
+        d = date_fr(ec.get("date"), f"{nom}, date")
+        ec["date"], ec["_date"] = d.strftime("%d/%m/%Y"), d
+    echeances.sort(key=lambda x: (x["num"], x["_date"]))
+
+
 # --- Contrôles de cohérence ---------------------------------------------------
-def _to_float(v):
-    if v in (None, ""):
-        return 0.0
-    if isinstance(v, str):
-        v = v.replace(" ", "").replace(",", ".")
-    return float(v)
+PERIODES = {"mois": 12, "trim": 4, "seme": 2, "anné": 1, "anne": 1}
+
+
+def controle_lignes(e, ech):
+    """Points à vérifier ligne par ligne : signe, date en double, intérêts éloignés
+    du calcul (capital restant dû x taux / période), signe d'une valeur mal lue."""
+    points = []
+    dates = [x["date"] for x in ech]
+    for d in sorted({d for d in dates if dates.count(d) > 1}):
+        points.append(f"deux échéances au {d}")
+    par_an = PERIODES.get(str(e.get("type_remboursement") or "Mois").lower()[:4])
+    taux, restant = nombre(e.get("taux"), "taux"), nombre(e["montant"], "montant")
+    for i, x in enumerate(ech):
+        cap, inte = nombre(x["rbt_capital"], "capital"), nombre(x.get("montant_int"), "intérêts")
+        if cap < 0 or inte < 0:
+            points.append(f"montant négatif au {x['date']}")
+        # La 1re échéance porte souvent des intérêts intercalaires : non comparée
+        if i and par_an and taux:
+            prevu = restant * taux / 100 / par_an
+            if abs(inte - prevu) > max(1.0, 0.1 * prevu):
+                points.append(f"intérêts du {x['date']} : {inte:.2f} lus, environ {prevu:.2f} attendus")
+        restant -= cap
+    return points
 
 
 def controles(emprunts, echeances):
@@ -160,10 +244,10 @@ def controles(emprunts, echeances):
         num = int(e["num"])
         motif = e.get("motif", "")
         ech = [ec for ec in echeances if int(ec["num"]) == num]
-        montant = _to_float(e.get("montant"))
-        somme_cap = sum(_to_float(ec.get("rbt_capital")) for ec in ech)
-        somme_int = sum(_to_float(ec.get("montant_int")) for ec in ech)
-        somme_ass = sum(_to_float(ec.get("montant_ass")) for ec in ech)
+        montant = nombre(e.get("montant"), "montant")
+        somme_cap = sum(nombre(ec.get("rbt_capital"), "capital") for ec in ech)
+        somme_int = sum(nombre(ec.get("montant_int"), "intérêts") for ec in ech)
+        somme_ass = sum(nombre(ec.get("montant_ass"), "assurance") for ec in ech)
         nb = len(ech)
         duree = e.get("duree")
 
@@ -185,6 +269,7 @@ def controles(emprunts, echeances):
 
         if duree not in (None, "") and e.get("type_remboursement", "Mois").lower().startswith("mois"):
             if int(duree) != nb:
+                ok = False
                 rapport.append(f"    -> [ALERTE] Durée déclarée ({duree}) ≠ nb d'échéances ({nb}).")
             else:
                 rapport.append(f"    -> Durée cohérente avec le nombre d'échéances.")
@@ -194,7 +279,16 @@ def controles(emprunts, echeances):
             premiere = ech[0].get("date", "")
             attendue = e.get("echeance1", "")
             if attendue and premiere and premiere != attendue:
+                ok = False
                 rapport.append(f"    -> [ALERTE] 1re échéance ({premiere}) ≠ Echeance1 déclarée ({attendue}).")
+
+        points = controle_lignes(e, ech)
+        for p in points[:10]:
+            rapport.append(f"    -> [ALERTE] {p}.")
+        if len(points) > 10:
+            rapport.append(f"    -> [ALERTE] et {len(points) - 10} autre(s) ligne(s) à relire.")
+        if points:
+            ok = False
 
         if montant <= 0:
             ok = False
@@ -211,15 +305,18 @@ def main():
     ap.add_argument("-o", "--output", help="Chemin du ZIP de sortie.")
     args = ap.parse_args()
 
-    data = json.loads(Path(args.json).read_text(encoding="utf-8"))
+    try:
+        data = json.loads(Path(args.json).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as ex:
+        sys.exit(f"ERREUR : fichier JSON illisible ({ex}).")
     nom_dossier = slug_dossier(data.get("nom_dossier", "Dossier"))
     emprunts = data.get("emprunts", [])
     echeances = data.get("echeances", [])
 
-    if not emprunts:
-        sys.exit("ERREUR : aucun emprunt dans le JSON (clé 'emprunts').")
-    if not echeances:
-        sys.exit("ERREUR : aucune échéance dans le JSON (clé 'echeances').")
+    try:
+        preparer(emprunts, echeances)
+    except DonneeInvalide as ex:
+        sys.exit(f"ERREUR : {ex} Aucun ZIP produit.")
 
     csv_emprunts = build_emprunts_csv(emprunts)
     csv_echeances = build_echeances_csv(echeances)
@@ -259,7 +356,7 @@ def main():
         print("  STATUT : ⚠ Anomalies détectées — vérifier avant import (voir ci-dessus).")
     print("=" * 64)
 
-    # code retour : 0 si OK, 2 si anomalies (le ZIP est généré dans tous les cas)
+    # code retour : 0 si OK, 2 si points à vérifier (le ZIP est généré)
     sys.exit(0 if ok else 2)
 
 

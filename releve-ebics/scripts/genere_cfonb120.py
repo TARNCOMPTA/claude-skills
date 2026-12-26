@@ -4,7 +4,7 @@
 genere_cfonb120.py — Génère un relevé de compte au format CFONB 120 caractères
 (« fichier EBICS ») à partir d'un JSON d'opérations extraites d'un relevé bancaire.
 
-Votre Cabinet — usage :
+Usage :
     python3 genere_cfonb120.py operations.json [-o sortie.txt]
                                [--fin-ligne crlf|lf|aucun]
                                [--qualifiant LIB|aucun]
@@ -47,7 +47,7 @@ import re
 import sys
 import unicodedata
 from datetime import datetime, date
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 LG = 120  # longueur fixe des enregistrements (norme CFONB juillet 2004)
 
@@ -67,19 +67,20 @@ CIB_DEFAUT = "91"
 def detecte_cib(libelle, credit):
     """Choisit un code opération interbancaire plausible d'après le libellé.
     Zone informative pour l'import comptable : un code plausible suffit."""
-    l = " " + libelle.upper() + " "
+    l = libelle.upper()
     def a(*mots):
-        return any(m in l for m in mots)
+        # Mots entiers : sinon ENVIRONNEMENT passe pour un VIR et BORDEAUX pour un BOR
+        return any(re.search(r"(?<![A-Z0-9])%sS?(?![A-Z0-9])" % re.escape(m.strip()), l) for m in mots)
     if a("VIR INST", "VIREMENT INST"):
         return "C2" if credit else "C1"
-    if a("VIR", "VIREMENT"):
+    if a("VIR", "VIRT", "VRT", "VIRSEPA", "VIREMENT"):
         return "05" if credit else "06"
-    if a("PRLV", "PRELEVEMENT", "PRELEV"):
+    if a("PRLV", "PRLVT", "PRELEVEMENT", "PRELEV", "PRELEVT"):
         return "09" if credit else "B1"   # B1 = prélèvement SEPA domicilié (débité)
-    if a("REMISE CHQ", "REMISE CHEQUE", "REM CHQ", "REMISE DE CHEQUE"):
-        return "02"
     if a("CHEQUE IMPAYE", "CHQ IMPAYE"):
         return "03"
+    if a("REMISE CHQ", "REMISE CHEQUE", "REM CHQ", "REMISE DE CHEQUE"):
+        return "02"
     if a("CHEQUE", "CHQ", " CHE "):
         return "02" if credit else "01"
     if a("RETRAIT", " DAB ", " GAB "):
@@ -88,11 +89,11 @@ def detecte_cib(libelle, credit):
         return "04"
     if a("CARTE", " CB ", "FACT CB", "PAIEMENT CB"):
         return "11" if credit else "28"
-    if a("AGIOS", "INTERETS DEBITEURS"):
+    if a("AGIOS", "AGIO", "INTERETS DEBITEURS", "INTERET DEBITEUR"):
         return "61"
     if a("FRAIS", "COTISATION", "COMMISSION", "ABONNEMENT", "TENUE DE COMPTE"):
         return "62" if not credit else CIB_DEFAUT
-    if a("LCR", "BOR", " EFFET"):
+    if a("LCR", "BOR", "EFFET"):
         return "07"
     return CIB_DEFAUT
 
@@ -141,8 +142,15 @@ def jjmmaa(d):
 
 
 def en_centimes(m):
-    """Montant signé -> centimes (int), sans erreur d'arrondi binaire."""
-    d = m if isinstance(m, Decimal) else Decimal(str(m))
+    """Montant signé -> centimes (int), sans erreur d'arrondi binaire.
+    Accepte aussi l'écriture française : "1 234,56"."""
+    s = "".join(str(m).split()).replace("\u202f", "").replace("€", "").replace("\u2212", "-").replace(",", ".")
+    try:
+        d = Decimal(s)
+        if not d.is_finite():
+            raise InvalidOperation
+    except InvalidOperation:
+        echoue("montant illisible : « %s »" % m)
     return int((d * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
 
@@ -176,6 +184,9 @@ def coordonnees(compte):
     if iban:
         if not (iban.startswith("FR") and len(iban) == 27):
             echoue("IBAN français attendu (FR + 25 caractères), reçu : %s" % iban)
+        chiffres = "".join(str(int(c, 36)) for c in iban[4:] + iban[:4]) if iban.isalnum() else "0"
+        if int(chiffres) % 97 != 1:
+            echoue("clé de l'IBAN fausse : %s. Un caractère a été mal lu, vérifier sur le relevé." % iban)
         banque = banque or iban[4:9]
         guichet = guichet or iban[9:14]
         numero = numero or iban[14:25]
@@ -218,6 +229,9 @@ def genere_releve(rel, qualifiant, controle_dates):
     for cle in ("compte", "solde_initial", "solde_final", "operations"):
         if cle not in rel:
             echoue("clé « %s » absente du JSON" % cle)
+    for cle in ("solde_initial", "solde_final"):
+        if "date" not in rel[cle] or "montant" not in rel[cle]:
+            echoue("« %s » doit contenir une date et un montant" % cle)
     banque, guichet, numero = coordonnees(rel["compte"])
     devise = zone_an(rel["compte"].get("devise", "EUR"), 3)
 
@@ -304,16 +318,29 @@ def main():
                    help="ne pas exiger que chaque opération soit dans la période du relevé")
     args = p.parse_args()
 
-    with open(args.json_entree, encoding="utf-8") as f:
-        donnees = json.load(f, parse_float=Decimal)
+    try:
+        with open(args.json_entree, encoding="utf-8") as f:
+            donnees = json.load(f, parse_float=Decimal)
+    except (OSError, ValueError) as ex:
+        echoue("fichier JSON illisible (%s)" % ex)
+    if not isinstance(donnees, dict):
+        echoue("le JSON doit décrire un relevé, ou {\"releves\": [...]}")
 
     qualifiant = "" if args.qualifiant.lower() == "aucun" else args.qualifiant
     releves = donnees["releves"] if "releves" in donnees else [donnees]
 
+    if not releves:
+        echoue("aucun relevé dans le JSON")
     lignes, resumes = [], []
     for rel in releves:
         l, r = genere_releve(rel, qualifiant, not args.sans_controle_dates)
         lignes += l
+        # Mois qui se suivent sur un même compte : le nouveau solde devient l'ancien
+        for p0 in resumes:
+            if (p0["banque"], p0["guichet"], p0["numero"]) == (r["banque"], r["guichet"], r["numero"]) \
+                    and p0["au"] == r["du"] and p0["sf"] != r["si"]:
+                echoue("les relevés ne se suivent pas : nouveau solde %.2f au %s, puis ancien solde %.2f"
+                       % (p0["sf"], p0["au"].strftime("%d/%m/%Y"), r["si"]))
         resumes.append(r)
 
     r0 = resumes[0]

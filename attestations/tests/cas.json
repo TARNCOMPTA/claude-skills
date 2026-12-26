@@ -1,84 +1,469 @@
 {
-  "cas": [
-    {
-      "nom": "Attestation de chiffre d'affaires",
-      "entrees": {
-        "config.json": {
-          "beneficiaire": {
-            "nom": "EXEMPLE SARL",
-            "adresse": "1 rue de l'Exemple, 00000 VILLE"
-          },
-          "objet": "Je soussigné atteste que le chiffre d'affaires hors taxes de l'exercice 2025 s'élève à 125 000 €.",
-          "sections": [
-            {
-              "titre": "Chiffre d'affaires de l'exercice 2025",
-              "type": "rows",
-              "lignes": [
-                {
-                  "libelle": "Prestations de services",
-                  "valeur": "125 000 €"
-                }
-              ]
-            }
-          ],
-          "fait_a": "Ville",
-          "fait_le": "2026-01-15"
+ "cas": [
+  {
+   "nom": "Attestation de chiffre d'affaires",
+   "entrees": {
+    "config.json": {
+     "beneficiaire": {
+      "nom": "EXEMPLE SARL",
+      "adresse": "1 rue de l'Exemple, 00000 VILLE"
+     },
+     "objet": "Je soussigné atteste que le chiffre d'affaires hors taxes de l'exercice 2025 s'élève à 125 000 €.",
+     "sections": [
+      {
+       "titre": "Chiffre d'affaires de l'exercice 2025",
+       "type": "rows",
+       "lignes": [
+        {
+         "libelle": "Prestations de services",
+         "valeur": "125 000 €"
         }
-      },
-      "commande": [
-        "scripts/generate_attestation.py",
-        "config.json",
-        "attestation.pdf"
-      ],
-      "attendu": {
-        "code": 0,
-        "fichiers": {
-          "attestation.pdf": {
-            "type": "pdf",
-            "contient": [
-              "EXEMPLE SARL",
-              "125 000",
-              "15 janvier 2026"
-            ]
-          }
-        }
+       ]
       }
-    },
-    {
-      "nom": "Appel sans fichier de sortie refusé",
-      "entrees": {
-        "config.json": {
-          "beneficiaire": {
-            "nom": "EXEMPLE SARL",
-            "adresse": "1 rue de l'Exemple, 00000 VILLE"
-          },
-          "objet": "Je soussigné atteste que le chiffre d'affaires hors taxes de l'exercice 2025 s'élève à 125 000 €.",
-          "sections": [
-            {
-              "titre": "Chiffre d'affaires de l'exercice 2025",
-              "type": "rows",
-              "lignes": [
-                {
-                  "libelle": "Prestations de services",
-                  "valeur": "125 000 €"
-                }
-              ]
-            }
-          ],
-          "fait_a": "Ville",
-          "fait_le": "2026-01-15"
-        }
-      },
-      "commande": [
-        "scripts/generate_attestation.py",
-        "config.json"
-      ],
-      "attendu": {
-        "code": 1,
-        "affiche": [
-          "Usage"
-        ]
-      }
+     ],
+     "fait_a": "Ville",
+     "fait_le": "2026-01-15"
     }
-  ]
+   },
+   "commande": [
+    "scripts/generate_attestation.py",
+    "config.json",
+    "attestation.pdf"
+   ],
+   "attendu": {
+    "code": 0,
+    "fichiers": {
+     "attestation.pdf": {
+      "type": "pdf",
+      "contient": [
+       "EXEMPLE SARL",
+       "125 000",
+       "15 janvier 2026"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Appel sans fichier de sortie refusé",
+   "entrees": {
+    "config.json": {
+     "beneficiaire": {
+      "nom": "EXEMPLE SARL",
+      "adresse": "1 rue de l'Exemple, 00000 VILLE"
+     },
+     "objet": "Je soussigné atteste que le chiffre d'affaires hors taxes de l'exercice 2025 s'élève à 125 000 €.",
+     "sections": [
+      {
+       "titre": "Chiffre d'affaires de l'exercice 2025",
+       "type": "rows",
+       "lignes": [
+        {
+         "libelle": "Prestations de services",
+         "valeur": "125 000 €"
+        }
+       ]
+      }
+     ],
+     "fait_a": "Ville",
+     "fait_le": "2026-01-15"
+    }
+   },
+   "commande": [
+    "scripts/generate_attestation.py",
+    "config.json"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "usage"
+    ]
+   }
+  },
+  {
+   "nom": "Tableau sur trois exercices",
+   "entrees": {
+    "config.json": {
+     "beneficiaire": {
+      "nom": "MENUISERIE EXEMPLE SARL",
+      "siren": "000 000 000",
+      "adresse": "1 rue Fictive, 00000 VILLE-EXEMPLE"
+     },
+     "objet": "La société MENUISERIE EXEMPLE SARL, dont nous tenons la comptabilité, a réalisé au cours des trois derniers exercices clos les chiffres d'affaires hors taxes détaillés ci-dessous.",
+     "sections": [
+      {
+       "titre": "Évolution du chiffre d'affaires",
+       "type": "table",
+       "entetes": [
+        "Exercice clos le",
+        "Chiffre d'affaires HT",
+        "Variation"
+       ],
+       "lignes": [
+        [
+         "31/12/2023",
+         "412 300 €",
+         "—"
+        ],
+        [
+         "31/12/2024",
+         "438 750 €",
+         "+6,4 %"
+        ],
+        [
+         "31/12/2025",
+         "465 100 €",
+         "+6,0 %"
+        ]
+       ]
+      }
+     ],
+     "mention_finale": "La présente attestation est établie à la demande de l'intéressé pour être remise à son établissement bancaire.",
+     "fait_a": "Ville-Exemple",
+     "fait_le": "2026-03-16"
+    }
+   },
+   "commande": [
+    "scripts/generate_attestation.py",
+    "config.json",
+    "attestation.pdf"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "(1 page)"
+    ],
+    "fichiers": {
+     "attestation.pdf": {
+      "type": "pdf",
+      "contient": [
+       "CHIFFRE D'AFFAIRES HT",
+       "16 mars 2026",
+       "VOTRE CABINET"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Attestation longue : deux pages, caractères spéciaux",
+   "entrees": {
+    "config.json": {
+     "beneficiaire": {
+      "nom": "M. Jean EXEMPLE-MODÈLE & Fils <SARL>",
+      "adresse": "Résidence des Cèdres fictifs, bâtiment B, 127 avenue de la Grande Invention, 00000 VILLE-TRÈS-LONGUE-SUR-RIVIÈRE"
+     },
+     "objet": "M. Jean EXEMPLE est gérant associé unique de la société.\nSa rémunération nette s'élève à 32 450 € au titre de l'exercice clos le 31 décembre 2025.",
+     "sections": [
+      {
+       "titre": "Rémunération et cotisations de l'exercice clos le 31 décembre 2025, hors avantages en nature et remboursements",
+       "type": "rows",
+       "lignes": [
+        {
+         "libelle": "Rémunération nette du gérant versée sur la période du 1er janvier au 31 décembre 2025, avant prélèvement à la source",
+         "valeur": "32 450 €"
+        },
+        {
+         "libelle": "Cotisations sociales",
+         "valeur": "14 120 €"
+        },
+        {
+         "libelle": "Dividendes",
+         "valeur": "Néant"
+        }
+       ]
+      },
+      {
+       "titre": "Détail mensuel",
+       "type": "table",
+       "entetes": [
+        "Mois",
+        "Organisme",
+        "Montant"
+       ],
+       "lignes": [
+        [
+         "janvier 2025",
+         "Urssaf",
+         "1 176,50 €"
+        ],
+        [
+         "février 2025",
+         "Urssaf",
+         "1 176,50 €"
+        ],
+        [
+         "mars 2025",
+         "Urssaf",
+         "1 176,50 €"
+        ],
+        [
+         "avril 2025",
+         "Urssaf",
+         "1 176,50 €"
+        ],
+        [
+         "mai 2025",
+         "Urssaf",
+         "1 176,50 €"
+        ],
+        [
+         "juin 2025",
+         "Urssaf",
+         "1 176,50 €"
+        ],
+        [
+         "juillet 2025",
+         "Urssaf",
+         "1 176,50 €"
+        ],
+        [
+         "août 2025",
+         "Urssaf",
+         "1 176,50 €"
+        ],
+        [
+         "septembre 2025",
+         "Urssaf",
+         "1 176,50 €"
+        ],
+        [
+         "octobre 2025",
+         "Urssaf",
+         "1 176,50 €"
+        ],
+        [
+         "novembre 2025",
+         "Urssaf",
+         "1 176,50 €"
+        ],
+        [
+         "décembre 2025",
+         "Urssaf",
+         "1 178,50 €"
+        ],
+        [
+         "Total",
+         "",
+         "14 120,00 €"
+        ]
+       ]
+      },
+      {
+       "titre": "Précisions",
+       "type": "text",
+       "contenu": "Aucun dividende n'a été distribué : l'intégralité du résultat a été mise en réserve."
+      }
+     ],
+     "fait_le": "2026-01-01"
+    }
+   },
+   "commande": [
+    "scripts/generate_attestation.py",
+    "config.json",
+    "attestation.pdf"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "(2 pages)"
+    ],
+    "fichiers": {
+     "attestation.pdf": {
+      "type": "pdf",
+      "contient": [
+       "& Fils <SARL>",
+       "décembre 2025",
+       "Néant",
+       "1er janvier 2026"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Montant laissé vide : refusé, jamais inventé",
+   "entrees": {
+    "config.json": {
+     "beneficiaire": {
+      "nom": "EXEMPLE SARL",
+      "adresse": "1 rue de l'Exemple, 00000 VILLE"
+     },
+     "objet": "Je soussigné atteste que le chiffre d'affaires hors taxes de l'exercice 2025 s'élève à 125 000 €.",
+     "sections": [
+      {
+       "titre": "Chiffre d'affaires de l'exercice 2025",
+       "type": "rows",
+       "lignes": [
+        {
+         "libelle": "Prestations de services",
+         "valeur": ""
+        }
+       ]
+      }
+     ],
+     "fait_a": "Ville",
+     "fait_le": "2026-01-15"
+    }
+   },
+   "commande": [
+    "scripts/generate_attestation.py",
+    "config.json",
+    "attestation.pdf"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "valeur manquante. Ne pas l'inventer"
+    ]
+   }
+  },
+  {
+   "nom": "Texte à compléter oublié : refusé",
+   "entrees": {
+    "config.json": {
+     "beneficiaire": {
+      "nom": "EXEMPLE SARL",
+      "adresse": "1 rue de l'Exemple, 00000 VILLE"
+     },
+     "objet": "Le chiffre d'affaires s'élève à [montant à compléter].",
+     "sections": [
+      {
+       "titre": "Chiffre d'affaires de l'exercice 2025",
+       "type": "rows",
+       "lignes": [
+        {
+         "libelle": "Prestations de services",
+         "valeur": "125 000 €"
+        }
+       ]
+      }
+     ],
+     "fait_a": "Ville",
+     "fait_le": "2026-01-15"
+    }
+   },
+   "commande": [
+    "scripts/generate_attestation.py",
+    "config.json",
+    "attestation.pdf"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "[montant à compléter]"
+    ]
+   }
+  },
+  {
+   "nom": "Bénéficiaire absent : refusé",
+   "entrees": {
+    "config.json": {
+     "objet": "Texte"
+    }
+   },
+   "commande": [
+    "scripts/generate_attestation.py",
+    "config.json",
+    "attestation.pdf"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "beneficiaire.nom est obligatoire"
+    ]
+   }
+  },
+  {
+   "nom": "Date impossible : refusée",
+   "entrees": {
+    "config.json": {
+     "beneficiaire": {
+      "nom": "EXEMPLE SARL",
+      "adresse": "1 rue de l'Exemple, 00000 VILLE"
+     },
+     "objet": "Je soussigné atteste que le chiffre d'affaires hors taxes de l'exercice 2025 s'élève à 125 000 €.",
+     "sections": [
+      {
+       "titre": "Chiffre d'affaires de l'exercice 2025",
+       "type": "rows",
+       "lignes": [
+        {
+         "libelle": "Prestations de services",
+         "valeur": "125 000 €"
+        }
+       ]
+      }
+     ],
+     "fait_a": "Ville",
+     "fait_le": "2026-02-30"
+    }
+   },
+   "commande": [
+    "scripts/generate_attestation.py",
+    "config.json",
+    "attestation.pdf"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "date « 2026-02-30 » impossible"
+    ]
+   }
+  },
+  {
+   "nom": "Ligne de tableau incomplète : refusée",
+   "entrees": {
+    "config.json": {
+     "beneficiaire": {
+      "nom": "MENUISERIE EXEMPLE SARL",
+      "siren": "000 000 000",
+      "adresse": "1 rue Fictive, 00000 VILLE-EXEMPLE"
+     },
+     "objet": "La société MENUISERIE EXEMPLE SARL, dont nous tenons la comptabilité, a réalisé au cours des trois derniers exercices clos les chiffres d'affaires hors taxes détaillés ci-dessous.",
+     "sections": [
+      {
+       "titre": "Évolution du chiffre d'affaires",
+       "type": "table",
+       "entetes": [
+        "Exercice clos le",
+        "Chiffre d'affaires HT",
+        "Variation"
+       ],
+       "lignes": [
+        [
+         "31/12/2023",
+         "412 300 €",
+         "—"
+        ],
+        [
+         "31/12/2024",
+         "438 750 €"
+        ],
+        [
+         "31/12/2025",
+         "465 100 €",
+         "+6,0 %"
+        ]
+       ]
+      }
+     ],
+     "mention_finale": "La présente attestation est établie à la demande de l'intéressé pour être remise à son établissement bancaire.",
+     "fait_a": "Ville-Exemple",
+     "fait_le": "2026-03-16"
+    }
+   },
+   "commande": [
+    "scripts/generate_attestation.py",
+    "config.json",
+    "attestation.pdf"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "autant de cellules que d'en-têtes"
+    ]
+   }
+  }
+ ]
 }

@@ -5,7 +5,8 @@ license: MIT
 metadata:
   category: Comptabilité
   tags: Evoliz, facturation, import, migration
-  version: "1.0.0"
+  version: "1.1.0"
+  exemples: "Importe ces clients dans Evoliz ; Transforme cet export d'articles pour Evoliz ; Evoliz refuse mon fichier d'import, corrige-le"
 ---
 
 # Import Evoliz
@@ -18,7 +19,8 @@ metadata:
 
 ## Procédure
 
-Prérequis : `pip install openpyxl` (LibreOffice si le modèle est en .xls).
+Bibliothèque Python : `openpyxl`, déjà présente dans Claude. Un modèle en .xls doit
+d'abord être enregistré en .xlsx (Excel ou LibreOffice), sans autre changement.
 Travailler dans un dossier distinct des fichiers reçus, avec `python3 -I`.
 
 1. `python3 -I scripts/evoliz.py entetes MODELE.xlsx` et regarder les premières
@@ -27,7 +29,13 @@ Travailler dans un dossier distinct des fichiers reçus, avec `python3 -I`.
 2. `python3 -I scripts/evoliz.py clients MODELE.xlsx export.csv -o "DOSSIER-Clients-Import-Evoliz.xlsx"`
    ou `articles` à la place de `clients`.
 3. Ouvrir le fichier et contrôler quelques lignes contre le CSV, puis livrer
-   avec le nombre de lignes et les points à vérifier.
+   avec le nombre de lignes et les points à vérifier (code retour 2, liste dans
+   `…_a_verifier.txt`).
+
+Pour essayer sans données réelles : `python3 -I scripts/evoliz.py essai DOSSIER`
+écrit deux modèles et deux exports fictifs. Ne jamais les importer dans Evoliz.
+
+Champs, colonnes attendues et exemple de `--config` : `references/colonnes.md`.
 
 ## Choix qui reviennent à l'utilisateur
 

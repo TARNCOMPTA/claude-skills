@@ -1,20 +1,26 @@
 ---
 name: attestations
 description: Génère des attestations PDF professionnelles pour votre cabinet d'expertise comptable. Utiliser ce skill chaque fois que l'utilisateur demande la production d'une attestation pour un client, quel que soit le type — attestation de chiffre d'affaires, attestation comptable, attestation d'honoraires, attestation de tenue de comptabilité, attestation de paiement de salaires/cotisations, attestation de qualité de dirigeant ou d'associé, attestation pour banque/financement, ou toute autre attestation signée par l'expert-comptable. Déclencher dès que l'utilisateur écrit "attestation", "fais-moi une attestation", "atteste le CA de", "attestation pour [client]", "attestation banque", "attestation d'honoraires", ou demande un document signé du cabinet certifiant des éléments comptables/financiers. Le livrable est un PDF élégant en charte bordeaux personnalisable (accent #8d1f4f, titre « Attestation » en Fraunces, texte Inter), avec en-tête logo, encadré bénéficiaire, sections à pastille, bloc signature et pied de page légal, prêt à être signé via JeSignExpert.
-category: Documents client
+license: MIT
+metadata:
+  category: Documents client
+  version: "2.0.0"
+  exemples: "Fais une attestation de chiffre d'affaires pour la banque de ce client ; Prépare une attestation de tenue de comptabilité ; Atteste les honoraires versés par ce client en 2025"
 ---
 
 # Skill : Attestations
 
-Génère une attestation PDF au design du cabinet (modèle de référence fourni par
-l'utilisateur) : page A4 blanche, accent **bordeaux #8d1f4f**, titre **« Attestation »**
+Génère une attestation PDF au design du cabinet : page A4 blanche, accent **bordeaux #8d1f4f**, titre **« Attestation »**
 en **Fraunces** (serif), texte en **Inter**, en-tête logo + coordonnées, encadré
 bénéficiaire à coins arrondis, intitulés de section à pastille, bloc signature avec
 cachet, et pied de page légal pleine largeur.
 
-Le rendu est produit en **HTML + WeasyPrint** (et non plus ReportLab), ce qui
-reproduit fidèlement le modèle. Les polices Fraunces/Inter et la signature sont
-embarquées dans `assets/`.
+Le PDF est dessiné avec **ReportLab**. Les polices Fraunces et Inter sont fournies
+dans `assets/fonts/`.
+
+**Première utilisation** : compléter `assets/cabinet.json` (coordonnées, signataire,
+n° d'ordre, couleur) et déposer le logo et la signature, voir `assets/LISEZMOI.md`.
+Le script prévient tant que les coordonnées d'exemple sont en place.
 
 ## Quand déclencher
 
@@ -40,7 +46,7 @@ Identifier avant de générer :
 5. **Date** : date du jour par défaut. **Lieu** : votre ville par défaut.
 
 **Ne jamais inventer de chiffres.** Si une donnée manque, la demander à l'utilisateur
-(court et précis, en prose ou via `ask_user_input_v0`). Les données clients peuvent
+(question courte et précise). Les données clients peuvent
 être récupérées via le CRM du cabinet (si disponible) ou la messagerie, si pertinent.
 
 ### Étape 2 — Préparation du JSON
@@ -66,32 +72,35 @@ Construire un fichier de config selon `references/structure_config.md`. Squelett
 
 - `objet` = corps principal (paragraphe sous « Objet de l'attestation »).
 - `sections` (optionnel) = blocs structurés complémentaires de type `rows`, `table` ou `text`.
-- Les coordonnées du cabinet (dont le **SIRET 000 000 000 00000**, en en-tête et en pied de page), le signataire, la signature et les mentions légales sont **figés dans le script** — ne pas les mettre dans le JSON.
+- Les coordonnées du cabinet et le signataire viennent de `assets/cabinet.json`, les mentions légales du script : ne pas les mettre dans le JSON de l'attestation.
 - Le document ne comporte **pas** de champ « Référence ».
 
 ### Étape 3 — Génération du PDF
 
 ```bash
-pip install weasyprint --break-system-packages   # si nécessaire
-python scripts/generate_attestation.py <config>.json /mnt/user-data/outputs/<NomClient>_Attestation_<AAAAMMJJ>.pdf
+python3 scripts/generate_attestation.py config.json <NomClient>_Attestation_<AAAAMMJJ>.pdf
 ```
+
+Le script refuse (code 1, aucun PDF) : bénéficiaire ou objet absent, montant vide,
+date impossible, ligne de tableau incomplète, texte à compléter oublié (`[montant]`,
+`XXX`). Demander alors la donnée à l'utilisateur, ne pas la deviner.
 
 Nommage de sortie : `<NomClient>_Attestation_<AAAAMMJJ>.pdf`.
 
 ### Étape 4 — Vérification visuelle
 
-Avant de présenter le fichier, convertir la 1ʳᵉ page en PNG (`pdf2image`, poppler) et
-contrôler le rendu. Présenter ensuite le PDF via `present_files`.
+Avant de remettre le fichier, convertir chaque page en image (`pypdfium2`) et
+contrôler le rendu : montants, nom du client, coupures. Remettre ensuite le PDF.
 
 En cas de modification demandée (libellés, chiffres, mention…), **modifier le JSON et
-regénérer**. Ne pas réécrire le script ni la CSS sauf demande explicite de changement
+regénérer**. Ne pas réécrire le script sauf demande explicite de changement
 durable de charte.
 
 ## Charte graphique (figée)
 
-Appliquée automatiquement via `scripts/style.css` et `assets/` :
+Appliquée automatiquement :
 
-- **Accent** : bordeaux `#8d1f4f`.
+- **Accent** : bordeaux `#8d1f4f`, modifiable dans `assets/cabinet.json`.
 - **Titre** « Attestation » : Fraunces SemiBold ; **texte** : Inter.
 - **En-tête** : logo `assets/logo.png` à gauche, coordonnées du cabinet à droite.
 - **Bénéficiaire** : carte à bordure fine arrondie, intitulé à pastille bordeaux.
@@ -99,9 +108,8 @@ Appliquée automatiquement via `scripts/style.css` et `assets/` :
 - **Signature** : « Fait à / Le » à gauche, image `assets/signature.png` + nom & qualité à droite.
 - **Pied de page** : encadré gris pleine largeur avec mentions légales.
 
-Modifier ces éléments **uniquement** dans `scripts/style.css` (mise en page) ou dans les
-constantes en tête de `scripts/generate_attestation.py` (coordonnées, signataire), et
-conserver la cohérence sur tous les types d'attestation.
+Les coordonnées, le signataire et la couleur se changent dans `assets/cabinet.json`, une
+fois pour toutes les attestations.
 
 ## Bonnes pratiques rédactionnelles
 
@@ -112,7 +120,7 @@ conserver la cohérence sur tous les types d'attestation.
   - Banque : *« …pour servir auprès des établissements bancaires dans le cadre d'une demande de financement. »*
   - Administration : *« …pour servir auprès des organismes administratifs. »*
   - Générique : *« …pour servir et valoir ce que de droit. »*
-- **Signataire** : Prénom NOM — Expert-comptable — votre cabinet (figé).
+- **Signataire** : celui de `assets/cabinet.json`.
 
 ## Anti-patterns à éviter
 
@@ -123,8 +131,8 @@ conserver la cohérence sur tous les types d'attestation.
 
 ## Ressources
 
-- `scripts/generate_attestation.py` — Générateur PDF (point d'entrée, WeasyPrint).
-- `scripts/style.css` — Charte graphique du document (CSS print).
+- `scripts/generate_attestation.py` — Générateur PDF.
+- `assets/cabinet.json` — Coordonnées du cabinet, signataire, couleur.
 - `assets/logo.png` — Logo de l'en-tête.
 - `assets/signature.png` — Signature manuscrite intégrée au bloc signature.
 - `assets/fonts/` — Polices Fraunces et Inter (TTF) embarquées.
@@ -132,6 +140,5 @@ conserver la cohérence sur tous les types d'attestation.
 
 ## Dépendances
 
-- Python 3
-- `weasyprint` (`pip install weasyprint --break-system-packages`)
-- `pdf2image` + `poppler-utils` (vérification visuelle, optionnel)
+Python 3 et `reportlab`, déjà présents dans Claude. `pypdfium2` pour la vérification
+visuelle, facultatif.

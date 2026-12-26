@@ -12,7 +12,8 @@ license: MIT
 metadata:
   category: Comptabilité
   tags: dépôt des comptes, greffe, liasse fiscale, bilan
-  version: "1.0.0"
+  version: "1.1.0"
+  exemples: "Prépare les comptes à déposer au greffe à partir de cette liasse ; Sors le bilan et le compte de résultat de ces trois liasses ; Quelles pièces faut-il pour le dépôt des comptes de cette SARL ?"
 ---
 
 # Dépôt des comptes
@@ -20,7 +21,7 @@ metadata:
 ## Procédure
 
 1. Depuis un dossier de travail distinct de celui des liasses
-   (`pip install pypdf`) :
+   (bibliothèque `pypdf`, déjà présente dans Claude) :
    ```
    python3 -I scripts/comptes_annuels.py liasse.pdf --outdir sortie --annexe annexe.pdf
    ```
@@ -52,10 +53,15 @@ part, pour un usage interne.
   consolidés, rapport de gestion), à vérifier selon la forme ;
 - confidentialité, si souhaitée : déclaration à joindre au dépôt (comptes pour
   une micro, compte de résultat pour une petite, publication simplifiée pour une
-  moyenne). Elle se demande au moment du dépôt, pas après.
+  moyenne). Elle se demande au moment du dépôt, pas après. Une petite ou moyenne
+  entreprise qui appartient à un groupe n'y a pas droit.
+
+Un seuil franchi ne change la catégorie qu'après **deux exercices de suite**.
 
 Délai : 1 mois après l'approbation au greffe, 2 mois par voie électronique
 (guichet unique).
+
+Pièces par situation, textes et messages du script : `references/depot-greffe.md`.
 
 Seuils et règles à vérifier avant usage sur
 https://entreprendre.service-public.gouv.fr/vosdroits/F31214 (relevé le

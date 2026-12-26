@@ -10,7 +10,8 @@ license: MIT
 metadata:
   category: Comptabilité
   tags: factures, scan, MyUnisoft, pré-comptabilité
-  version: "1.0.0"
+  version: "1.1.0"
+  exemples: "Découpe ce scan en une facture par PDF ; Sépare ces tickets de caisse photographiés ensemble ; Prépare ces justificatifs pour les importer dans MyUnisoft"
 ---
 
 # Découpe de factures
@@ -22,7 +23,7 @@ l'import), A4 portrait à 300 dpi, pièce droite et placée en haut, plus un ZIP
 
 ## Méthode
 
-Prérequis : `pip install pillow`, et `pdftoppm` (Poppler). Travailler dans un
+Bibliothèques Python : `pillow` et `pypdfium2`, déjà présentes dans Claude. Travailler dans un
 dossier neuf, distinct de celui des scans, avec `python3 -I`.
 
 1. `python3 -I scripts/decoupe.py rendre scan.pdf -o pages` (images JPG et PNG
@@ -32,14 +33,17 @@ dossier neuf, distinct de celui des scans, avec `python3 -I`.
 3. Écrire `pieces.json` (format en tête du script) : cadre, angle, masques sur
    les morceaux de pièces voisines, date, nature, fournisseur, montant TTC.
 4. `python3 -I scripts/decoupe.py decouper pieces.json -o sortie`
-5. **Relire `sortie/planche.png`** : sens, redressement, rien de coupé, et nombre
-   de PDF égal au nombre de pièces repérées. Corriger `pieces.json` et relancer
-   dans un dossier neuf si besoin.
+5. `python3 -I scripts/decoupe.py controler sortie --pieces N`, où N est le nombre
+   de pièces repérées à l'étape 2 : une page A4 par PDF, aucune blanche, aucune oubliée.
+6. **Relire `sortie/planche.png`** : sens, redressement, rien de coupé. Corriger
+   `pieces.json` et relancer dans un dossier neuf si besoin.
 
 Nature : `Facture`, `Ticket de caisse`, `Ticket CB` (préciser carburant, etc.),
 `Releve bancaire`, `Releve remise de cheques`, ou le libellé exact si ce n'est
 pas une facture. Mettre `couleur: true` pour les bordereaux bancaires et les
-pièces manuscrites.
+pièces manuscrites. Montant négatif pour un avoir.
+
+Cadres, angles, masques et cas difficiles : `references/cas-particuliers.md`.
 
 ## Règles
 

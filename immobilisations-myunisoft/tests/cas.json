@@ -1,79 +1,290 @@
 {
-  "cas": [
-    {
-      "nom": "Deux immobilisations linéaires",
-      "entrees": {
-        "entree.json": {
-          "nom_dossier": "EXEMPLE SARL",
-          "immobilisations": [
-            {
-              "compte": "218200",
-              "num_immo": "00001",
-              "libelle": "Fourgon",
-              "date_acquisition": "01/01/2024",
-              "date_mise_service": "01/01/2024",
-              "valeur_ht": 25000,
-              "duree_eco": 5,
-              "type_eco": "L"
-            },
-            {
-              "compte": "218300",
-              "num_immo": "00002",
-              "libelle": "Ordinateur portable",
-              "date_acquisition": "01/01/2025",
-              "date_mise_service": "01/01/2025",
-              "valeur_ht": 1500,
-              "duree_eco": 3,
-              "type_eco": "L"
-            }
-          ]
-        }
+ "cas": [
+  {
+   "nom": "Deux immobilisations linéaires",
+   "entrees": {
+    "entree.json": {
+     "nom_dossier": "EXEMPLE SARL",
+     "immobilisations": [
+      {
+       "compte": "218200",
+       "num_immo": "00001",
+       "libelle": "Fourgon",
+       "date_acquisition": "01/01/2024",
+       "date_mise_service": "01/01/2024",
+       "valeur_ht": 25000,
+       "duree_eco": 5,
+       "type_eco": "L"
       },
-      "commande": [
-        "scripts/build_immo_quadra.py",
-        "entree.json",
-        "-o",
-        "immo.txt"
-      ],
-      "attendu": {
-        "code": 0,
-        "affiche": [
-          "Immobilisations  : 2",
-          "26 500,00"
-        ],
-        "fichiers": {
-          "immo.txt": {
-            "contient": [
-              "218200",
-              "Fourgon",
-              "0101240101240000002500000",
-              "218300",
-              "0101250101250000000150000"
-            ]
-          }
-        }
+      {
+       "compte": "218300",
+       "num_immo": "00002",
+       "libelle": "Ordinateur portable",
+       "date_acquisition": "01/01/2025",
+       "date_mise_service": "01/01/2025",
+       "valeur_ht": 1500,
+       "duree_eco": 3,
+       "type_eco": "L"
       }
-    },
-    {
-      "nom": "Liste vide refusée",
-      "entrees": {
-        "entree.json": {
-          "nom_dossier": "EXEMPLE SARL",
-          "immobilisations": []
-        }
-      },
-      "commande": [
-        "scripts/build_immo_quadra.py",
-        "entree.json",
-        "-o",
-        "immo.txt"
-      ],
-      "attendu": {
-        "code": 1,
-        "affiche": [
-          "Aucune immobilisation"
-        ]
-      }
+     ]
     }
-  ]
+   },
+   "commande": [
+    "scripts/build_immo_quadra.py",
+    "entree.json",
+    "-o",
+    "immo.txt"
+   ],
+   "attendu": {
+    "code": 0,
+    "affiche": [
+     "Immobilisations  : 2",
+     "26 500,00"
+    ],
+    "fichiers": {
+     "immo.txt": {
+      "contient": [
+       "218200",
+       "Fourgon",
+       "0101240101240000002500000",
+       "218300",
+       "0101250101250000000150000"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Liste vide refusée",
+   "entrees": {
+    "entree.json": {
+     "nom_dossier": "EXEMPLE SARL",
+     "immobilisations": []
+    }
+   },
+   "commande": [
+    "scripts/build_immo_quadra.py",
+    "entree.json",
+    "-o",
+    "immo.txt"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "Aucune immobilisation"
+    ]
+   }
+  },
+  {
+   "nom": "Montants écrits à la française et typographie",
+   "entrees": {
+    "entree.json": {
+     "nom_dossier": "EXEMPLE SARL",
+     "immobilisations": [
+      {
+       "compte": "215400",
+       "libelle": "Four à œufs – l’atelier",
+       "date_acquisition": "01/01/2023",
+       "date_mise_service": "01/01/2023",
+       "valeur_ht": "10 000,55 €",
+       "duree_eco": 5,
+       "type_eco": "L",
+       "amort_ant_eco": "4 000,22",
+       "dotation_eco": "2 000,11"
+      }
+     ]
+    }
+   },
+   "commande": [
+    "scripts/build_immo_quadra.py",
+    "entree.json",
+    "-o",
+    "immo.txt"
+   ],
+   "attendu": {
+    "code": 0,
+    "fichiers": {
+     "immo.txt": {
+      "contient": [
+       "Four à oeufs - l'atelier",
+       "0000001000055",
+       "0000000400022"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Cession d'un bien totalement amorti : état « cédée »",
+   "entrees": {
+    "entree.json": {
+     "nom_dossier": "EXEMPLE SARL",
+     "immobilisations": [
+      {
+       "compte": "215400",
+       "libelle": "Machine",
+       "date_acquisition": "01/01/2023",
+       "date_mise_service": "01/01/2023",
+       "valeur_ht": 10000,
+       "duree_eco": 5,
+       "type_eco": "L",
+       "amort_ant_eco": 8000,
+       "dotation_eco": 2000,
+       "date_cession": "30/06/2027",
+       "prix_cession": 1500
+      }
+     ]
+    }
+   },
+   "commande": [
+    "scripts/build_immo_quadra.py",
+    "entree.json",
+    "-o",
+    "immo.txt"
+   ],
+   "attendu": {
+    "code": 0,
+    "fichiers": {
+     "immo.txt": {
+      "contient": [
+       "0000001000000C00001"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nom": "Cumul et dotation confondus : signalé",
+   "entrees": {
+    "entree.json": {
+     "nom_dossier": "EXEMPLE SARL",
+     "immobilisations": [
+      {
+       "compte": "215400",
+       "libelle": "Machine",
+       "date_acquisition": "01/01/2023",
+       "date_mise_service": "01/01/2023",
+       "valeur_ht": 10000,
+       "duree_eco": 5,
+       "type_eco": "L",
+       "amort_ant_eco": 0,
+       "dotation_eco": 6000
+      }
+     ]
+    }
+   },
+   "commande": [
+    "scripts/build_immo_quadra.py",
+    "entree.json",
+    "-o",
+    "immo.txt"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "supérieure à une annuité pleine"
+    ]
+   }
+  },
+  {
+   "nom": "Amortissements supérieurs à la valeur : signalé",
+   "entrees": {
+    "entree.json": {
+     "nom_dossier": "EXEMPLE SARL",
+     "immobilisations": [
+      {
+       "compte": "215400",
+       "libelle": "Machine",
+       "date_acquisition": "01/01/2023",
+       "date_mise_service": "01/01/2023",
+       "valeur_ht": 10000,
+       "duree_eco": 5,
+       "type_eco": "L",
+       "amort_ant_eco": 9500,
+       "dotation_eco": 2000
+      }
+     ]
+    }
+   },
+   "commande": [
+    "scripts/build_immo_quadra.py",
+    "entree.json",
+    "-o",
+    "immo.txt"
+   ],
+   "attendu": {
+    "code": 2,
+    "affiche": [
+     "> valeur HT"
+    ]
+   }
+  },
+  {
+   "nom": "Montant négatif refusé",
+   "entrees": {
+    "entree.json": {
+     "nom_dossier": "EXEMPLE SARL",
+     "immobilisations": [
+      {
+       "compte": "215400",
+       "libelle": "Machine",
+       "date_acquisition": "01/01/2023",
+       "date_mise_service": "01/01/2023",
+       "valeur_ht": 10000,
+       "duree_eco": 5,
+       "type_eco": "L",
+       "amort_ant_eco": 4000,
+       "dotation_eco": -500
+      }
+     ]
+    }
+   },
+   "commande": [
+    "scripts/build_immo_quadra.py",
+    "entree.json",
+    "-o",
+    "immo.txt"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "Montant négatif",
+     "Aucun fichier produit"
+    ]
+   }
+  },
+  {
+   "nom": "Date impossible refusée",
+   "entrees": {
+    "entree.json": {
+     "nom_dossier": "EXEMPLE SARL",
+     "immobilisations": [
+      {
+       "compte": "215400",
+       "libelle": "Machine",
+       "date_acquisition": "01/01/2023",
+       "date_mise_service": "31/02/2023",
+       "valeur_ht": 10000,
+       "duree_eco": 5,
+       "type_eco": "L",
+       "amort_ant_eco": 4000,
+       "dotation_eco": 2000
+      }
+     ]
+    }
+   },
+   "commande": [
+    "scripts/build_immo_quadra.py",
+    "entree.json",
+    "-o",
+    "immo.txt"
+   ],
+   "attendu": {
+    "code": 1,
+    "affiche": [
+     "Date non reconnue"
+    ]
+   }
+  }
+ ]
 }
